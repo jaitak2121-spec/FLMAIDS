@@ -24,3 +24,10 @@ __pycache__/
 !docs/daily/summary.csv
 !docs/daily/validation.csv
 !docs/daily/clients.csv
+
+# Reviewed aggregate analysis tables
+!docs/daily/analysis/all-methods.csv
+!docs/daily/analysis/differences.csv
+!docs/daily/analysis/historical.csv
+!docs/daily/analysis/operating-points.csv
+!docs/daily/analysis/robustness.csv

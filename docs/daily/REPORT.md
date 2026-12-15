@@ -1,6 +1,10 @@
 # FLMAIDS · Independent active user-day study
 
-**For a department-based pilot, start with FedXgbCyclic and retain FedTree as a comparator.** Cyclic had the highest mean federated F1 and PR-AUC with department clients. At its validation-selected thresholds it still missed nearly two thirds of positive days. Its F1 ranged from 0.268 to 0.594. An operational deployment would need a larger forward test and an agreed false-alarm budget.
+**The apparent F1 advantage is conditional.** Department FedXgbCyclic beat pooled XGBoost in two of three seeds, but pooled XGBoost had higher PR-AUC in every seed. Under random assignment, FedTree led federated F1 in all three runs with fewer false alarms than cyclic boosting. Both mean F1 differences were about 0.023 and both reversed in some paired account resamples.
+
+[Detailed comparison and all ten methods](analysis/README.md) · [Full metrics CSV](analysis/all-methods.csv) · [Publication figures](analysis/README.md#figures)
+
+![Per-seed F1 differences with paired account resampling](analysis/figures/paired.png)
 
 ## Population and outcome
 

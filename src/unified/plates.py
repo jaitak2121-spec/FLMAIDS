@@ -20,6 +20,10 @@ def save(fig, key):
     path = OUT / "figures"
     path.mkdir(parents=True, exist_ok=True)
     fig.savefig(path / f"{key}.svg", bbox_inches="tight", metadata={"Date": None})
+    svg = path / f"{key}.svg"
+    svg.write_text(
+        "\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n"
+    )
     if key in ["paired", "matrices", "precision-recall", "validation", "roc"]:
         fig.savefig(path / f"{key}.png", bbox_inches="tight", dpi=300)
     plt.close(fig)
