@@ -1,0 +1,8 @@
+{
+  "validation": "2010-11-01", "test": "2011-01-01",
+  "seeds": [17,29,43], "clients": 5,
+  "hidden": [32,16], "batch": 1024, "epochs": 10,
+  "mu": 0.1, "yogi_eta": 0.01,
+  "tree_budget": 40, "depth": 3,
+  "rates": {"tree":[0.1,0.2], "neural":[0.01,0.05]}
+}
