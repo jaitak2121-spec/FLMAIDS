@@ -30,7 +30,7 @@ def scan(path, out):
             if not item.isfile():
                 continue
             print(item.name, item.size, flush=True)
-            info = audit[item.name] = dict(bytes=item.size)
+            info = audit[item.name] = {"bytes": item.size}
             if not item.name.lower().endswith(".csv"):
                 if item.name.endswith(".txt"):
                     (out / Path(item.name).name).write_bytes(

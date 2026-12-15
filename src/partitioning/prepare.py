@@ -73,21 +73,23 @@ def prepare(cfg, seed, mode):
     x = scaler.transform(frame).astype("float32")
     folder = ROOT / f"{seed}-{mode}"
     folder.mkdir(exist_ok=True)
-    meta = dict(
-        features=list(frame),
-        minimum=scaler.data_min_.tolist(),
-        maximum=scaler.data_max_.tolist(),
-        seed=seed,
-        mode=mode,
-        alpha=cfg["alpha"],
-        shards={},
-    )
+    meta = {
+        "features": list(frame),
+        "minimum": scaler.data_min_.tolist(),
+        "maximum": scaler.data_max_.tolist(),
+        "seed": seed,
+        "mode": mode,
+        "alpha": cfg["alpha"],
+        "shards": {},
+    }
 
     def save(name, idx):
         np.savez(folder / f"{name}.npz", x=x[idx], y=y[idx])
-        meta["shards"][name] = dict(
-            users=frame.index[idx].tolist(), n=len(idx), positive=int(y[idx].sum())
-        )
+        meta["shards"][name] = {
+            "users": frame.index[idx].tolist(),
+            "n": len(idx),
+            "positive": int(y[idx].sum()),
+        }
 
     save("test", test)
     save("central", train)

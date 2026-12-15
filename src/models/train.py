@@ -29,16 +29,16 @@ def fit_mlp(model, x, y, c):
 
 
 def fit_tree(raw, x, y, c):
-    params = dict(
-        objective="binary:logistic",
-        base_score=0.5,
-        scale_pos_weight=c["weight"],
-        eta=c["eta"],
-        max_depth=c["depth"],
-        tree_method="hist",
-        nthread=1,
-        seed=c["seed"],
-    )
+    params = {
+        "objective": "binary:logistic",
+        "base_score": 0.5,
+        "scale_pos_weight": c["weight"],
+        "eta": c["eta"],
+        "max_depth": c["depth"],
+        "tree_method": "hist",
+        "nthread": 1,
+        "seed": c["seed"],
+    }
     data = xgb.DMatrix(x, label=y, nthread=1)
     history = {}
     model = xgb.train(
