@@ -87,3 +87,52 @@ def test_locality(method, fixture_data, tmp_path, monkeypatch):
     assert (history[-1]["bytes"] == 0) == (method in CENTRAL)
     if method == "FedXgbCyclic":
         assert seen[:5] == seen[5:] and len(seen) == 10
+
+
+def test_one_row_final_batch(fixture_data):
+    from src.unified.learning import make_model, neural_step
+
+    c, _ = fixture_data
+    c.update(method="FedAvg", weight=1.0)
+    model = make_model(2, c)
+    assert (
+        neural_step(
+            model,
+            np.ones((17, 2), dtype=np.float32),
+            np.zeros(17, dtype=np.int32),
+            c,
+            0.0,
+        )
+        == 2
+    )
+
+
+def test_threshold_and_ae(fixture_data):
+    from src.unified.learning import make_model, neural_step
+    from src.unified.run import threshold
+
+    c, _ = fixture_data
+    assert threshold([0, 1, 0, 1], np.array([0.1, 0.4, 0.3, 0.6])) == 0.4
+    c.update(method="Autoencoder", weight=1.0)
+    x = np.ones((20, 16), dtype="float32")
+    models = []
+    for flag in (0, 1):
+        torch.manual_seed(8)
+        model = make_model(16, c)
+        neural_step(model, x, np.full(20, flag), c, 0.0)
+        models.append(predict(model, x, "Autoencoder"))
+    np.testing.assert_array_equal(*models)
+
+
+def test_day_counts_and_boundary():
+    from src.unified.daily import add_activity
+
+    counts = dict.fromkeys(FEATURES, 0)
+    for hour in ["06", "07", "18", "19"]:
+        add_activity(
+            counts,
+            "logon",
+            ["event", "01/02/2010 " + hour + ":00:00", "user", "pc", "Logon"],
+        )
+    assert counts["logon_offhours"] == 2 and counts["Logon"] == 4
+    assert set(counts) == set(FEATURES)

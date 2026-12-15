@@ -63,7 +63,7 @@ def neural_step(model, x, y, c, mu):
         if c["method"] == "Autoencoder":
             loss = (out - inputs[ids]).square().mean()
         else:
-            loss = loss_fn(out.flatten(), torch.from_numpy(y[ids]).float())
+            loss = loss_fn(out.flatten(), torch.from_numpy(y)[ids].float())
         if mu:
             loss = loss + 0.5 * mu * sum(
                 (p - ref).square().sum() for p, ref in zip(model.parameters(), anchor)
