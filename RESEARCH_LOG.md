@@ -35,3 +35,9 @@ Reviewed Flower, NIST and OpenSSL guidance. Wrote src/security/README.md. No tra
 ## 11. Repository
 
 Installed GitHub CLI. gh auth status reported no signed-in host. Local Git commits use a project alias. Reviewed tracked paths, file sizes, ignore rules and history. Private creation and push require authenticated GitHub CLI. No data, model, private paper or personal identity belongs in the remote.
+
+## Independent daily extension · 15 December 2026
+
+Created benchmark/unified-user-day from a2a4818. The independent protocol uses day-end counts, same-account observables, chronological validation and unseen future dates. No teammate scores or preprocessing were used. Reviewed the official key and excluded 50 cross-account observables from positive attribution. Kept the original training and reporting paths intact.
+
+After synthetic tests caught unsupported negative booster slicing, the bagging client used an explicit nonnegative tree index. A one-example final batch in the seed 29 department split exposed NumPy scalar indexing. Indexing the label tensor fixed the error. Added a regression test, resumed the incomplete combination and kept completed fits. Seed processes overlapped on the M2 host. Final verification passed 22 tests, replayed all 108 candidate checkpoints and checked all 54 held-out prediction vectors. Typer produced two Click deprecation warnings. See [the report](docs/daily/REPORT.md) for uncertainty and limitations.

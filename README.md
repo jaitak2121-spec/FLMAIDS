@@ -1,5 +1,104 @@
 # FLMAIDS
 
+An independent benchmark of ten methods for detecting insider activity in CMU CERT r4.2. Each decision covers one active account at the end of a day. The [earlier user-level study](#earlier-user-level-study) remains available below.
+
+[Research report](docs/daily/REPORT.md) · [Protocol](docs/DAILY_PROTOCOL.md) · [Reproduce the benchmark](#run-the-user-day-benchmark) · [Research log](RESEARCH_LOG.md)
+
+## User-day benchmark
+
+**FedXgbCyclic had the highest mean federated F1 with department clients (0.462 ± 0.172). FedTree led with randomly assigned users (0.278 ± 0.051).** Under department assignment, cyclic boosting missed about 153 of 244 positive days on average. FedYogi caught more positives but generated about 5,645 false alarms against 47 for cyclic boosting. These are candidates for further research.
+
+![Insider recall, F1 and PR-AUC by client assignment](docs/daily/figures/distribution.png)
+
+### Test results
+
+Five clients trained on 209,182 active days. November–December 2010 validation data selected the learning rate and F1 threshold. The shared test period from January to May 2011 contains 84,029 days, including 244 positives. The same employees may recur across time windows. This measures same-day detection, not advance warning.
+
+Means ± sample SD use seeds 17, 29 and 43. IID denotes random assignment of whole users. Department denotes non-IID assignment of whole departments. Pooled results use all training rows.
+
+| Method | Assignment | Recall | F1 | PR-AUC |
+|---|---|---:|---:|---:|
+| XGBoost | Pooled | 0.348 ± 0.000 | 0.439 ± 0.000 | 0.561 ± 0.000 |
+| MLP | Pooled | 0.683 ± 0.115 | 0.114 ± 0.004 | 0.055 ± 0.002 |
+| FedAvg | IID | 0.571 ± 0.352 | 0.050 ± 0.006 | 0.026 ± 0.005 |
+| FedAvg | Department | 0.495 ± 0.295 | 0.075 ± 0.013 | 0.033 ± 0.007 |
+| FedProx | IID | 0.552 ± 0.367 | 0.049 ± 0.009 | 0.025 ± 0.005 |
+| FedProx | Department | 0.363 ± 0.268 | 0.076 ± 0.037 | 0.035 ± 0.014 |
+| FedXgbBagging | IID | 0.210 ± 0.074 | 0.147 ± 0.041 | 0.065 ± 0.035 |
+| FedXgbBagging | Department | 0.157 ± 0.056 | 0.163 ± 0.157 | 0.120 ± 0.134 |
+| FedXgbCyclic | IID | 0.287 ± 0.137 | 0.255 ± 0.067 | 0.194 ± 0.045 |
+| FedXgbCyclic | Department | 0.374 ± 0.193 | 0.462 ± 0.172 | 0.390 ± 0.223 |
+| FedYogi | IID | 0.598 ± 0.171 | 0.085 ± 0.086 | 0.038 ± 0.037 |
+| FedYogi | Department | 0.710 ± 0.024 | 0.066 ± 0.032 | 0.032 ± 0.020 |
+| FedNova | IID | 0.572 ± 0.354 | 0.050 ± 0.006 | 0.026 ± 0.005 |
+| FedNova | Department | 0.499 ± 0.270 | 0.065 ± 0.018 | 0.030 ± 0.007 |
+| Federated autoencoder | IID | 0.454 ± 0.115 | 0.021 ± 0.001 | 0.008 ± 0.001 |
+| Federated autoencoder | Department | 0.374 ± 0.006 | 0.019 ± 0.000 | 0.008 ± 0.000 |
+| FedTree | IID | 0.255 ± 0.092 | 0.278 ± 0.051 | 0.312 ± 0.028 |
+| FedTree | Department | 0.184 ± 0.050 | 0.253 ± 0.033 | 0.241 ± 0.052 |
+
+[All metrics with SD](docs/daily/summary.csv) · [54 selected runs](docs/daily/runs.csv) · [Validation histories](docs/daily/validation.csv) · [Client counts](docs/daily/clients.csv)
+
+### Figures
+
+The full [figure guide](docs/daily/REPORT.md#figure-guide) explains interpolation, uncertainty and cost accounting. FedTree uses an in-memory communication estimate. Flower counts encoded model arrays. Neither measures network traffic.
+
+<details>
+<summary>Ranking and convergence</summary>
+
+![Precision–recall curves](docs/daily/figures/precision-recall.png)
+
+![ROC curves](docs/daily/figures/roc.png)
+
+![Validation convergence](docs/daily/figures/validation.png)
+
+</details>
+
+<details>
+<summary>Scenarios and errors</summary>
+
+![Recall by scenario](docs/daily/figures/scenarios.png)
+
+![Confusion counts](docs/daily/figures/confusion.png)
+
+</details>
+
+<details>
+<summary>Communication, training time and model size</summary>
+
+![Communication volume](docs/daily/figures/communication.png)
+
+![Training time](docs/daily/figures/time.png)
+
+![Saved model size](docs/daily/figures/size.png)
+
+![F1 versus communication cost](docs/daily/figures/tradeoff.png)
+
+</details>
+
+### Run the user-day benchmark
+
+From the project root on macOS arm64, install Apple command-line tools, Homebrew and uv. Obtain the original archive from [CMU](https://kilthub.cmu.edu/articles/dataset/Insider_Threat_Test_Dataset/12841247) under its terms. Keep all native builds and input files local. Use a dedicated checkout for FedTree.
+
+```bash
+brew install libomp cmake gmp ntl
+uv venv --python 3.11.15
+source .venv/bin/activate
+uv pip install -r requirements.txt
+mkdir -p data/raw results
+curl -fLsS https://ndownloader.figshare.com/files/24857828 -o data/raw/answers.tar.bz2
+bash scripts/build_daily.sh
+python -m src.unified.daily "$HOME/Downloads/r4.2.tar.bz2"
+python -m pytest -q
+python -m src.unified.run
+python -m src.unified.audit
+MPLCONFIGDIR="$PWD/data/mpl" python -m src.unified.figures
+```
+
+The pinned CPU build requires the upstream FedTree checkout under data/FedTree. The daily extractor streams the original archive independently of the older user-level scan. The [configuration](configs/daily.json) defines the split and budgets. The runner resumes complete method/seed combinations. For a scratch run use `python -m src.unified.run --methods FedAvg --seeds 17 --root results/scratch`. Use a fresh folder after code changes. The audit and plotting commands expect the complete default run, write aggregate tables and 300 dpi PNGs to docs/daily, and keep editable SVGs in results/daily/vector. The audit loads only trusted locally generated checkpoints. Never commit data/ or results/.
+
+## Earlier user-level study
+
 A reproducible CPU benchmark for retrospective insider detection on CMU CERT r4.2. The research question is how much detection quality, model size and communication change when simulated sites train on separate user records. This is an academic prototype. It does not reproduce the proprietary details of an extended MAIDS dataset or establish deployment privacy.
 
 [Setup](#local-setup) · [Run experiments](#experiments) · [Data audit](docs/DATA.md) · [Learning guide](LEARNING_GUIDE.md) · [Research log](RESEARCH_LOG.md) · [Security roadmap](src/security/README.md)
@@ -121,4 +220,4 @@ Edit a copy of configs/default.json and pass `--config path.json --out results/n
 
 [McMahan et al.](https://arxiv.org/abs/1602.05629) motivate example-weighted local training. [Li et al.](https://arxiv.org/abs/1812.06127) introduce a proximal penalty for heterogeneous clients. [Beutel et al.](https://arxiv.org/abs/2007.14390) describe Flower's client and server abstractions. Implementation references include [Flower PyTorch](https://flower.ai/docs/framework/tutorial-quickstart-pytorch.html), [XGBoost examples](https://flower.ai/docs/examples/xgboost-comprehensive.html), [FedXgbCyclic](https://flower.ai/docs/framework/ref-api/flwr.serverapp.strategy.FedXgbCyclic.html), [PyTorch weighted BCE](https://docs.pytorch.org/docs/stable/generated/torch.nn.modules.loss.BCEWithLogitsLoss.html), [XGBoost](https://xgboost.readthedocs.io/en/stable/python/python_api.html) and [FedTree](https://github.com/Xtra-Computing/FedTree).
 
-Future work includes the teammate's [FedProx](src/federated/fedprox/README.md) and [bagging](src/federated/fedxgb_bagging/README.md) extensions, forward-time evaluation, inner validation, a larger seed study and authenticated distributed execution. Thanks to the academic supervision and student research team, CMU CERT and the upstream authors. Third-party projects remain under their respective licenses.
+The independent daily pipeline above implements FedProx and bagging separately from this historical runner. Future work includes rolling time windows, a larger seed study and authenticated distributed execution. Thanks to the academic supervision and student research team, CMU CERT and the upstream authors. Third-party projects remain under their respective licenses.

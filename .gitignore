@@ -18,3 +18,9 @@ results/
 references/
 __pycache__/
 .*cache/
+
+# Reviewed user-day benchmark aggregates only
+!docs/daily/runs.csv
+!docs/daily/summary.csv
+!docs/daily/validation.csv
+!docs/daily/clients.csv
