@@ -2,7 +2,76 @@
 
 A reproducible CPU benchmark for retrospective insider detection on CMU CERT r4.2. The research question is how much detection quality, model size and communication change when simulated sites train on separate user records. This is an academic prototype. It does not reproduce the proprietary details of an extended MAIDS dataset or establish deployment privacy.
 
-**First result.** Across three seeds, cyclic XGBoost reached mean insider F1 of .826 on approximately IID clients and .851 under label and size skew. Pooled XGBoost reached .904. See [all results and caveats](docs/RESULTS.md), [data analysis](docs/DATA.md), [learning guide](LEARNING_GUIDE.md), [research log](RESEARCH_LOG.md) and [security roadmap](src/security/README.md).
+[Setup](#local-setup) · [Run experiments](#experiments) · [Data audit](docs/DATA.md) · [Learning guide](LEARNING_GUIDE.md) · [Research log](RESEARCH_LOG.md) · [Security roadmap](src/security/README.md)
+
+## Experimental results
+
+**FedXgbCyclic had the highest mean insider F1 among the federated methods** on both approximately IID clients (0.826) and clients with unequal sizes and insider proportions (0.851). Centralized XGBoost reached 0.904. With skewed clients, FedAvg accuracy rose from 70% to 90% while insider recall fell from 81% to 26%.
+
+The table averages 24 runs across eight configurations and three seeds (17, 29 and 43). For each seed, all methods used the same 800 training users and 200 held-out users. Each holdout had **14 insiders**, so one additional miss changes recall by 7.14 percentage points on that split. These results measure retrospective detection on CERT r4.2. They do not establish early warning performance.
+
+| Model | Training data | Recall | F1 | PR-AUC | Precision | False positive rate | Accuracy |
+|---|---|---:|---:|---:|---:|---:|---:|
+| XGBoost | Centralized | 1.000 | 0.904 | 0.993 | 0.825 | 1.61% | 98.50% |
+| MLP | Centralized | 0.810 | 0.591 | 0.635 | 0.466 | 6.99% | 92.17% |
+| FedXgbCyclic | IID | 0.905 | 0.826 | 0.922 | 0.762 | 2.15% | 97.33% |
+| FedXgbCyclic | Non-IID | 0.952 | 0.851 | 0.917 | 0.771 | 2.15% | 97.67% |
+| FedAvg | IID | 0.810 | 0.273 | 0.337 | 0.165 | 30.82% | 70.00% |
+| FedAvg | Non-IID | 0.262 | 0.147 | 0.263 | 0.102 | 5.20% | 90.00% |
+| FedTree | IID | 0.405 | 0.503 | 0.638 | 0.675 | 1.61% | 94.33% |
+| FedTree | Non-IID | 0.405 | 0.503 | 0.638 | 0.675 | 1.61% | 94.33% |
+
+Recall, F1 and precision refer to the insider class at a fixed threshold of 0.5. PR-AUC integrates the precision–recall curve across thresholds. All tree models used 40 trees of maximum depth three. FedTree used unweighted logistic loss. See the [full report](docs/RESULTS.md) for unweighted XGBoost controls, runtime, model size and measurement limits.
+
+### Effect of client distribution
+
+![Mean insider recall, F1 and PR-AUC for five IID and non-IID clients](docs/figures/partition.png)
+
+### Training over 20 Flower rounds
+
+FedAvg updates all five clients in each round. FedXgbCyclic visits one client and adds two trees. The table reports the final round, even when an earlier round scored higher.
+
+![Mean F1 and PR-AUC by round for FedAvg and FedXgbCyclic under both partition schemes](docs/figures/convergence.png)
+
+<details>
+<summary>Communication costs</summary>
+
+FedXgbCyclic exchanged 0.787 MB per IID run and 0.748 MB per non-IID run on average. FedAvg exchanged 1.033 MB in each setting. Flower counts serialized model arrays in both directions. FedTree estimates in-memory histogram and tree transfers across 120 level exchanges. These figures exclude network overhead and use different accounting methods.
+
+![Mean payload in decimal MB, distinguishing Flower array counts from FedTree memory estimates](docs/figures/communication.png)
+
+</details>
+
+### Precision–recall curves and confusion matrices
+
+The dotted line marks the 7% insider prevalence. In each matrix, rows show actual labels and columns show predictions. Class 1 denotes an insider. The lower-left cell counts missed insiders.
+
+<details>
+<summary>Seed 17 · All eight configurations</summary>
+
+![Precision–recall curves for seed 17](docs/figures/pr-17.png)
+
+![Confusion matrices for the 200 held-out users in seed 17](docs/figures/confusion-17.png)
+
+</details>
+
+<details>
+<summary>Seed 29 · All eight configurations</summary>
+
+![Precision–recall curves for seed 29](docs/figures/pr-29.png)
+
+![Confusion matrices for the 200 held-out users in seed 29](docs/figures/confusion-29.png)
+
+</details>
+
+<details>
+<summary>Seed 43 · All eight configurations</summary>
+
+![Precision–recall curves for seed 43](docs/figures/pr-43.png)
+
+![Confusion matrices for the 200 held-out users in seed 43](docs/figures/confusion-43.png)
+
+</details>
 
 ## Local setup
 
