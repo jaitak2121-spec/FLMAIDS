@@ -1,0 +1,12 @@
+torch
+xgboost
+flwr[simulation]
+numpy
+pandas
+scikit-learn
+matplotlib
+seaborn
+pyarrow
+pytest
+indexed-bzip2
+ruff
