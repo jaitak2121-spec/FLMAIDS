@@ -2,7 +2,7 @@
 
 An independent benchmark of ten methods for detecting insider activity in CMU CERT r4.2. Each decision covers one active account at the end of a day. The [earlier user-level study](#earlier-user-level-study) remains available below.
 
-[Detailed analysis](docs/daily/analysis/README.md) · [Research report](docs/daily/REPORT.md) · [Protocol](docs/DAILY_PROTOCOL.md) · [Reproduce the benchmark](#run-the-user-day-benchmark) · [Research log](RESEARCH_LOG.md)
+[Detailed analysis](docs/daily/analysis/README.md) · [Research report](docs/daily/REPORT.md) · [Protocol](docs/DAILY_PROTOCOL.md) · [Reproduce the benchmark](#run-the-user-day-benchmark) · [Research log](RESEARCH_LOG.md) · [Three-method figure](docs/daily/assigned/README.md)
 
 ## User-day benchmark
 

@@ -31,3 +31,7 @@ __pycache__/
 !docs/daily/analysis/historical.csv
 !docs/daily/analysis/operating-points.csv
 !docs/daily/analysis/robustness.csv
+
+# Public aggregate figure and supporting metrics
+!docs/daily/assigned/assigned_methods_comparison.csv
+!docs/daily/assigned/assigned_methods_comparison.pdf
