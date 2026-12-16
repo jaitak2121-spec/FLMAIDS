@@ -1,10 +1,144 @@
 # FLMAIDS
 
-An independent benchmark of ten methods for detecting insider activity in CMU CERT r4.2. Each decision covers one active account at the end of a day. The [earlier user-level study](#earlier-user-level-study) remains available below.
+Can sites keep activity records local during training and still detect malicious behavior with a manageable number of false alarms? FLMAIDS evaluates this question with two centralized classifiers and four federated methods on CMU CERT r4.2. The current prototype scores **one active account at the end of one day**. Connecting these scores to malicious-agent detection in MAIDS remains future work.
 
-[Detailed analysis](docs/daily/analysis/README.md) · [Research report](docs/daily/REPORT.md) · [Protocol](docs/DAILY_PROTOCOL.md) · [Reproduce the benchmark](#run-the-user-day-benchmark) · [Research log](RESEARCH_LOG.md) · [Three-method figure](docs/daily/assigned/README.md)
+[Six-model report](docs/daily/primary/README.md) · [Results CSV](docs/daily/primary/results.csv) · [Protocol](docs/DAILY_PROTOCOL.md) · [Run instructions](#run-the-user-day-benchmark) · [Extended research](#extended-research-experiments) · [Earlier user-level study](#earlier-user-level-study)
 
-## User-day benchmark
+## Research workflow
+
+A centralized MAIDS-style classifier needs pooled training data. Collecting records across sites creates a shared storage and governance burden. The FLMAIDS objective is to preserve local storage while achieving strong detection. In this simulation a trusted process prepares all shards and evaluates the models. During federated fitting each client loads its assigned shard. This tests training behavior on one machine. Production isolation and privacy remain open.
+
+```mermaid
+flowchart TD
+    A["CERT r4.2 dataset"] --> B["Data preprocessing"] --> C["Feature set and labels"] --> D["Train / validation / test split"]
+    D --> E["Centralized ML<br/>XGBoost and PyTorch MLP"]
+    D --> F["Federated MLP<br/>FedAvg and FedProx"]
+    D --> G["Federated XGBoost<br/>FedXgbCyclic and FedXgbBagging"]
+    E --> H["Common test evaluation"]
+    F --> H
+    G --> H
+    H --> I["Model comparison"]
+    I --> J["Suitable detection model selection<br/>Shortlist only"]
+    J --> K["MAIDS integration<br/>AEE + detection"]
+    K --> L["Access control<br/>Allow / deny"]
+    L --> M["Security implementation"]
+    M --> N["Final testing and evaluation"]
+    classDef complete fill:#ddf5ec,stroke:#197456,color:#123c30
+    classDef review fill:#fff0c2,stroke:#af7600,color:#543800
+    classDef pending fill:#eef1f7,stroke:#66778b,color:#182838
+    class A,B,C,D,E,F,G,H,I complete
+    class J review
+    class K,L,M,N pending
+```
+
+**Completed** (green) through common evaluation and comparison. **In review** (amber) is model selection. **Pending** (gray) are AEE integration, allow/deny policy, security including quantum-resistant communication, and end-to-end evaluation. See the [security research plan](src/security/README.md).
+
+## Approaches and original assignments
+
+| Approach | Shared reference | Repository owner's assignment | Teammate's assignment |
+|---|---|---|---|
+| Centralized ML | XGBoost and PyTorch MLP | — | — |
+| Federated MLP | PyTorch MLP | FedAvg | FedProx |
+| Federated XGBoost | XGBoost | FedXgbCyclic | FedXgbBagging |
+
+This repository independently implements both sets of assignments using [Flower strategies and local training](src/unified/learning.py), [model helpers](src/models/train.py) and a [common runner](src/unified/run.py). No independently developed teammate code or scores were imported. The [earlier three-model figure](docs/daily/assigned/README.md) covers the owner's assigned methods and pooled XGBoost.
+
+## Data and experimental configuration
+
+The [extractor](src/unified/daily.py) aggregates 32,770,222 events from 1,000 accounts into 330,452 active user-days, 966 positive. One or more official malicious event IDs attributed to the same account on that date defines a positive. Other days of an insider remain negative. Fifty cross-account events are excluded from positive attribution. Inactive days are omitted.
+
+Each of file, HTTP, logon, device and email contributes a daily total and a count outside 07:00–19:00 (07:00 included in working hours, 19:00 excluded). Separate Logon, Logoff, Connect and Disconnect counts plus total email size and attachments complete the 16 inputs. Apply log1p, then standardize using training statistics. No identity, department, scenario, future activity or incident label enters the features.
+
+| Window | Inclusive dates | Active days | Positives | Prevalence |
+|---|---|---:|---:|---:|
+| Training | 2 Jan–31 Oct 2010 | 209,182 | 565 | 0.2701% |
+| Validation | 1 Nov–31 Dec 2010 | 37,241 | 157 | 0.4216% |
+| Test | 1 Jan–17 May 2011 | 84,029 | 244 | 0.2904% |
+
+- **Assignments.** Seeds 17, 29 and 43 shuffle whole users (approximate IID) or whole December 2009 LDAP departments (non-IID) round-robin across five clients. Missing departments form one group. All methods share test observations. Employees and campaigns can recur across windows.
+- **Trees.** Each fit uses 40 depth-3 trees with unweighted logistic loss, testing rates 0.1 and 0.2. Centralized XGBoost uses all training rows per step. FedXgbCyclic visits one client per round for eight rotations. FedXgbBagging adds five local trees per round for eight rounds, dividing the nominal rate by five. Equal tree counts leave different row exposure and synchronization costs.
+- **MLPs.** Hidden layers of 32 and 16 ReLU units, SGD, batch size 1,024 and rates 0.01 and 0.05. Positive loss weight is the square root of training negatives divided by positives. Central training runs ten epochs. FedAvg averages by sample count over ten rounds with one local epoch at all sites. FedProx adds a squared distance penalty from the incoming weights with μ = 0.1.
+- **Selection.** Take the rate with highest final validation average precision (first listed on ties), then the lowest threshold maximizing validation F1. Lock both before testing. Each selected model uses its own cutoff, including for scenario recall. See [configuration](docs/daily/primary/configuration.json) and [per-seed thresholds](docs/daily/primary/seeds.csv).
+
+## Six-model test results
+
+Mean ± sample SD over three seeds. Each pooled reference appears once and applies to both client distributions. FPR is a fraction. Time is measured in seconds for the selected fit, excluding validation and scoring. File size is measured in bytes. Payload is the counted Flower array bytes sent and received, an estimate of communication that omits network overhead. Zero means no federated exchanges. Central data collection is unmeasured.
+
+| Method | Clients | Accuracy | Precision | Recall | F1 | PR-AUC | ROC-AUC | FPR | Train s | Payload B | File B |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| XGBoost | Pooled | 0.9974 ± 0.0000 | 0.594 ± 0.000 | 0.348 ± 0.000 | 0.439 ± 0.000 | 0.561 ± 0.000 | 0.982 ± 0.000 | 0.00069 ± 0.00000 | 5.327 ± 0.415 | 0 ± 0 | 45567 ± 0 |
+| MLP | Pooled | 0.9692 ± 0.0047 | 0.062 ± 0.002 | 0.683 ± 0.115 | 0.114 ± 0.004 | 0.055 ± 0.002 | 0.941 ± 0.002 | 0.02995 ± 0.00508 | 0.632 ± 0.075 | 0 ± 0 | 7037 ± 0 |
+| FedAvg | IID | 0.9403 ± 0.0329 | 0.027 ± 0.002 | 0.571 ± 0.352 | 0.050 ± 0.006 | 0.026 ± 0.005 | 0.914 ± 0.013 | 0.05860 ± 0.03406 | 0.698 ± 0.043 | 516600 ± 0 | 7037 ± 0 |
+| FedAvg | Department non-IID | 0.9637 ± 0.0241 | 0.043 ± 0.008 | 0.495 ± 0.295 | 0.075 ± 0.013 | 0.033 ± 0.007 | 0.924 ± 0.012 | 0.03494 ± 0.02498 | 0.704 ± 0.063 | 516600 ± 0 | 7037 ± 0 |
+| FedProx | IID | 0.9420 ± 0.0330 | 0.026 ± 0.004 | 0.552 ± 0.367 | 0.049 ± 0.009 | 0.025 ± 0.005 | 0.912 ± 0.014 | 0.05690 ± 0.03419 | 1.008 ± 0.137 | 516600 ± 0 | 7037 ± 0 |
+| FedProx | Department non-IID | 0.9684 ± 0.0279 | 0.048 ± 0.032 | 0.363 ± 0.268 | 0.076 ± 0.037 | 0.035 ± 0.014 | 0.902 ± 0.023 | 0.02980 ± 0.02872 | 1.002 ± 0.084 | 516600 ± 0 | 7037 ± 0 |
+| FedXgbCyclic | IID | 0.9954 ± 0.0008 | 0.252 ± 0.016 | 0.287 ± 0.137 | 0.255 ± 0.067 | 0.194 ± 0.045 | 0.970 ± 0.008 | 0.00253 ± 0.00124 | 1.316 ± 0.093 | 1746661 ± 52257 | 43591 ± 947 |
+| FedXgbCyclic | Department non-IID | 0.9976 ± 0.0005 | 0.673 ± 0.215 | 0.374 ± 0.193 | 0.462 ± 0.172 | 0.390 ± 0.223 | 0.970 ± 0.023 | 0.00056 ± 0.00045 | 1.196 ± 0.036 | 1658895 ± 98699 | 40905 ± 2443 |
+| FedXgbBagging | IID | 0.9922 ± 0.0038 | 0.152 ± 0.114 | 0.210 ± 0.074 | 0.147 ± 0.041 | 0.065 ± 0.035 | 0.922 ± 0.003 | 0.00551 ± 0.00400 | 1.224 ± 0.084 | 746582 ± 46531 | 40017 ± 1422 |
+| FedXgbBagging | Department non-IID | 0.9924 ± 0.0058 | 0.357 ± 0.524 | 0.157 ± 0.056 | 0.163 ± 0.157 | 0.120 ± 0.134 | 0.934 ± 0.025 | 0.00512 ± 0.00581 | 1.306 ± 0.153 | 695675 ± 52936 | 38675 ± 1905 |
+
+## Six-model comparisons
+
+### IID by user
+
+![Six methods with random whole-user assignment](docs/daily/primary/iid.png)
+
+### Department non-IID
+
+![Six methods with whole-department assignment](docs/daily/primary/department.png)
+
+**Figures 1–2.** Each curve averages three seeds at the union of observed recall or false-positive coordinates by piecewise linear interpolation, preserving vertical jumps. Legends show mean ± sample SD of full trapezoidal areas. ROC displays only the first 25% of the FPR range. Convergence averages logged validation average precision (AP) by communication round with horizontal final centralized references. A round represents different work for each method. Scenario bars show mean ± sample SD at the locked thresholds, with 16, 226 and 2 positive days respectively. Scenario 3 represents only one account.
+
+## Findings and model selection
+
+**Advance FedXgbCyclic to a larger validation study** when limiting false alarms matters and 40 sequential exchanges are feasible. Among the four primary federated methods it led mean F1 and PR-AUC under both assignments. Department clients averaged 47 false alarms and caught 91 of 244 positive days. Missing roughly 153 days limits its use for automatic access decisions.
+
+Pooled XGBoost had higher department-comparison PR-AUC in every seed. Cyclic F1 exceeded its 0.439 in two seeds and fell to 0.268 in the third. The [paired analysis](docs/daily/analysis/README.md) shows substantial uncertainty. The three runs share a single test period. No statistical superiority or production scalability is established.
+
+![Comparison of sequential and bagged boosting](docs/daily/primary/boosting.png)
+
+Bagging reduced department payload by 58% and used eight rounds, with 429 average false alarms. FedAvg and FedProx used the smallest payloads but averaged 2,927 and 2,497 false alarms. All four keep training updates local to assigned shards under the same simulation assumptions. Next, evaluate more time windows, seeds and client counts, measure real latency and dropouts, and agree on an acceptable missed-detection and false-alarm budget before selecting a model.
+
+### Supporting figures
+
+![F1 and PR-AUC under both assignments](docs/daily/primary/distribution.png)
+
+![False alarms and rates](docs/daily/primary/false-positives.png)
+
+| Detection | Federated cost |
+|---|---|
+| ![F1](docs/daily/primary/f1.png) | ![Communication](docs/daily/primary/communication.png) |
+| ![PR-AUC](docs/daily/primary/pr-auc.png) | ![Training time](docs/daily/primary/time.png) |
+| ![Precision and recall](docs/daily/primary/precision-recall.png) | ![Model size](docs/daily/primary/size.png) |
+
+![Performance retained versus same-seed pooled models](docs/daily/primary/retention.png)
+
+Whiskers are sample SD and can extend beyond the metric range. Retention is the mean of paired ratios to the corresponding centralized family. [All 12 figures in PNG, SVG and PDF](docs/daily/primary/README.md#figure-downloads).
+
+## Run the user-day benchmark
+
+For the primary comparison on Apple silicon, install Xcode command-line tools, Homebrew and uv. Obtain [CERT r4.2](https://kilthub.cmu.edu/articles/dataset/Insider_Threat_Test_Dataset/12841247) under its terms and place the archive in Downloads. Use a fresh clone for a new experiment. From the project root on this branch run
+
+```bash
+brew install libomp
+uv venv --python 3.11.15
+source .venv/bin/activate
+uv pip install -r requirements.txt
+uv pip check
+mkdir -p data/raw results
+export OMP_NUM_THREADS=1 MPLCONFIGDIR="$PWD/data/mpl" MPLBACKEND=Agg
+curl -fLsS https://ndownloader.figshare.com/files/24857828 -o data/raw/answers.tar.bz2
+python -m src.unified.daily "$HOME/Downloads/r4.2.tar.bz2"
+python -m pytest -q tests/test_daily.py tests/test_diagnostics.py tests/test_primary.py
+python -m src.unified.run --methods XGBoost MLP FedAvg FedProx FedXgbCyclic FedXgbBagging
+python -m src.unified.primary
+```
+
+With all 30 selected runs already present in results/daily, activate the environment, set the exports above and run only `python -m src.unified.primary`. It reads the local scores and logs, verifies areas and scenario recall, and regenerates docs/daily/primary tables and figures. Local timings will vary. The public aggregates support table checks without private files. Exact curves require local predictions. The complete ten-method audit below additionally replays checkpoints.
+
+## Extended Research Experiments
+
+Horizontal FedTree, FedYogi, FedNova and the federated autoencoder extend the primary study. The original ten-method tables and figures follow for continuity. [Ten-method analysis](docs/daily/analysis/README.md) · [Research report](docs/daily/REPORT.md) · [Research log](RESEARCH_LOG.md)
 
 **FedXgbCyclic had the highest mean federated F1 with department clients (0.462 ± 0.172). FedTree led with randomly assigned users (0.278 ± 0.051).** Under department assignment, cyclic boosting missed about 153 of 244 positive days on average. FedYogi caught more positives but generated about 5,645 false alarms against 47 for cyclic boosting. These are candidates for further research.
 
@@ -76,7 +210,7 @@ The full [figure guide](docs/daily/REPORT.md#figure-guide) explains interpolatio
 
 </details>
 
-### Run the user-day benchmark
+### Reproduce all ten methods
 
 From the project root on macOS arm64, install Apple command-line tools, Homebrew and uv. Obtain the original archive from [CMU](https://kilthub.cmu.edu/articles/dataset/Insider_Threat_Test_Dataset/12841247) under its terms. Keep all native builds and input files local. Use a dedicated checkout for FedTree.
 
@@ -89,7 +223,7 @@ mkdir -p data/raw results
 curl -fLsS https://ndownloader.figshare.com/files/24857828 -o data/raw/answers.tar.bz2
 bash scripts/build_daily.sh
 python -m src.unified.daily "$HOME/Downloads/r4.2.tar.bz2"
-python -m pytest -q
+python -m pytest -q tests/test_daily.py tests/test_diagnostics.py tests/test_primary.py
 python -m src.unified.run
 python -m src.unified.audit
 MPLCONFIGDIR="$PWD/data/mpl" python -m src.unified.figures

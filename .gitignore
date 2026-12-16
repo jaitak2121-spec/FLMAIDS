@@ -35,3 +35,9 @@ __pycache__/
 # Public aggregate figure and supporting metrics
 !docs/daily/assigned/assigned_methods_comparison.csv
 !docs/daily/assigned/assigned_methods_comparison.pdf
+
+# Six-model public summaries and vector figures
+!docs/daily/primary/results.csv
+!docs/daily/primary/seeds.csv
+!docs/daily/primary/convergence.csv
+!docs/daily/primary/*.pdf

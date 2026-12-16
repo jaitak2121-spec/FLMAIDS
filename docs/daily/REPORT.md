@@ -1,5 +1,7 @@
 # FLMAIDS · Independent active user-day study
 
+[Primary six-model research report](primary/README.md) · [Six-model results](primary/results.csv) · [Cyclic versus bagging](primary/README.md#cyclic-versus-bagged-boosting)
+
 **The apparent F1 advantage is conditional.** Department FedXgbCyclic beat pooled XGBoost in two of three seeds, but pooled XGBoost had higher PR-AUC in every seed. Under random assignment, FedTree led federated F1 in all three runs with fewer false alarms than cyclic boosting. Both mean F1 differences were about 0.023 and both reversed in some paired account resamples.
 
 [Detailed comparison and all ten methods](analysis/README.md) · [Full metrics CSV](analysis/all-methods.csv) · [Publication figures](analysis/README.md#figures) · [Department comparison](assigned/README.md)
