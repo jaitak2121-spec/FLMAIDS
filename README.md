@@ -62,6 +62,23 @@ Each of file, HTTP, logon, device and email contributes a daily total and a coun
 
 ## Six-model test results
 
+### IID versus department non-IID
+
+Mean ± sample SD across seeds 17, 29 and 43. Both assignments use the same 84,029 test days. The two centralized models train on pooled data, so their reference scores repeat across assignments.
+
+| Model | IID F1 | Department F1 | IID PR-AUC | Department PR-AUC |
+|---|---:|---:|---:|---:|
+| Centralized XGBoost | 0.439 ± 0.000 | 0.439 ± 0.000 | 0.561 ± 0.000 | 0.561 ± 0.000 |
+| Centralized MLP | 0.114 ± 0.004 | 0.114 ± 0.004 | 0.055 ± 0.002 | 0.055 ± 0.002 |
+| FedAvg | 0.050 ± 0.006 | 0.075 ± 0.013 | 0.026 ± 0.005 | 0.033 ± 0.007 |
+| FedProx | 0.049 ± 0.009 | 0.076 ± 0.037 | 0.025 ± 0.005 | 0.035 ± 0.014 |
+| FedXgbCyclic | 0.255 ± 0.067 | 0.462 ± 0.172 | 0.194 ± 0.045 | 0.390 ± 0.223 |
+| FedXgbBagging | 0.147 ± 0.041 | 0.163 ± 0.157 | 0.065 ± 0.035 | 0.120 ± 0.134 |
+
+FedXgbCyclic led the four primary federated methods on mean F1 and PR-AUC under both assignments. Its department F1 ranged from 0.268 to 0.594. Centralized XGBoost had the highest mean PR-AUC overall.
+
+### Complete results
+
 Mean ± sample SD over three seeds. Each pooled reference appears once and applies to both client distributions. FPR is a fraction. Time is measured in seconds for the selected fit, excluding validation and scoring. File size is measured in bytes. Payload is the counted Flower array bytes sent and received, an estimate of communication that omits network overhead. Zero means no federated exchanges. Central data collection is unmeasured.
 
 | Method | Clients | Accuracy | Precision | Recall | F1 | PR-AUC | ROC-AUC | FPR | Train s | Payload B | File B |
@@ -95,9 +112,29 @@ Mean ± sample SD over three seeds. Each pooled reference appears once and appli
 
 Pooled XGBoost had higher department-comparison PR-AUC in every seed. Cyclic F1 exceeded its 0.439 in two seeds and fell to 0.268 in the third. The [paired analysis](docs/daily/analysis/README.md) shows substantial uncertainty. The three runs share a single test period. No statistical superiority or production scalability is established.
 
+### FedXgbCyclic versus FedXgbBagging
+
+Department non-IID results across the same three seeds. Payload counts model arrays in both directions per selected fit, in decimal MB. The simulation excludes network overhead.
+
+| Metric | FedXgbCyclic | FedXgbBagging |
+|---|---:|---:|
+| F1 | 0.462 ± 0.172 | 0.163 ± 0.157 |
+| PR-AUC | 0.390 ± 0.223 | 0.120 ± 0.134 |
+| Precision | 0.673 ± 0.215 | 0.357 ± 0.524 |
+| Recall | 0.374 ± 0.193 | 0.157 ± 0.056 |
+| False alarms on 83,785 benign days | 47.0 ± 38.0 | 429.0 ± 486.7 |
+| Payload (MB) | 1.659 ± 0.099 | 0.696 ± 0.053 |
+| Communication rounds | 40 | 8 |
+| Trees per round | 1 | 5 |
+| Total trees | 40 | 40 |
+
+Cyclic achieved higher F1 and PR-AUC in all six [matched seed and assignment comparisons](docs/daily/primary/README.md#cyclic-versus-bagged-boosting) and fewer false alarms in four. Bagging reduced mean department payload by **58.1%** and completed training in eight rounds. Each round involved all five clients, while cyclic visited one client at a time.
+
 ![Comparison of sequential and bagged boosting](docs/daily/primary/boosting.png)
 
-Bagging reduced department payload by 58% and used eight rounds, with 429 average false alarms. FedAvg and FedProx used the smallest payloads but averaged 2,927 and 2,497 false alarms. All four keep training updates local to assigned shards under the same simulation assumptions. Next, evaluate more time windows, seeds and client counts, measure real latency and dropouts, and agree on an acceptable missed-detection and false-alarm budget before selecting a model.
+### Implications for deployment
+
+FedAvg and FedProx used the smallest payloads but averaged 2,927 and 2,497 false alarms. All four keep training updates local to assigned shards under the same simulation assumptions. Next, evaluate more time windows, seeds and client counts, measure real latency and dropouts, and agree on an acceptable missed-detection and false-alarm budget before selecting a model.
 
 ### Supporting figures
 
