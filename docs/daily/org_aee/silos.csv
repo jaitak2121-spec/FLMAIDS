@@ -1,0 +1,22 @@
+seed,client,org,users,days,positive,tier
+17,1,1 - Adminstration,67,21795,22,1
+17,2,2 - ResearchAndEngineering,222,73263,244,1
+17,3,3 - Manufacturing,154,50874,163,2
+17,4,4 - Finance,13,4529,26,3
+17,5,5 - SalesAndMarketing,228,75400,161,1
+17,6,6 - PurchasingAndContracts,14,4853,27,3
+17,7,7 - Unknown,2,692,0,1
+29,1,1 - Adminstration,73,23922,56,1
+29,2,2 - ResearchAndEngineering,234,78017,188,1
+29,3,3 - Manufacturing,150,49759,224,2
+29,4,4 - Finance,9,3126,26,3
+29,5,5 - SalesAndMarketing,221,73506,212,1
+29,6,6 - PurchasingAndContracts,11,3950,0,3
+29,7,7 - Unknown,2,692,0,1
+42,1,1 - Adminstration,73,23736,55,1
+42,2,2 - ResearchAndEngineering,232,76161,216,1
+42,3,3 - Manufacturing,141,47016,129,2
+42,4,4 - Finance,11,3719,26,3
+42,5,5 - SalesAndMarketing,230,75731,223,1
+42,6,6 - PurchasingAndContracts,12,4152,27,3
+42,7,7 - Unknown,1,346,0,1

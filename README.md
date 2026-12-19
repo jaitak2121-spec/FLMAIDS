@@ -1,3 +1,70 @@
+# FLMAIDS | Research validation
+
+Can organizations detect malicious activity without pooling raw records for training? We compared six models, verified prior claims from saved models and tested what happens when a detector drives an access decision. This branch evaluates a single-host simulation. It preserves the earlier experiments below.
+
+[Supervisor brief](docs/validation/SUPERVISOR.md) · [Research report](docs/validation/REPORT.md) · [All figures](docs/validation/FIGURES.md) · [Reproduce](docs/validation/REPRODUCE.md) · [Paper draft](docs/validation/PAPER.md)
+
+## Accuracy and execution time
+
+Five paired seeds on the same 84,029 future active account-days. Federated models use five department groups. Times cover fitting and model handling on one Apple M2. Whiskers show sample SD. Centralized rows use the union of local training records.
+
+![Five-seed mean accuracy and elapsed time](docs/validation/figures/supervisor.png)
+
+| Method | Accuracy (%) | Training (s) | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|---:|
+| Centralized XGBoost | 99.980 | 1.693 | .967 | .963 | .965 |
+| Centralized MLP | 99.094 | .748 | .253 | .732 | .354 |
+| FedAvg | 94.947 | .643 | .043 | .672 | .079 |
+| FedProx | 94.715 | .902 | .038 | .613 | .070 |
+| FedXgbCyclic | 99.914 | 2.477 | .816 | .932 | .865 |
+| FedXgbBagging | 99.936 | 1.474 | .900 | .884 | .889 |
+
+**Decision.** Advance bagging for parallel training. Cyclic caught more malicious days in the five-seed run but averaged 56 false alarms versus 25. Across ten seeds bagging and cyclic reached 99.917% and 99.914% with F1 of .867 and .862. Their small detection gap is uncertain. Always predicting benign already gives 99.710% accuracy and catches zero threats.
+
+**Cost.** Five concurrent bagging workers took 1.474 s versus 2.994 s sequentially. The five-thread pooled control took 1.656 s. Each local tree sees only one shard, so equal tree counts give the pooled model five times the row exposures. Centralized XGBoost achieved the best accuracy. These results cannot establish superiority over the [published MAIDS study](docs/validation/MAIDS.md), which used an extended three-class task and gives no matching elapsed time.
+
+[Per-seed measurements](docs/validation/primary/runs.csv) · [Means, SD and intervals](docs/validation/summary.csv) · [Accuracy versus time](docs/validation/figures/pareto.png) · [Timing boundaries](docs/validation/SPEED.md)
+
+## Architecture and status
+
+~~~mermaid
+flowchart TD
+  A[CERT logs and separate answer key] --> B[Offline simulator and chronological split]
+  B --> C[Site activity counts and prior account history]
+  C --> D[Training-only moments and 48 features]
+  D --> E[Pooled XGBoost or MLP reference]
+  D --> F[Local MLP updates]
+  D --> G[Concurrent local trees]
+  D --> H[Sequential booster handoff]
+  F --> I[FedAvg or FedProx weighted mean]
+  G --> J[FedXgbBagging server append]
+  H --> K[FedXgbCyclic]
+  I --> L[Validation cutoff and frozen checkpoint]
+  J --> L
+  K --> L
+  E --> L
+  L --> M[Day-end detection and held-out evaluation]
+  M --> N[Tree models plus eligibility proxy]
+  N --> O{Simulated decision}
+  O -->|Allow| P[Authenticated encryption of demo record]
+  O -->|Deny| Q[Withhold record]
+  L -. Separate test .-> R[Loopback mTLS and hybrid key exchange]
+  R -. Future .-> S[Independent site deployment]
+~~~
+
+**Implemented and measured.** Same-account malicious observables define 966 positive days among 330,452 active days. Use 16 daily activity features and 32 causal history features. Train through October 2010, validate through December, then score January–May 2011. Thresholds maximize validation F1. Trees use 120 depth-five updates. MLPs use ten passes. Seeds 17, 29, 43, 59 and 71 drive the main analysis. [Audit](docs/validation/AUDIT.md) · [Statistics](docs/validation/STATS.md) · [Team protocol comparison](docs/validation/RECONCILIATION.md)
+
+**Scale.** At 3, 5, 7, 10 and 20 department clients, bagging F1 averaged .897, .889, .747, .663 and .585. More clients meant fewer local passes and sometimes no local positives. [Client results](docs/validation/figures/scale.png) · [Site counts](docs/validation/scale/clients.csv)
+
+**Integration.** The [Agent Eligibility Estimation prototype](docs/validation/AEE.md) uses proxy evidence. With automatic blocking, bagging falsely denies 1.89% of benign days. Keep it in simulation. The [seven-site adaptive encryption experiment](docs/daily/org_aee/README.md) answers a different question. [Security tests](docs/validation/SECURITY.md) cover local authenticated payloads, TLS 1.3 and hybrid key exchange. Real authorization logs, isolated hosts, secure aggregation and an independent holdout remain open.
+
+**Research contribution.** A reproducible comparison of detection, elapsed time and the cost of local training, including negative policy results. [Prior work](docs/validation/RELATED.md) · [Limitations](docs/validation/LIMITATIONS.md)
+
+The owner was assigned FedAvg and cyclic, the teammate FedProx and bagging. The benchmark independently implements both assignments. Historical FedTree, FedNova, FedYogi, autoencoder and [parallel controls](docs/daily/parallel/README.md) remain separate. To rerun, follow the [environment and commands](docs/validation/REPRODUCE.md).
+
+<details>
+<summary>Historical README and original budgets, results and status at cbe1621</summary>
+
 # FLMAIDS
 
 Can sites keep activity records local during training and still detect malicious behavior with a manageable number of false alarms? FLMAIDS evaluates this question with two centralized classifiers and four federated methods on CMU CERT r4.2. The current prototype scores **one active account at the end of one day**. Connecting these scores to malicious-agent detection in MAIDS remains future work.
@@ -392,3 +459,5 @@ Edit a copy of configs/default.json and pass `--config path.json --out results/n
 [McMahan et al.](https://arxiv.org/abs/1602.05629) motivate example-weighted local training. [Li et al.](https://arxiv.org/abs/1812.06127) introduce a proximal penalty for heterogeneous clients. [Beutel et al.](https://arxiv.org/abs/2007.14390) describe Flower's client and server abstractions. Implementation references include [Flower PyTorch](https://flower.ai/docs/framework/tutorial-quickstart-pytorch.html), [XGBoost examples](https://flower.ai/docs/examples/xgboost-comprehensive.html), [FedXgbCyclic](https://flower.ai/docs/framework/ref-api/flwr.serverapp.strategy.FedXgbCyclic.html), [PyTorch weighted BCE](https://docs.pytorch.org/docs/stable/generated/torch.nn.modules.loss.BCEWithLogitsLoss.html), [XGBoost](https://xgboost.readthedocs.io/en/stable/python/python_api.html) and [FedTree](https://github.com/Xtra-Computing/FedTree).
 
 The independent daily pipeline above implements FedProx and bagging separately from this historical runner. Future work includes rolling time windows, a larger seed study and authenticated distributed execution. Thanks to the academic supervision and student research team, CMU CERT and the upstream authors. Third-party projects remain under their respective licenses.
+
+</details>

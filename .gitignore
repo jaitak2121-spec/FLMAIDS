@@ -41,3 +41,11 @@ __pycache__/
 !docs/daily/primary/seeds.csv
 !docs/daily/primary/convergence.csv
 !docs/daily/primary/*.pdf
+
+# Reviewed follow-up and validation aggregates
+!docs/daily/parallel/*.csv
+!docs/daily/org_aee/*.csv
+!docs/daily/org_aee/*.pdf
+!docs/validation/*.csv
+!docs/validation/*/*.csv
+!docs/validation/figures/*.pdf

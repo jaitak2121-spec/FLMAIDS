@@ -10,3 +10,5 @@ pyarrow
 pytest
 indexed-bzip2
 ruff
+cryptography
+scipy
