@@ -9,4 +9,5 @@ seaborn
 pyarrow
 pytest
 indexed-bzip2
+cryptography
 ruff

@@ -15,6 +15,7 @@
 *.log
 data/
 results/
+results_*/
 references/
 __pycache__/
 .*cache/
@@ -41,3 +42,6 @@ __pycache__/
 !docs/daily/primary/seeds.csv
 !docs/daily/primary/convergence.csv
 !docs/daily/primary/*.pdf
+
+# FL + AEE & Allow/Step-Up/Deny public aggregate tables
+!docs/aee/*.csv

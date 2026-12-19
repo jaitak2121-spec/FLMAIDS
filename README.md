@@ -2,7 +2,7 @@
 
 Can sites keep activity records local during training and still detect malicious behavior with a manageable number of false alarms? FLMAIDS evaluates this question with two centralized classifiers and four federated methods on CMU CERT r4.2. The current prototype scores **one active account at the end of one day**. Connecting these scores to malicious-agent detection in MAIDS remains future work.
 
-[Six-model report](docs/daily/primary/README.md) · [Results CSV](docs/daily/primary/results.csv) · [Protocol](docs/DAILY_PROTOCOL.md) · [Run instructions](#run-the-user-day-benchmark) · [Extended research](#extended-research-experiments) · [Earlier user-level study](#earlier-user-level-study)
+[Six-model report](docs/daily/primary/README.md) · [FL + AEE & Allow/Deny report](docs/aee/README.md) · [Results CSV](docs/daily/primary/results.csv) · [Protocol](docs/DAILY_PROTOCOL.md) · [Run instructions](#run-the-user-day-benchmark) · [Extended research](#extended-research-experiments) · [Earlier user-level study](#earlier-user-level-study)
 
 ## Research workflow
 
@@ -26,12 +26,12 @@ flowchart TD
     classDef complete fill:#ddf5ec,stroke:#197456,color:#123c30
     classDef review fill:#fff0c2,stroke:#af7600,color:#543800
     classDef pending fill:#eef1f7,stroke:#66778b,color:#182838
-    class A,B,C,D,E,F,G,H,I complete
+    class A,B,C,D,E,F,G,H,I,K,L complete
     class J review
-    class K,L,M,N pending
+    class M,N pending
 ```
 
-**Completed** (green) through common evaluation and comparison. **In review** (amber) is model selection. **Pending** (gray) are AEE integration, allow/deny policy, security including quantum-resistant communication, and end-to-end evaluation. See the [security research plan](src/security/README.md).
+**Completed** (green) through common evaluation, comparison, [FL + AEE integration and Allow/Step-Up/Deny access control](docs/aee/README.md) (`flmaids/`). **In review** (amber) is shortlist model selection. **Pending** (gray) are transport/post-quantum security layer implementation and final distributed evaluation. See the [FL + AEE technical guide](docs/aee/IMPLEMENTATION.md) and [security research plan](src/security/README.md).
 
 ## Approaches and original assignments
 
