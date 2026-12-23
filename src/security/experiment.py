@@ -1,27 +1,36 @@
 """Two processes on one host. Only serialized models cross the measured TCP links."""
 
-import argparse, json, os, random, socket, tempfile, threading
+import argparse
+import json
 import multiprocessing as mp
+import os
+import random
+import socket
+import tempfile
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from time import perf_counter as clock, process_time
+from time import perf_counter as clock
+from time import process_time
+
 import numpy as np
 import pandas as pd
 import psutil
 import xgboost as xgb
-from src.security.identity import generate, SUITES
+
+from src.security.identity import SUITES, generate
 from src.security.tls import Context
 from src.validation.bench import (
-    WORK,
+    BAG,
     FRAME,
     SEEDS,
-    BAG,
-    prepare,
+    WORK,
     aggregate_bagging,
     local_tree,
-    tree,
     metrics,
+    prepare,
     threshold,
+    tree,
 )
 from src.validation.eligibility import inputs
 
@@ -105,15 +114,15 @@ def coordinator(pipe, root):
             for s in listeners:
                 s.close()
             pipe.send(
-                dict(
-                    events=events,
-                    final_send=final_send,
-                    aggregate_s=aggregate,
-                    wire_bytes=volume,
-                    payload_bytes=payload,
-                    handshake_sum_s=setup or None,
-                    server_cpu=process_time() - start_cpu,
-                )
+                {
+                    "events": events,
+                    "final_send": final_send,
+                    "aggregate_s": aggregate,
+                    "wire_bytes": volume,
+                    "payload_bytes": payload,
+                    "handshake_sum_s": setup or None,
+                    "server_cpu": process_time() - start_cpu,
+                }
             )
 
 
@@ -124,17 +133,17 @@ def trial(pool, pipe, root, shards, profiles, seed, mode, fresh, rounds, monitor
     pipe.send((names, run, rounds, fresh))
     channels = [Context(root, name, f"client{i + 1}") for i, name in enumerate(names)]
     ports = pipe.recv()
-    params = dict(
-        objective="binary:logistic",
-        tree_method="hist",
-        seed=seed,
-        base_score=0.5,
-        nthread=1,
-        max_depth=5,
-        eta=0.4 / n,
-        scale_pos_weight=5,
-        reg_lambda=1,
-    )
+    params = {
+        "objective": "binary:logistic",
+        "tree_method": "hist",
+        "seed": seed,
+        "base_score": 0.5,
+        "nthread": 1,
+        "max_depth": 5,
+        "eta": 0.4 / n,
+        "scale_pos_weight": 5,
+        "reg_lambda": 1,
+    }
     gate = threading.Semaphore(5)
 
     def site(i):

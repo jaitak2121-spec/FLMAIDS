@@ -2,8 +2,8 @@
 
 import json
 import struct
-from pathlib import Path
 from hashlib import sha256
+from pathlib import Path
 
 SUITES = json.loads(Path("configs/security/suites.json").read_text())
 HEADER = struct.Struct("!16sIBBI32s")

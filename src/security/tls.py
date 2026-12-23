@@ -1,10 +1,13 @@
 """OpenSSL policy binding. No fallback on connection or verification failure."""
 
-import socket, struct
-from time import perf_counter
+import socket
+import struct
 from functools import lru_cache
+from time import perf_counter
+
 from cffi import FFI
-from src.security.base import Stream, SUITES
+
+from src.security.base import SUITES, Stream
 
 ffi = FFI()
 ffi.cdef("""

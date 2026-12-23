@@ -1,8 +1,10 @@
-import socket, os
+import os
+import socket
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from concurrent.futures import ThreadPoolExecutor
-from src.security.identity import generate, SUITES
+
+from src.security.identity import SUITES, generate
 from src.security.tls import Context
 
 

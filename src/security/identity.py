@@ -2,6 +2,7 @@
 
 import subprocess
 from pathlib import Path
+
 from src.security.base import SUITES
 
 OPENSSL = Path("/opt/homebrew/opt/openssl@3/bin/openssl")

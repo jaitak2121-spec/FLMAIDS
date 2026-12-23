@@ -1,12 +1,15 @@
 """Run against an isolated, reviewed PR export on PYTHONPATH, never import at runtime."""
 
+from unittest.mock import patch
+
 import numpy as np
 import pandas as pd
 import xgboost as xgb
-from unittest.mock import patch
-from src.validation.bridge import FRAME, FEATURES, split, context_features, study
-from src.validation.bench import prepare, BAG, tree, WORK
-from flmaids import federated_xgb as pr, flower_app as app
+from flmaids import federated_xgb as pr
+from flmaids import flower_app as app
+
+from src.validation.bench import BAG, WORK, prepare, tree
+from src.validation.bridge import FEATURES, FRAME, context_features, split, study
 
 
 def main():
@@ -22,15 +25,16 @@ def main():
     d = {}
     for k, m in zip(["train", "val", "test"], [train, v, test]):
         idx = f[m].sort_values(["user", "day"]).index
-        d[k] = dict(
-            X=x[idx],
-            y=f.label.to_numpy()[idx],
-            df=f.loc[idx, ["user", "day", "org_unit", "scenario", "label"]].reset_index(
-                drop=True
-            ),
-        )
+        d[k] = {
+            "X": x[idx],
+            "y": f.label.to_numpy()[idx],
+            "df": f.loc[
+                idx, ["user", "day", "org_unit", "scenario", "label"]
+            ].reset_index(drop=True),
+        }
     rows = []
     for fn in (pr.run_bagging, pr.run_cyclic):
+        old = None
         for use in (False, True):
             r, s, _, _ = fn(data=d, use_aee=use, save=False, verbose=False)
             if use:
@@ -69,17 +73,17 @@ def main():
     for _ in range(24):
         updates = []
         for mat in mats:
-            params = dict(
-                objective="binary:logistic",
-                base_score=0.5,
-                eta=0.08,
-                seed=17,
-                nthread=1,
-                reg_lambda=1,
-                tree_method="hist",
-                max_depth=5,
-                scale_pos_weight=5,
-            )
+            params = {
+                "objective": "binary:logistic",
+                "base_score": 0.5,
+                "eta": 0.08,
+                "seed": 17,
+                "nthread": 1,
+                "reg_lambda": 1,
+                "tree_method": "hist",
+                "max_depth": 5,
+                "scale_pos_weight": 5,
+            }
             b = xgb.train(
                 params,
                 mat,
