@@ -6,6 +6,10 @@
 
 [Speaking guide](docs/security/SPEAKING.md) · [Research results](docs/security/REPORT.md) · [All 16 figures](docs/security/FIGURES.md) · [Threat model](docs/security/THREATS.md) · [PR 1 review](docs/security/REVIEW.md) · [Reproduce](docs/security/REPRODUCE.md)
 
+### Follow-up on balanced accuracy
+
+The [six-model FedXgbBagging + AEE study](docs/security/TARGET.md) reached **98.72% mean balanced accuracy, 86.01% precision and 91.07% F1** across ten department partitions. Five of ten seeds met all three targets. This 900-tree blend has a higher budget than the 120-tree transport benchmark below. Precision varied substantially across partitions.
+
 ### Findings
 
 [Balanced 1:1 check and teammate threshold comparison](docs/security/REVIEW.md#balanced-test-on-our-chronological-models) confirm 95.36% balanced accuracy for the original bagging cutoff. The PR risk score at 97% validation specificity reaches 98.37% balanced accuracy with 8.33% precision on the full test set.
