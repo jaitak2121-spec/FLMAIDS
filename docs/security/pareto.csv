@@ -1,0 +1,47 @@
+scope,connections,profile,pareto,seconds,bytes
+authenticated,fresh,S1,False,1.7107298207003623,16637846.6
+authenticated,fresh,S2,False,1.5803817460000573,16641681.0
+authenticated,fresh,S3,True,1.579124146002141,16637841.5
+authenticated,fresh,S4,False,1.6215915915010555,20143208.5
+authenticated,fresh,S5,False,1.6646214126012637,21503048.5
+authenticated,fresh,S6,False,1.6006990211011725,16913606.0
+authenticated,fresh,H1,False,1.6559440249984618,20150888.5
+authenticated,fresh,H2,False,1.714649862499209,21526328.5
+authenticated,fresh,HA,False,1.695024654098961,20618538.1
+PQ exchange,fresh,S4,False,1.6215915915010555,20143208.5
+PQ exchange,fresh,S5,False,1.6646214126012637,21503048.5
+PQ exchange,fresh,S6,True,1.6006990211011725,16913606.0
+PQ exchange,fresh,H1,False,1.6559440249984618,20150888.5
+PQ exchange,fresh,H2,False,1.714649862499209,21526328.5
+PQ exchange,fresh,HA,False,1.695024654098961,20618538.1
+PQ both,fresh,S4,True,1.6215915915010555,20143208.5
+PQ both,fresh,S5,False,1.6646214126012637,21503048.5
+PQ both,fresh,H1,False,1.6559440249984618,20150888.5
+PQ both,fresh,H2,False,1.714649862499209,21526328.5
+PQ both,fresh,HA,False,1.695024654098961,20618538.1
+hybrid PQ both,fresh,H1,True,1.6559440249984618,20150888.5
+hybrid PQ both,fresh,H2,False,1.714649862499209,21526328.5
+hybrid PQ both,fresh,HA,False,1.695024654098961,20618538.1
+authenticated,persistent,S1,False,1.8648725455008388,16369726.1
+authenticated,persistent,S2,True,1.5513066208994133,16369886.3
+authenticated,persistent,S3,True,1.6104605957996683,16369726.1
+authenticated,persistent,S4,False,1.5791258540986746,16515763.5
+authenticated,persistent,S5,False,1.6147398709013943,16572423.5
+authenticated,persistent,S6,False,1.5850142041977962,16381218.6
+authenticated,persistent,H1,False,1.6186483333003707,16516083.5
+authenticated,persistent,H2,False,1.7683358001006126,16573393.5
+authenticated,persistent,HA,False,1.663171895701089,16535568.9
+PQ exchange,persistent,S4,True,1.5791258540986746,16515763.5
+PQ exchange,persistent,S5,False,1.6147398709013943,16572423.5
+PQ exchange,persistent,S6,True,1.5850142041977962,16381218.6
+PQ exchange,persistent,H1,False,1.6186483333003707,16516083.5
+PQ exchange,persistent,H2,False,1.7683358001006126,16573393.5
+PQ exchange,persistent,HA,False,1.663171895701089,16535568.9
+PQ both,persistent,S4,True,1.5791258540986746,16515763.5
+PQ both,persistent,S5,False,1.6147398709013943,16572423.5
+PQ both,persistent,H1,False,1.6186483333003707,16516083.5
+PQ both,persistent,H2,False,1.7683358001006126,16573393.5
+PQ both,persistent,HA,False,1.663171895701089,16535568.9
+hybrid PQ both,persistent,H1,True,1.6186483333003707,16516083.5
+hybrid PQ both,persistent,H2,False,1.7683358001006126,16573393.5
+hybrid PQ both,persistent,HA,False,1.663171895701089,16535568.9

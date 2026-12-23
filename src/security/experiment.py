@@ -254,11 +254,24 @@ def main():
     p.add_argument("--clients", nargs="+", type=int, default=[5])
     p.add_argument("--fresh", action="store_true")
     p.add_argument("--tag", default="training")
+    p.add_argument(
+        "--policy",
+        action="store_true",
+        help="Replay the locked validation policy after model delivery",
+    )
     args = p.parse_args()
+    if args.policy and (
+        args.clients != [5] or args.tag in ("training", "fresh", "scale")
+    ):
+        p.error("Policy replay needs a separate --tag and five clients")
+    if not args.tag.replace("_", "").isalnum():
+        p.error("Invalid output tag")
+    if not set(args.clients) <= {3, 5, 7, 10, 20}:
+        p.error("Missing reference client count")
     file = PUB / (args.tag + ".csv")
     rows = pd.read_csv(file).to_dict("records") if file.exists() else []
     frame = pd.read_parquet(FRAME, filters=[("date", "<", pd.Timestamp("2011-01-01"))])
-    test, tx, _ = inputs()
+    test, tx, states = inputs()
     s = test.scenario.to_numpy()
     with tempfile.TemporaryDirectory() as folder, ThreadPoolExecutor(10) as pool:
         root = Path(folder)
@@ -330,6 +343,29 @@ def main():
                             identical=True,
                             **metrics(s > 0, scores, cutoff, s),
                         )
+                        if args.policy:
+                            from src.security.access import replay
+
+                            locks = pd.read_csv(
+                                PUB / "alpha.csv",
+                                converters={"cut": float, "raw_cut": float},
+                            )
+                            lock = locks[locks.selected & (locks.seed == seed)].iloc[0]
+                            assert lock.raw_cut == cutoff
+                            actions = replay(
+                                test[["user", "date"]],
+                                states,
+                                scores,
+                                cutoff,
+                                lock.alpha,
+                                lock.cut,
+                            )
+                            denies = np.array(actions) == 4
+                            row.update(
+                                policy_tp=int(denies[s > 0].sum()),
+                                policy_fp=int(denies[s == 0].sum()),
+                                challenges=actions.count(3),
+                            )
                         rows.append(row)
                         pd.DataFrame(rows).to_csv(file, index=False)
                         print(

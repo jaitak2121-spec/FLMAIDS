@@ -106,3 +106,26 @@ class Gate:
             cipher = AESGCM(key)
         msg = cipher.encrypt(nonce, data, aad)
         return cipher.decrypt(nonce, msg, aad)
+
+
+def replay(frame, states, scores, raw_cut, alpha, cut):
+    """Day-close gate on the newly delivered booster outputs. No label inputs."""
+    gate = Gate()
+    previous = {}
+    actions = []
+    body = bytes(4096)
+    for i, (user, day, account, value) in enumerate(
+        zip(frame.user, frame.date, states, scores, strict=True)
+    ):
+        now = day.toordinal()
+        if user in gate.revoked:
+            gate.reinstate(user)  # simulated daily review
+        risk, previous[user] = update(float(value), raw_cut, previous.get(user), alpha)
+        level = decision(calibrate(risk, cut), account)
+        if level == 3:
+            gate.mock_approval(user, "demo", i, now)
+        clear = gate.request(user, "demo", i, now, level, body)
+        if clear != (None if level == 4 else body):
+            raise RuntimeError("unexpected decision")
+        actions.append(level)
+    return actions
