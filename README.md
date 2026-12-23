@@ -1,4 +1,71 @@
-# FLMAIDS | Research validation
+# FLMAIDS
+
+## Phase 2 — Quantum-Resistant Security Evaluation
+
+**FedXgbBagging remains the training algorithm in every transport comparison.** Five clients train one tree apiece from the same ensemble. A trusted server authenticates the clients, reads their updates and appends the trees in site order. Encryption protects updates in transit. The server sees their contents.
+
+[Speaking guide](docs/security/SPEAKING.md) · [Research results](docs/security/REPORT.md) · [All 16 figures](docs/security/FIGURES.md) · [Threat model](docs/security/THREATS.md) · [PR 1 review](docs/security/REVIEW.md) · [Reproduce](docs/security/REPRODUCE.md)
+
+### Findings
+
+Ten paired seeds, five department clients, 24 rounds, 120 trees, two processes on one Apple M2. All configurations reproduced the same test predictions. Mean accuracy **99.9167%**, balanced accuracy **95.36%**, recall **90.78%**, F1 **86.68%**. Always benign scores 99.710% accuracy with zero recall. Training time includes model transfer and final redistribution. The table gives mean seconds and decimal MB per persistent fit.
+
+| Profile | TLS 1.3 exchange and authentication | Record cipher | Seconds | MB |
+|---|---|---|---:|---:|
+| S0 | Laboratory plaintext | None | 1.594 | 16.332 |
+| S1 | X25519, ECDSA | AES-128-GCM | 1.865 | 16.370 |
+| S2 | X25519, ECDSA | AES-256-GCM | 1.551 | 16.370 |
+| S3 | X25519, ECDSA | ChaCha20-Poly1305 | 1.610 | 16.370 |
+| S4 | ML-KEM-768, ML-DSA-65 | AES-256-GCM | 1.579 | 16.516 |
+| S5 | ML-KEM-1024, ML-DSA-87 | AES-256-GCM | 1.615 | 16.572 |
+| S6 | X25519 + ML-KEM-768, ECDSA | AES-256-GCM | 1.585 | 16.381 |
+| H1 | X25519 + ML-KEM-768, ML-DSA-65 | AES-256-GCM | 1.619 | 16.516 |
+| H2 | P-384 + ML-KEM-1024, ML-DSA-87 | AES-256-GCM | 1.768 | 16.573 |
+| HA | Historical site risk selects H1 or H2 | AES-256-GCM | 1.663 | 16.536 |
+
+![Training times including connection setup](docs/security/figures/seconds.png)
+
+**Recommendation.** Use H1 for research requiring both hybrid exchange and post-quantum authentication. S4 recorded the lowest mean among fully PQ-authenticated options. S6 costs fewer bytes and retains classical authentication. The paired H1 minus S2 time difference was +.067 s with a 95% interval from −.026 to +.161 s. The experiment does not establish a general speed winner. HQC-192 and SLH-DSA were evaluated separately as components. [Aggregate statistics](docs/security/summary.csv) · [Paired differences](docs/security/effects.csv) · [Per-seed runs](docs/security/training.csv)
+
+~~~mermaid
+flowchart TD
+  A[CERT r4.2 chronological features] --> B[Local department shards]
+  B --> C[Concurrent FedXgbBagging clients]
+  C -->|Selected profile, local trees| D[Trusted aggregation server]
+  D -->|Same profile, global ensemble| C
+  D --> E[Delivered model and validation cutoff]
+  E --> F[Day-end detection]
+  F --> G[Agent eligibility and causal EWMA]
+  G --> H{Simulated cloud access}
+  H --> I[Allow or monitor]
+  H --> J[Step-up requires simulated approval]
+  H --> K[Deny, revoke and record local alert]
+~~~
+
+### Roadmap
+
+1. **FL comparison** completed for the common simulated benchmark.
+2. **FedXgbBagging selection** completed for parallel local training.
+3. **Six security configurations** implemented and evaluated on loopback, plus S0 and three hybrid extensions.
+4. **Eligibility and EWMA** measured with behavioral proxies. Authoritative entitlement data remain absent.
+5. **Adaptive encryption and access** tested in simulation. Real MFA and operational alert delivery remain open.
+6. **Integrated evaluation** verified on one host. Independent organizations, external validation and production authorization remain open.
+
+Validation selected EWMA α=.50. The revised policy denied 91.31% of simulated malicious days and produced 1,611 unnecessary step-up prompts per test period. Human verification time was excluded. Keep this policy experimental.
+
+### Running the benchmark
+
+Use Python 3.11.15 and Homebrew OpenSSL 3.6.5 on Apple silicon. The [runbook](docs/security/REPRODUCE.md) covers the remaining prerequisites, frozen predictions, exact PR export, separate comparisons and full rerun commands. With the reference data and pinned environment ready, a short check is
+
+~~~bash
+uv pip install -r requirements.txt -r configs/security/requirements.txt
+bash scripts/build_security.sh
+python -m src.security.smoke
+python -m src.security.experiment --profiles S0 S4 S6 H1 --seeds 17 --tag quick
+~~~
+
+## Previous validation study
+
 
 Can organizations detect malicious activity without pooling raw records for training? We compared six models, verified prior claims from saved models and tested what happens when a detector drives an access decision. This branch evaluates a single-host simulation. It preserves the earlier experiments below.
 
