@@ -1,9 +1,47 @@
 {
-  "S0": ["plaintext", "none", "none"],
-  "S1": ["TLS_AES_128_GCM_SHA256", "X25519", "ecdsa_secp256r1_sha256"],
-  "S2": ["TLS_AES_256_GCM_SHA384", "X25519", "ecdsa_secp256r1_sha256"],
-  "S3": ["TLS_CHACHA20_POLY1305_SHA256", "X25519", "ecdsa_secp256r1_sha256"],
-  "S4": ["TLS_AES_256_GCM_SHA384", "MLKEM768", "mldsa65"],
-  "S5": ["TLS_AES_256_GCM_SHA384", "MLKEM1024", "mldsa87"],
-  "S6": ["TLS_AES_256_GCM_SHA384", "X25519MLKEM768", "ecdsa_secp256r1_sha256"]
+  "S0": [
+    "plaintext",
+    "none",
+    "none"
+  ],
+  "S1": [
+    "TLS_AES_128_GCM_SHA256",
+    "X25519",
+    "ecdsa_secp256r1_sha256"
+  ],
+  "S2": [
+    "TLS_AES_256_GCM_SHA384",
+    "X25519",
+    "ecdsa_secp256r1_sha256"
+  ],
+  "S3": [
+    "TLS_CHACHA20_POLY1305_SHA256",
+    "X25519",
+    "ecdsa_secp256r1_sha256"
+  ],
+  "S4": [
+    "TLS_AES_256_GCM_SHA384",
+    "MLKEM768",
+    "mldsa65"
+  ],
+  "S5": [
+    "TLS_AES_256_GCM_SHA384",
+    "MLKEM1024",
+    "mldsa87"
+  ],
+  "S6": [
+    "TLS_AES_256_GCM_SHA384",
+    "X25519MLKEM768",
+    "ecdsa_secp256r1_sha256"
+  ],
+  "H1": [
+    "TLS_AES_256_GCM_SHA384",
+    "X25519MLKEM768",
+    "mldsa65"
+  ],
+  "H2": [
+    "TLS_AES_256_GCM_SHA384",
+    "SecP384r1MLKEM1024",
+    "mldsa87"
+  ]
 }
