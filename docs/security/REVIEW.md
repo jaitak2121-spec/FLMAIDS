@@ -30,3 +30,17 @@ We rebuilt the contributor's frame from the supplied CERT r4.2 archive at seed 4
 [Replay metrics](unseen.csv) show exact agreement within each local encrypted/plain pair. Bagging added seven trees per round and took 11.1 s with AEE (47.05 MB, 25.31 ms channel crypto). Cyclic added one per step and took 6.0 s (6.99 MB, 6.64 ms channel crypto). Different checkpoint choices are observable. The root cause of the score differences remains unresolved. Compare per-split feature digests, package versions and per-step validation scores before treating the submitted scores as reproduced.
 
 The [original policy replay](unseen_policy.csv) estimates 82.83% and 80.08% lower crypto latency for bagging and cyclic respectively against the fixed heavy 4 KiB operation. These estimates exclude training and the full access workflow. They do not measure end-to-end savings.
+
+## Balanced test on our chronological models
+
+[Per-seed metrics](balance.csv) apply the contributor's actual risk and threshold functions to our frozen five-department models. We recomputed and matched all 20 saved prediction arrays. Each score uses either a validation F1 cutoff or the 97th percentile of benign validation scores. PR1 uses per-user causal EWMA with α=.25, reset separately for validation and test. No test-based cutoff optimization or retraining was performed.
+
+| Model and score | Validation rule | Balanced accuracy ± seed SD | Sampled 1:1 accuracy | Full accuracy | Precision | Recall | F1 | Mean false alerts |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Bagging raw | F1 | 95.36 ± 2.53% | 95.36% | 99.917% | 83.91% | 90.78% | .8668 | 47.5 |
+| Bagging PR1 | F1 | 95.38 ± 2.97% | 95.38% | 99.918% | 83.99% | 90.82% | .8674 | 46.7 |
+| Bagging PR1 | 97% specificity | 98.37 ± 0.14% | 98.36% | 96.794% | 8.33% | 99.96% | .1538 | 2693.6 |
+| Cyclic PR1 | F1 | 94.85 ± 4.35% | 94.85% | 99.919% | 85.60% | 89.75% | .8679 | 43.2 |
+| Cyclic PR1 | 97% specificity | 98.41 ± 0.16% | 98.41% | 96.831% | 8.46% | 100% | .1560 | 2662.8 |
+
+All metrics except sampled accuracy use all 84,029 days. We verified equal class weighting exactly equals balanced accuracy. For the sampled check we kept all 244 malicious days and drew 244 benign days without replacement per draw, repeating 1,000 times with RNG seed 42 and identical draws across methods. We sampled after scoring to preserve history. Means span ten model seeds on one test window. Repeated draws are a sensitivity check and provide no independent evidence of generalization. The specificity rule is unsuitable for automatic denial at this alert volume.

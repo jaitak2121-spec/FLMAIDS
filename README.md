@@ -8,6 +8,8 @@
 
 ### Findings
 
+[Balanced 1:1 check and teammate threshold comparison](docs/security/REVIEW.md#balanced-test-on-our-chronological-models) confirm 95.36% balanced accuracy for the original bagging cutoff. The PR risk score at 97% validation specificity reaches 98.37% balanced accuracy with 8.33% precision on the full test set.
+
 Ten paired seeds, five department clients, 24 rounds, 120 trees, two processes on one Apple M2. All configurations reproduced the same test predictions. Mean accuracy **99.9167%**, balanced accuracy **95.36%**, recall **90.78%**, F1 **86.68%**. Always benign scores 99.710% accuracy with zero recall. Training time includes model transfer and final redistribution. The table gives mean seconds and decimal MB per persistent fit.
 
 | Profile | TLS 1.3 exchange and authentication | Record cipher | Seconds | MB |

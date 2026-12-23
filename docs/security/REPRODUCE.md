@@ -63,3 +63,7 @@ python -m src.security.experiment --tag quick --profiles S0 S4 S6 H1 --seeds 17
 ~~~
 
 The executable profile manifest is [suites.json](../../configs/security/suites.json). HA selects H1 or H2 in the runner. Use a new tag after any changes. Only the tested configurations in this branch are comparable. Test results and predictions should be deterministic on the pinned environment. Timing, sampled memory and credential encoding sizes can vary.
+
+## Balanced test replay
+
+After preparing the frozen references and exporting the PR checkout above, run `PYTHONPATH="$PWD/results/security/review" python -m src.security.balance` to regenerate docs/security/balance.csv.
