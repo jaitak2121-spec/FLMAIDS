@@ -49,3 +49,13 @@ __pycache__/
 !docs/validation/*.csv
 !docs/validation/*/*.csv
 !docs/validation/figures/*.pdf
+
+# Ephemeral benchmark credentials, logs and individual records stay private
+*.crt
+*.csr
+*.srl
+*.p12
+*.npy
+*.dylib
+!docs/security/*.csv
+!docs/security/figures/*.pdf

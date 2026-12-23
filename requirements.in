@@ -12,3 +12,4 @@ indexed-bzip2
 ruff
 cryptography
 scipy
+cffi
