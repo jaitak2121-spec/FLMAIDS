@@ -4,7 +4,7 @@ Can sites keep activity records local during training and still detect malicious
 
 [Six-model report](docs/daily/primary/README.md) · [Results CSV](docs/daily/primary/results.csv) · [Protocol](docs/DAILY_PROTOCOL.md) · [Run instructions](#run-the-user-day-benchmark) · [Extended research](#extended-research-experiments) · [Earlier user-level study](#earlier-user-level-study)
 
-## Research workflow
+## Research workflow,
 
 A centralized MAIDS-style classifier needs pooled training data. Collecting records across sites creates a shared storage and governance burden. The FLMAIDS objective is to preserve local storage while achieving strong detection. In this simulation a trusted process prepares all shards and evaluates the models. During federated fitting each client loads its assigned shard. This tests training behavior on one machine. Production isolation and privacy remain open.
 
