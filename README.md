@@ -2,7 +2,7 @@
 
 ## Unified insider detection and secure model delivery
 
-Can trusted departments learn from local activity and exchange model updates securely while keeping employee false alarms manageable? This branch integrates Krish's balanced evaluation and session work, Anurag's [PR 1](https://github.com/jaitak2121-spec/FLMAIDS/pull/1) and the chronological FedXgbBagging experiments. The historical snapshots remain intact in [krish](krish/) and [hybrid_krish](hybrid_krish/).
+Can trusted departments learn from local activity and exchange model updates securely while keeping employee false alarms manageable? This branch integrates Krish's balanced evaluation and session work, Anurag's [PR 1](https://github.com/jaitak2121-spec/FLMAIDS/pull/1) and the chronological FedXgbBagging experiments. The historical snapshots remain intact in [krish](krish/README.md) and [hybrid_krish](hybrid_krish/README.md).
 
 [Report and figures](docs/team/REPORT.md) · [Balancing and reconciliation](docs/team/RECONCILIATION.md) · [All models](docs/team/MODELS.md) · [Security checks and limits](docs/team/VALIDATION.md) · [Seed results](docs/team/matched.csv) · [Statistics](docs/team/statistics.csv) · [LaTeX](docs/team/paper.tex)
 
@@ -13,6 +13,14 @@ Can trusted departments learn from local activity and exchange model updates sec
 The [common configuration](configs/team.json) uses CERT r4.2 active account-days, 48 core features, training through October 2010, November–December validation and 84,029 naturally distributed 2011 test days (244 malicious), seeds 17, 29 and 43. Balanced accuracy weights recall and specificity equally. No resampling. At Krish's benign validation 97th percentile, bagging recorded 98.47% balanced accuracy with 8.70% precision. At the validation F1 cutoff it recorded 93.98% balanced accuracy and 90.84% precision. The higher-budget 900-tree blend took 19.69 s and 135.65 MB over persistent hybrid TLS. Its locked F2 access rule achieved 99.02% balanced accuracy and 92.93% F1 on these three previously studied seeds. These results are single-host research measurements.
 
 ![Connection strategy](docs/team/connections.png)
+
+### Contributors and result provenance
+
+- [Jai Tak](https://github.com/jaitak2121-spec) coordinated the [unified comparison](docs/team/REPORT.md), including the chronological benchmark, hybrid transport experiments and access-policy evaluation.
+- Krish contributed the [balanced evaluation and four-tier workflow](krish/README.md) and [hybrid session prototype](hybrid_krish/README.md).
+- [Anurag’s PR #1](https://github.com/jaitak2121-spec/FLMAIDS/pull/1) introduced the shared FL and AEE implementation. The [reconciliation report](docs/team/RECONCILIATION.md) identifies code shared across the contributor snapshots.
+
+For the original submissions, use the archived tables in the contributor folders. For the matched reruns, use [the per-seed measurements](docs/team/models.csv) and [verified TLS results](docs/team/transport.csv).
 
 ### Reproduce the integration study
 
