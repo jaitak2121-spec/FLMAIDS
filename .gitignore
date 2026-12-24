@@ -46,3 +46,5 @@ __pycache__/
 # FL + AEE & Allow/Step-Up/Deny public aggregate tables
 !docs/aee/*.csv
 !krish/docs/aee/*.csv
+!hybrid_krish/results/
+!hybrid_krish/results/*.csv

@@ -1,0 +1,9 @@
+component,standard,bytes
+X25519 Ephemeral Key Shares (Client + Server),RFC 7748 (ECDHE),64
+ML-KEM-768 Public Key Share (Server),NIST FIPS 203,1184
+ML-KEM-768 Ciphertext Share (Client),NIST FIPS 203,1088
+ECDSA-P256 Mutual Signatures (Client + Server),FIPS 186-5,142
+ML-DSA-65 Mutual Signatures (Client + Server),NIST FIPS 204,6618
+Encrypted 0-RTT PSK Session Ticket (AES-256-GCM),RFC 8446 (TLS 1.3),60
+Total 1-RTT Initial Mutual Handshake Payload,Hybrid PQ-TLS 1.3,9156
+0-RTT PSK Resumed Record Overhead (Header+Nonce+Tag),AES-256-GCM AEAD,29
