@@ -1,0 +1,8 @@
+client_id,org_unit,users,user_days,malicious_days,pos_rate_pct,scenarios
+0,1 - Adminstration,79,25724,58,0.225,"[1, 2, 3]"
+1,2 - ResearchAndEngineering,226,75045,178,0.237,"[1, 2]"
+2,3 - Manufacturing,144,46930,223,0.475,"[1, 2]"
+3,4 - Finance,12,4129,26,0.63,[2]
+4,5 - SalesAndMarketing,227,75005,163,0.217,"[1, 2]"
+5,6 - PurchasingAndContracts,11,3800,27,0.711,[2]
+6,unknown,1,346,0,0.0,NONE (0 insiders)
