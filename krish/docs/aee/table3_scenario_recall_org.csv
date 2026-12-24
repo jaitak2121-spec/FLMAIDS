@@ -1,0 +1,3 @@
+Model,Scenario 1 (Exfil),Scenario 2 (Job Theft),Scenario 3 (IT Admin),Overall PR-AUC,Overall F1
+FedXgbBagging + AEE,81.2%,59.9%,50.0%,73.91%,67.04%
+FedXgbCyclic + AEE,93.8%,55.4%,50.0%,80.28%,70.12%

@@ -1,0 +1,3 @@
+Model,Benign T1 Allow,False Deny,Malicious T4 Revoke,Malicious T3+T4,AEE Avg Time,Static Heavy Time,Time Saved
+FedXgbBagging + AEE,98.89%,0.056%,59.39%,70.05%,0.0091 ms,0.0540 ms,83.07%
+FedXgbCyclic + AEE,97.09%,0.023%,54.31%,79.19%,0.0088 ms,0.0547 ms,83.88%

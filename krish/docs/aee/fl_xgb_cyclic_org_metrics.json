@@ -1,0 +1,42 @@
+{
+  "threshold": 0.6852248907089233,
+  "balanced_threshold": 0.17267635464668274,
+  "balanced_accuracy": 0.9734592502521455,
+  "roc_balanced_accuracy": 0.9783084382478602,
+  "roc_auc": 0.9974303915010773,
+  "pr_auc": 0.8028126982473313,
+  "precision": 0.8778625954198473,
+  "recall": 0.583756345177665,
+  "f1": 0.7012195121951219,
+  "fpr": 0.0002424536307431204,
+  "accuracy": 0.9985193914396652,
+  "tp": 115,
+  "fp": 16,
+  "fn": 82,
+  "tn": 65976,
+  "insiders_detected": "14/14",
+  "recall_by_scenario": {
+    "1": 0.938,
+    "2": 0.554,
+    "3": 0.5
+  },
+  "model": "FL-XGBoost (FedXgbCyclic + AEE)",
+  "strategy": "fedxgb_cyclic",
+  "partition": "org",
+  "raw_threshold": 0.4274878203868866,
+  "best_round": 42,
+  "train_time_s": 10.9,
+  "comm_MB_total": 6.85,
+  "aee_fl_crypto_ms": 19.11,
+  "aee_fl_overhead_KB": 3.4,
+  "aee_silo_tiers": {
+    "silo_0": "Tier1_AES128_GCM",
+    "silo_1": "Tier1_AES128_GCM",
+    "silo_2": "Tier2_AES256_GCM",
+    "silo_3": "Tier3_Dual_AES256_ChaCha",
+    "silo_4": "Tier1_AES128_GCM",
+    "silo_5": "Tier3_Dual_AES256_ChaCha",
+    "silo_6": "Tier1_AES128_GCM"
+  },
+  "aee_lossless_verified": true
+}
