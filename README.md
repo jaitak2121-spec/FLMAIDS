@@ -1,6 +1,20 @@
 # FLMAIDS
 
-## Unified insider detection and secure model delivery
+## Final validation for the research meeting
+
+[Final comparison](FINAL_COMPARISON.md) · [Protocol and audit](docs/final/PROTOCOL.md) · [Speaking guide](docs/final/SPEAKING.md) · [Security statistics](docs/final/final_security_comparison.csv) · [Model statistics](docs/final/final_model_comparison.csv)
+
+Use **persistent hybrid TLS between departments, PSK on reconnect and a separate employee risk gate**. In 70 new 120-tree FedXgbBagging trials on CERT r4.2, all seven transport arms delivered identical models and predictions within each of ten seeds. Both hybrid arms averaged 16.52 MB persistent and 18.20 MB with reconnects every round. All 2,300 requested resumptions succeeded without early data.
+
+At the locked 120-tree gate, balanced accuracy was **95.55%**, precision **84.41%**, recall **91.15%** and F1 **87.14%**. The separate 900-tree blend reached 99.02% balanced accuracy on three archived seeds at substantially higher cost. All figures use naturally imbalanced account-days. The employee access replay is simulated.
+
+[Execution](docs/final/execution.png) · [Traffic](docs/final/communication.png) · [Handshakes](docs/final/handshake.png) · [Validation budgets](docs/final/budget.png)
+
+![Test metrics at locked cutoffs](docs/final/accuracy.png)
+
+Run `bash scripts/final.sh --summarize` after installing dependencies to regenerate public statistics and graphs. Use [the final protocol](docs/final/PROTOCOL.md) for full reproduction. Earlier studies below use their own seeds, operating points and timing scopes.
+
+## Earlier three-seed integration study
 
 Can trusted departments learn from local activity and exchange model updates securely while keeping employee false alarms manageable? This branch integrates Krish's balanced evaluation and session work, Anurag's [PR 1](https://github.com/jaitak2121-spec/FLMAIDS/pull/1) and the chronological FedXgbBagging experiments. The historical snapshots remain intact in [krish](krish/README.md) and [hybrid_krish](hybrid_krish/README.md).
 

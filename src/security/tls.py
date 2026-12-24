@@ -4,7 +4,7 @@ import os
 import socket
 import struct
 from functools import lru_cache
-from time import perf_counter
+from time import perf_counter, thread_time_ns
 
 from cffi import FFI
 
@@ -89,18 +89,24 @@ class Secure(Stream):
             raise ConnectionError(
                 "TLS negotiation or certificate validation failed for " + peer
             )
+        self.write_ns = self.read_ns = 0
         self.session = ffi.gc(s, lib.SSL_free)
         self.context = context
         self.reused = bool(lib.SSL_session_reused(s))
         self.handshake = perf_counter() - t
 
     def write(self, data):
+        start = thread_time_ns()
         if self.lib.SSL_write(self.session, data, len(data)) != len(data):
             raise ConnectionError("TLS write failed")
 
+        self.write_ns += thread_time_ns() - start
+
     def read(self, n):
         buf = ffi.new("char[]", min(n, 16384))
+        start = thread_time_ns()
         size = self.lib.SSL_read(self.session, buf, min(n, 16384))
+        self.read_ns += thread_time_ns() - start
         if size <= 0:
             raise ConnectionError("TLS read failed")
         return ffi.buffer(buf, size)[:]

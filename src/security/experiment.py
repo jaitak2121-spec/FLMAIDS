@@ -71,7 +71,7 @@ def coordinator(pipe, root):
             pipe.send([s.getsockname() for s in listeners])
             ids = range(len(names))
             events = []
-            volume = payload = 0
+            volume = payload = enc = dec = 0
             aggregate = setup = 0.0
             raw = b""
             start_cpu = process_time()
@@ -117,6 +117,8 @@ def coordinator(pipe, root):
                     for s in streams:
                         s.close()
                         volume += s.count
+                        enc += getattr(s, "write_ns", 0)
+                        dec += getattr(s, "read_ns", 0)
             for s in listeners:
                 s.close()
             pipe.send(
@@ -124,6 +126,8 @@ def coordinator(pipe, root):
                     "events": events,
                     "final_send": final_send,
                     "aggregate_s": aggregate,
+                    "write_ns": enc,
+                    "read_ns": dec,
                     "wire_bytes": volume,
                     "payload_bytes": payload,
                     "handshake_sum_s": setup or None,
@@ -183,6 +187,7 @@ def trial(
     def site(i):
         x, y = shards[i]
         mat = xgb.DMatrix(x, label=y, nthread=1)
+        enc = dec = 0
         fit = encode = decode = 0.0
         spans = []
         network = []
@@ -227,7 +232,9 @@ def trial(
                 done = clock()
             if step == rounds or fresh:
                 stream.close()
-        return final, fit, encode, decode, spans, network, done
+                enc += getattr(stream, "write_ns", 0)
+                dec += getattr(stream, "read_ns", 0)
+        return final, fit, encode, decode, spans, network, done, enc, dec
 
     monitor.reset()
     cpu = process_time()
@@ -240,6 +247,8 @@ def trial(
     used = process_time() - cpu + row.pop("server_cpu")
     assert model.num_boosted_rounds() == n * rounds
     assert all(r[0] == results[0][0] for r in results)
+    for j, key in enumerate(("write_ns", "read_ns"), 7):
+        row[key] += sum(r[j] for r in results)
     row["connect_sum_s"] = sum(
         sum(end - start for start, end in (r[4][::2] if fresh else r[4][:1]))
         for r in results

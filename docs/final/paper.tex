@@ -1,0 +1,22 @@
+% Requires booktabs. Percent values are means across seeds.
+\begin{table*}[t]
+\centering
+\caption{FedXgbBagging on 84,029 chronological CERT r4.2 test account-days (244 positive). The two employee encryption policies share a validation-selected gate. Training time excludes the access replay.}
+\label{tab:flmaids-final}
+\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Configuration & Seeds & Acc. (\%) & Bal. acc. (\%) & Prec. (\%) & Recall (\%) & F1 (\%) & FL (s) & MB \\
+\midrule
+120 A persistent & 10 & 99.920 & 95.55 & 84.41 & 91.15 & 87.14 & 1.444 & 16.52 \\
+120 B persistent & 10 & 99.920 & 95.55 & 84.41 & 91.15 & 87.14 & 1.434 & 16.52 \\
+120 A reconnect & 10 & 99.920 & 95.55 & 84.41 & 91.15 & 87.14 & 1.450 & 18.20 \\
+120 B reconnect & 10 & 99.920 & 95.55 & 84.41 & 91.15 & 87.14 & 1.484 & 18.20 \\
+\midrule
+900 persistent$^{*}$ & 3 & 99.956 & 99.02 & 88.34 & 98.09 & 92.93 & 19.690 & 135.65 \\
+900 reconnect$^{*}$ & 3 & 99.956 & 99.02 & 88.34 & 98.09 & 92.93 & 18.231 & 148.31 \\
+\bottomrule
+\end{tabular}
+
+\parbox{.95\textwidth}{\footnotesize A uses fixed session keys and B adds tier-specific key derivation. Both use identical hybrid TLS. Reconnects require verified PSK reuse after initial authentication. $^{*}$Archived six-model blend with different inputs and F2 calibration. Its timings are shared historical measurements.}
+\end{table*}

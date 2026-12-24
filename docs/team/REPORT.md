@@ -1,5 +1,7 @@
 # FLMAIDS integrated study
 
+This report preserves the three-seed study. See the [final comparison](../../FINAL_COMPARISON.md) for the ten-seed transport extension and the separate 900-tree evidence.
+
 [Reconciliation and balancing](RECONCILIATION.md) · [Model results](MODELS.md) · [Tests and limits](VALIDATION.md) · [Paper tables](paper.tex) · [Run instructions](../../README.md)
 
 ## Recommendation
