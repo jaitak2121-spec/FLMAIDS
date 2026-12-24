@@ -1,0 +1,8 @@
+{
+ "validation":"2010-11-01","test":"2011-01-01","clients":5,"seeds":[17,29,43],
+ "mode":"department","tree_budget":120,"depth":5,"rate":0.4,"weight":5,
+ "batch":1024,"hidden":[32,16],"epochs":10,"mu":0.1,"yogi_eta":0.01,"neural_rate":0.05,
+ "specificity":0.97,"alpha":0.25,"alphas":[0.1,0.25,0.5,0.75,1.0],
+ "krish":{"depth":6,"rate":0.15,"subsample":0.8,"colsample_bytree":0.8},
+ "profiles":{"E0":"S0","E1":"S2","E2":"S4","E3":"H1","A1":"H1","E4":"H1","KEX":"S6","E5":"H1","E6":"H1"}
+}

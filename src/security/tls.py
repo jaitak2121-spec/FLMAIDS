@@ -1,5 +1,6 @@
 """OpenSSL policy binding. No fallback on connection or verification failure."""
 
+import os
 import socket
 import struct
 from functools import lru_cache
@@ -14,7 +15,12 @@ ffi.cdef("""
 typedef ... SSL_CTX;
 typedef ... SSL;
 SSL_CTX *configure(const char*,const char*,const char*,const char*,const char*,const char*);
-SSL *connect_peer(SSL_CTX*,int,int,const char*,const char*,const char*,const char*);
+typedef ... SSL_SESSION;
+int tickets(SSL_CTX*,const unsigned char*);
+SSL_SESSION *snapshot(SSL*);
+void SSL_SESSION_free(SSL_SESSION*);
+int SSL_session_reused(SSL*);
+SSL *connect_peer(SSL_CTX*,int,int,const char*,const char*,const char*,const char*,SSL_SESSION*,int);
 unsigned long long volume(SSL*);
 int SSL_read(SSL*,void*,int);
 int SSL_write(SSL*,const void*,int);
@@ -29,7 +35,9 @@ def library():
 
 
 class Context:
-    def __init__(self, root, name, identity, anchor="ca"):
+    def __init__(self, root, name, identity, anchor="ca", resume=False):
+        self.resume = resume
+        self.ticket = ffi.NULL
         self.name = name
         self.spec = tuple(item.encode() for item in SUITES[name])
         if name == "S0":
@@ -46,6 +54,8 @@ class Context:
         if c == ffi.NULL:
             raise ConnectionError("Cannot configure " + name)
         self.handle = ffi.gc(c, lib.SSL_CTX_free)
+        if resume and not lib.tickets(c, os.urandom(16)):
+            raise ConnectionError("Ticket setup")
 
     def open(self, sock, run, site, server, start=1):
         sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
@@ -71,6 +81,8 @@ class Secure(Stream):
             peer.encode(),
             *context.spec[:2],
             kind,
+            context.ticket,
+            int(context.resume and start > 1),
         )
         if s == ffi.NULL:
             sock.close()
@@ -78,6 +90,8 @@ class Secure(Stream):
                 "TLS negotiation or certificate validation failed for " + peer
             )
         self.session = ffi.gc(s, lib.SSL_free)
+        self.context = context
+        self.reused = bool(lib.SSL_session_reused(s))
         self.handshake = perf_counter() - t
 
     def write(self, data):
@@ -93,5 +107,10 @@ class Secure(Stream):
 
     def close(self):
         self.count = self.lib.volume(self.session)
+        if self.context.resume and not self.server:
+            saved = self.lib.snapshot(self.session)
+            if saved == ffi.NULL:
+                raise ConnectionError("No resumable TLS 1.3 ticket")
+            self.context.ticket = ffi.gc(saved, self.lib.SSL_SESSION_free)
         ffi.release(self.session)
         super().close()

@@ -7,6 +7,7 @@ import numpy as np
 import torch
 from flwr.app import ArrayRecord, ConfigRecord, Message, MetricRecord, RecordDict
 from flwr.serverapp.strategy import (
+    FedAdam,
     FedAvg,
     FedProx,
     FedXgbBagging,
@@ -125,6 +126,8 @@ def get_strategy(c):
     name = c["method"]
     if name == "FedProx":
         return FedProx(**args, proximal_mu=c["mu"])
+    if name == "FedAdam":
+        return FedAdam(**args, eta=c["yogi_eta"], eta_l=c["rate"])
     if name == "FedYogi":
         return FedYogi(**args, eta=c["yogi_eta"], eta_l=c["rate"])
     if name == "FedXgbCyclic":

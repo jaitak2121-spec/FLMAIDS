@@ -175,6 +175,7 @@ def train(name, shards, val, seed, c, parallel=True, offline=False):
         if is_tree
         else shards
     )
+    params.update(c.get("sampling", {}))
     model = None if is_tree else network(48, NET)
     raw = b"" if is_tree or central else pack(model)
     pool = ThreadPoolExecutor(max_workers=min(5, k)) if bag and parallel else None
@@ -212,7 +213,17 @@ def train(name, shards, val, seed, c, parallel=True, offline=False):
             totals["copy_s"] += now() - stamp
             if is_tree:
                 param = {**params, "eta": c["rate"] / len(ids)} if bag else params
-                inputs = [(data[i], p, param, bag) for i, p in zip(ids, down)]
+                inputs = [
+                    (
+                        data[i],
+                        p,
+                        dict(param, seed=seed + 17 * step + i)
+                        if c.get("sampling")
+                        else param,
+                        bag,
+                    )
+                    for i, p in zip(ids, down)
+                ]
                 if pool:
                     jobs = [pool.submit(local_tree, *a) for a in inputs]
                     responses = [j.result() for j in jobs]

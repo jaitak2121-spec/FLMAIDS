@@ -11,6 +11,5 @@ pytest
 indexed-bzip2
 cryptography
 ruff
-cryptography
 scipy
 cffi

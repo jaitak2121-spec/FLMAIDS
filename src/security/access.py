@@ -42,7 +42,9 @@ def decision(risk, state):
 class Gate:
     """In-memory, single-threaded simulator. One session per agent, monotonic request IDs."""
 
-    def __init__(self, ttl=7):
+    def __init__(self, ttl=7, bits=128, fixed=False):
+        self.bits = bits
+        self.fixed = fixed
         if not ttl > 0:
             raise ValueError("invalid lifetime")
         self.ttl = ttl
@@ -91,7 +93,7 @@ class Gate:
         if user not in self.sessions or self.sessions[user][0] <= now:
             self.sessions[user] = (
                 now + self.ttl,
-                AESGCM(AESGCM.generate_key(bit_length=128)),
+                AESGCM(AESGCM.generate_key(bit_length=self.bits)),
                 os.urandom(32),
             )
         _, cipher, master = self.sessions[user]
@@ -100,6 +102,9 @@ class Gate:
         if level >= 2:
             if level == 2:
                 self.monitored += 1
+            if self.fixed:
+                msg = cipher.encrypt(nonce, data, aad)
+                return cipher.decrypt(nonce, msg, aad)
             key = HKDF(
                 algorithm=hashes.SHA256(), length=32, salt=os.urandom(16), info=aad
             ).derive(master)

@@ -65,3 +65,5 @@ __pycache__/
 !krish/docs/aee/*.csv
 !hybrid_krish/results/
 !hybrid_krish/results/*.csv
+!docs/team/*.csv
+!docs/team/*.pdf

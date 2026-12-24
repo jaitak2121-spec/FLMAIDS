@@ -60,8 +60,9 @@ def coordinator(pipe, root):
             spec = pipe.recv()
             if spec is None:
                 return
-            names, run, rounds, fresh = spec
-            channels = [Context(root, name, "server") for name in names]
+            names, run, rounds, fresh, resume = spec
+            full_ms, resumed_ms = [], []
+            channels = [Context(root, name, "server", resume=resume) for name in names]
             listeners = [socket.socket() for _ in names]
             for s in listeners:
                 s.bind(("127.0.0.1", 0))
@@ -84,6 +85,11 @@ def coordinator(pipe, root):
                         return contexts[i].open(conn, token, i + 1, True, seq)
 
                     streams = list(pool.map(accept, ids))
+                    for connection in streams:
+                        if hasattr(connection, "handshake"):
+                            (resumed_ms if connection.reused else full_ms).append(
+                                connection.handshake * 1000
+                            )
                     setup += sum(getattr(s, "handshake", 0) for s in streams)
                 payload += len(raw) * len(names)
                 down = clock()
@@ -121,17 +127,38 @@ def coordinator(pipe, root):
                     "wire_bytes": volume,
                     "payload_bytes": payload,
                     "handshake_sum_s": setup or None,
+                    "full_n": len(full_ms),
+                    "resumed_n": len(resumed_ms),
+                    "full_ms": np.mean(full_ms) if full_ms else None,
+                    "resumed_ms": np.mean(resumed_ms) if resumed_ms else None,
                     "server_cpu": process_time() - start_cpu,
                 }
             )
 
 
-def trial(pool, pipe, root, shards, profiles, seed, mode, fresh, rounds, monitor):
+def trial(
+    pool,
+    pipe,
+    root,
+    shards,
+    profiles,
+    seed,
+    mode,
+    fresh,
+    rounds,
+    monitor,
+    *,
+    resume=False,
+    config=None,
+):
     n = len(shards)
     run = os.urandom(16)
     names = policy(mode, profiles)
-    pipe.send((names, run, rounds, fresh))
-    channels = [Context(root, name, f"client{i + 1}") for i, name in enumerate(names)]
+    pipe.send((names, run, rounds, fresh, resume))
+    channels = [
+        Context(root, name, f"client{i + 1}", resume=resume)
+        for i, name in enumerate(names)
+    ]
     ports = pipe.recv()
     params = {
         "objective": "binary:logistic",
@@ -144,6 +171,13 @@ def trial(pool, pipe, root, shards, profiles, seed, mode, fresh, rounds, monitor
         "scale_pos_weight": 5,
         "reg_lambda": 1,
     }
+    if config:
+        params.update(
+            max_depth=config["depth"],
+            eta=config["rate"] / n,
+            scale_pos_weight=config["weight"],
+            **config.get("sampling", {}),
+        )
     gate = threading.Semaphore(5)
 
     def site(i):
@@ -163,7 +197,14 @@ def trial(pool, pipe, root, shards, profiles, seed, mode, fresh, rounds, monitor
             network.append(clock())
             with gate:
                 t = clock()
-                update, f, d, e = local_tree(mat, raw, params, True)
+                update, f, d, e = local_tree(
+                    mat,
+                    raw,
+                    dict(params, seed=seed + 17 * step + i)
+                    if config and config.get("sampling")
+                    else params,
+                    True,
+                )
                 spans.append((t, clock()))
             fit += f
             encode += e
@@ -175,6 +216,7 @@ def trial(pool, pipe, root, shards, profiles, seed, mode, fresh, rounds, monitor
                 and n == 5
                 and mode == "S0"
                 and rounds == 24
+                and not config
                 and not fresh
             ):
                 (PRIVATE / f"update{step}.bin").write_bytes(update)
@@ -212,7 +254,7 @@ def trial(pool, pipe, root, shards, profiles, seed, mode, fresh, rounds, monitor
         seed=seed,
         clients=n,
         rounds=rounds,
-        connections="fresh" if fresh else "persistent",
+        connections="resumed" if resume else "fresh" if fresh else "persistent",
         high_sites=names.count("H2"),
     )
     for j, label in enumerate(["client_s", "encode_s", "decode_s"], 1):
