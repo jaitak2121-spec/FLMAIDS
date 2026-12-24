@@ -1,5 +1,40 @@
 # FLMAIDS
 
+## Unified insider detection and secure model delivery
+
+Can trusted departments learn from local activity and exchange model updates securely while keeping employee false alarms manageable? This branch integrates Krish's balanced evaluation and session work, Anurag's [PR 1](https://github.com/jaitak2121-spec/FLMAIDS/pull/1) and the chronological FedXgbBagging experiments. The historical snapshots remain intact in [krish](krish/) and [hybrid_krish](hybrid_krish/).
+
+[Report and figures](docs/team/REPORT.md) · [Balancing and reconciliation](docs/team/RECONCILIATION.md) · [All models](docs/team/MODELS.md) · [Security checks and limits](docs/team/VALIDATION.md) · [Seed results](docs/team/matched.csv) · [Statistics](docs/team/statistics.csv) · [LaTeX](docs/team/paper.tex)
+
+**L2** uses five parallel department clients, ordered server aggregation and bidirectional hybrid TLS 1.3. Prefer persistent X25519 + ML-KEM-768 with mutual ML-DSA-65 authentication and AES-256-GCM. Use PSK resumption on reconnects. The 120-tree runs averaged 16.03 MB persistent, 17.71 MB resumed and 19.66 MB with fresh full handshakes. All three delivered identical predictions. The trusted server sees updates.
+
+**L1** uses separate employee EWMA risk and simulated four-tier enforcement. Start with fixed AES-256-GCM and adaptive access (E5). E6's additional key derivation produced identical decisions. Reduced challenges partly reflect less aggressive enforcement of low-risk behavioral flags. No production identity or MFA outcomes were tested.
+
+The [common configuration](configs/team.json) uses CERT r4.2 active account-days, 48 core features, training through October 2010, November–December validation and 84,029 naturally distributed 2011 test days (244 malicious), seeds 17, 29 and 43. Balanced accuracy weights recall and specificity equally. No resampling. At Krish's benign validation 97th percentile, bagging recorded 98.47% balanced accuracy with 8.70% precision. At the validation F1 cutoff it recorded 93.98% balanced accuracy and 90.84% precision. The higher-budget 900-tree blend took 19.69 s and 135.65 MB over persistent hybrid TLS. Its locked F2 access rule achieved 99.02% balanced accuracy and 92.93% F1 on these three previously studied seeds. These results are single-host research measurements.
+
+![Connection strategy](docs/team/connections.png)
+
+### Reproduce the integration study
+
+Use a disposable checkout on Apple silicon with Xcode command-line tools, Homebrew, uv and a local TLS socket allowance. Obtain the [CERT archives](https://www.sei.cmu.edu/library/insider-threat-test-dataset/) under their terms. Put r4.2.tar.bz2 in Downloads and answers.tar.bz2 in data/raw. Allow over 20 GB for reconstruction. Never publish raw data, models, individual results or keys.
+
+~~~bash
+brew install libomp openssl@3 cmake ntl
+uv venv --python 3.11.15
+source .venv/bin/activate
+uv pip install -r requirements.txt -r configs/security/requirements.txt
+uv pip check
+mkdir -p results/team/published
+mv docs/team/*.csv results/team/published/
+bash scripts/team.sh
+~~~
+
+The [entry point](scripts/team.sh) runs tests, original controls, matched models, real socket experiments, policy replays, component trials and reporting. Use a fresh checkout for each changed configuration because private checkpoint filenames enable resuming. Do not disable assertions. To regenerate just the tables and figures from published CSVs in a clean checkout, run **python -m src.team.report** after installing dependencies. Earlier protocols below record different splits, budgets and timing scopes.
+
+<details>
+<summary>Historical studies and earlier reproduction commands</summary>
+
+
 ## Phase 2 — Quantum-Resistant Security Evaluation
 
 **FedXgbBagging remains the training algorithm in every transport comparison.** Five clients train one tree apiece from the same ensemble. A trusted server authenticates the clients, reads their updates and appends the trees in site order. Encryption protects updates in transit. The server sees their contents.
@@ -138,7 +173,7 @@ The owner was assigned FedAvg and cyclic, the teammate FedProx and bagging. The 
 <details>
 <summary>Historical README and original budgets, results and status at cbe1621</summary>
 
-# FLMAIDS
+## Prior project overview
 
 Can sites keep activity records local during training and still detect malicious behavior with a manageable number of false alarms? FLMAIDS evaluates this question with two centralized classifiers and four federated methods on CMU CERT r4.2. The current prototype scores **one active account at the end of one day**. Connecting these scores to malicious-agent detection in MAIDS remains future work.
 
@@ -532,5 +567,7 @@ Edit a copy of configs/default.json and pass `--config path.json --out results/n
 [McMahan et al.](https://arxiv.org/abs/1602.05629) motivate example-weighted local training. [Li et al.](https://arxiv.org/abs/1812.06127) introduce a proximal penalty for heterogeneous clients. [Beutel et al.](https://arxiv.org/abs/2007.14390) describe Flower's client and server abstractions. Implementation references include [Flower PyTorch](https://flower.ai/docs/framework/tutorial-quickstart-pytorch.html), [XGBoost examples](https://flower.ai/docs/examples/xgboost-comprehensive.html), [FedXgbCyclic](https://flower.ai/docs/framework/ref-api/flwr.serverapp.strategy.FedXgbCyclic.html), [PyTorch weighted BCE](https://docs.pytorch.org/docs/stable/generated/torch.nn.modules.loss.BCEWithLogitsLoss.html), [XGBoost](https://xgboost.readthedocs.io/en/stable/python/python_api.html) and [FedTree](https://github.com/Xtra-Computing/FedTree).
 
 The independent daily pipeline above implements FedProx and bagging separately from this historical runner. Future work includes rolling time windows, a larger seed study and authenticated distributed execution. Thanks to the academic supervision and student research team, CMU CERT and the upstream authors. Third-party projects remain under their respective licenses.
+
+</details>
 
 </details>
