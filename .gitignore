@@ -43,8 +43,27 @@ __pycache__/
 !docs/daily/primary/convergence.csv
 !docs/daily/primary/*.pdf
 
+# Reviewed follow-up and validation aggregates
+!docs/daily/parallel/*.csv
+!docs/daily/org_aee/*.csv
+!docs/daily/org_aee/*.pdf
+!docs/validation/*.csv
+!docs/validation/*/*.csv
+!docs/validation/figures/*.pdf
+
+# Ephemeral benchmark credentials, logs and individual records stay private
+*.crt
+*.csr
+*.srl
+*.p12
+*.npy
+*.dylib
+!docs/security/*.csv
+!docs/security/figures/*.pdf
 # FL + AEE & Allow/Step-Up/Deny public aggregate tables
 !docs/aee/*.csv
 !krish/docs/aee/*.csv
 !hybrid_krish/results/
 !hybrid_krish/results/*.csv
+!docs/team/*.csv
+!docs/team/*.pdf

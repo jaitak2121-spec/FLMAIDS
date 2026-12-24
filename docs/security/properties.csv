@@ -1,0 +1,11 @@
+profile,Encryption,Integrity,Peer auth,Authenticated replay checks,PQ exchange,PQ signature,Hybrid
+S0,False,False,False,False,False,False,False
+S1,True,True,True,True,False,False,False
+S2,True,True,True,True,False,False,False
+S3,True,True,True,True,False,False,False
+S4,True,True,True,True,True,True,False
+S5,True,True,True,True,True,True,False
+S6,True,True,True,True,True,False,True
+H1,True,True,True,True,True,True,True
+H2,True,True,True,True,True,True,True
+HA,True,True,True,True,True,True,True

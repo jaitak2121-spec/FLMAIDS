@@ -1,0 +1,3 @@
+model,test_requests,benign_tier1_allow_pct,benign_tier4_false_lockdown_pct,benign_false_lockdowns,malicious_tier4_key_revoked_pct,malicious_hardened_or_revoked_pct,malicious_elevated_pct,aee_avg_crypto_latency_ms,static_light_aes128_ms,static_heavy_dual_ms,latency_reduction_vs_static_heavy_pct
+FL-XGBoost (FedXgbBagging + AEE),66189,99.5,0.036,24,53.81,68.53,91.88,0.0052,0.0052,0.0305,82.83
+FL-XGBoost (FedXgbCyclic + AEE),66189,85.25,0.074,49,60.41,85.28,99.49,0.0061,0.0051,0.0306,80.08
