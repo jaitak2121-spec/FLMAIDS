@@ -8,13 +8,19 @@ from src.security.identity import generate
 from src.security.tls import Context
 
 
-def test_real_psk(tmp_path):
+@pytest.mark.parametrize("reason", ["rotation", "expired"])
+def test_real_psk(tmp_path, reason):
     generate(tmp_path, 1, ["H1"])
     a = Context(tmp_path, "H1", "server", resume=True)
     b = Context(tmp_path, "H1", "client1", resume=True)
     run = os.urandom(16)
     for seq in range(1, 5):
-        if seq == 4:
+        if seq == 4 and reason == "expired":
+            from src.security.tls import ffi, library
+
+            ffi.cdef("long SSL_SESSION_set_time(SSL_SESSION*,long);", override=True)
+            library().SSL_SESSION_set_time(b.ticket, 1)
+        elif seq == 4:
             a = Context(tmp_path, "H1", "server", resume=True)
         with socket.socket() as sock, ThreadPoolExecutor(2) as pool:
             sock.bind(("127.0.0.1", 0))

@@ -47,17 +47,19 @@ def run(smoke=False):
                 order = ["E4"] if smoke else list(C["profiles"])
                 random.Random(seed).shuffle(order)
                 if not smoke:
-                    order += ["Blend"]
+                    order += ["Blend", "BlendPSK"]
                 for arm in order:
                     if any(r["seed"] == seed and r["arm"] == arm for r in rows):
                         continue
                     profile = C["profiles"].get(arm, "H1")
-                    fresh = arm in ["A1", "E4"]
-                    resume = arm == "E4"
+                    fresh = arm in ["A1", "E4", "BlendPSK"]
+                    resume = arm in ("E4", "BlendPSK")
                     items = []
                     preds = []
                     for name in (
-                        [BAG, *CONFIGS, *PLUS] if arm == "Blend" else [selected]
+                        [BAG, *CONFIGS, *PLUS]
+                        if arm.startswith("Blend")
+                        else [selected]
                     ):
                         x = xs[2 if name in PLUS else 1 if name in CONFIGS else 0]
                         shards = [(x[i], y[i]) for i in ids]
@@ -73,7 +75,7 @@ def run(smoke=False):
                             profile,
                             fresh,
                         )
-                        if seed == C["seeds"][0] and arm != "Blend":
+                        if seed == C["seeds"][0] and not arm.startswith("Blend"):
                             trial(*args, 2, monitor, resume=resume, config=cfg)
                         row, model = trial(
                             *args, rounds, monitor, resume=resume, config=cfg
@@ -92,7 +94,7 @@ def run(smoke=False):
                         )
                         preds.append(p)
                         items.append(row)
-                    method = "Blend" if arm == "Blend" else selected
+                    method = "Blend" if arm.startswith("Blend") else selected
                     delivered = np.mean(preds, axis=0)
                     np.testing.assert_array_equal(
                         delivered, np.load(R / str(seed) / (method + ".npz"))["p"]
@@ -123,7 +125,10 @@ def run(smoke=False):
                     out["rss_mb"] = max(a["rss_mb"] for a in items)
                     for k in ["full_ms", "resumed_ms"]:
                         out[k] = (
-                            np.mean([a[k] for a in items])
+                            np.average(
+                                [a[k] for a in items],
+                                weights=[a[k.replace("_ms", "_n")] for a in items],
+                            )
                             if row[k] is not None
                             else None
                         )
