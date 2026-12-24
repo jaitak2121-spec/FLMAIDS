@@ -1,0 +1,198 @@
+{
+  "detection": {
+    "XGBoost (centralized)": {
+      "threshold": 0.7932301163673401,
+      "balanced_threshold": 0.00518790865316987,
+      "balanced_accuracy": 0.9798460419444781,
+      "roc_balanced_accuracy": 0.9969162928839859,
+      "roc_auc": 0.999701009751682,
+      "pr_auc": 0.9195624602172796,
+      "precision": 1.0,
+      "recall": 0.5634517766497462,
+      "f1": 0.7207792207792207,
+      "fpr": 0.0,
+      "accuracy": 0.9987006904470531,
+      "tp": 111,
+      "fp": 0,
+      "fn": 86,
+      "tn": 65992,
+      "insiders_detected": "14/14",
+      "recall_by_scenario": {
+        "1": 0.812,
+        "2": 0.542,
+        "3": 0.5
+      },
+      "model": "XGBoost (centralized)",
+      "raw_threshold": 0.8056895136833191,
+      "train_time_s": 5.2,
+      "best_iteration": 166,
+      "top_features": {
+        "dev_http_n": 0.2177,
+        "usb_disconnect": 0.0819,
+        "http_competitor": 0.0727,
+        "usb_connect": 0.0479,
+        "file_n": 0.0408,
+        "logon_n": 0.034,
+        "dev_http_competitor": 0.0335,
+        "http_leak": 0.0315,
+        "file_keylog": 0.0313,
+        "file_doc": 0.0285,
+        "dev_usb_connect": 0.0195,
+        "http_after": 0.0192,
+        "email_bcc": 0.0164,
+        "O": 0.0162,
+        "dev_http_leak": 0.0156
+      },
+      "comm_MB_total": 0.0,
+      "aee_fl_crypto_ms": 0.0
+    },
+    "FL-XGBoost (FedXgbBagging + AEE)": {
+      "threshold": 0.6617938876152039,
+      "balanced_threshold": 0.09815160185098648,
+      "balanced_accuracy": 0.9640792100319189,
+      "roc_balanced_accuracy": 0.9795660510764879,
+      "roc_auc": 0.9969667912369627,
+      "pr_auc": 0.7391186481286731,
+      "precision": 0.7378048780487805,
+      "recall": 0.6142131979695431,
+      "f1": 0.6703601108033241,
+      "fpr": 0.0006515941326221361,
+      "accuracy": 0.9982021181767363,
+      "tp": 121,
+      "fp": 43,
+      "fn": 76,
+      "tn": 65949,
+      "insiders_detected": "13/14",
+      "recall_by_scenario": {
+        "1": 0.812,
+        "2": 0.599,
+        "3": 0.5
+      },
+      "model": "FL-XGBoost (FedXgbBagging + AEE)",
+      "strategy": "fedxgb_bagging",
+      "partition": "org",
+      "raw_threshold": 0.283415824174881,
+      "best_round": 30,
+      "train_time_s": 16.5,
+      "comm_MB_total": 48.43,
+      "aee_fl_crypto_ms": 48.82,
+      "aee_fl_overhead_KB": 12.74,
+      "aee_silo_tiers": {
+        "silo_0": "Tier1_AES128_GCM",
+        "silo_1": "Tier1_AES128_GCM",
+        "silo_2": "Tier2_AES256_GCM",
+        "silo_3": "Tier3_Dual_AES256_ChaCha",
+        "silo_4": "Tier1_AES128_GCM",
+        "silo_5": "Tier3_Dual_AES256_ChaCha",
+        "silo_6": "Tier1_AES128_GCM"
+      },
+      "aee_lossless_verified": true
+    },
+    "FL-XGBoost (FedXgbCyclic + AEE)": {
+      "threshold": 0.6852248907089233,
+      "balanced_threshold": 0.17267635464668274,
+      "balanced_accuracy": 0.9734592502521455,
+      "roc_balanced_accuracy": 0.9783084382478602,
+      "roc_auc": 0.9974303915010773,
+      "pr_auc": 0.8028126982473313,
+      "precision": 0.8778625954198473,
+      "recall": 0.583756345177665,
+      "f1": 0.7012195121951219,
+      "fpr": 0.0002424536307431204,
+      "accuracy": 0.9985193914396652,
+      "tp": 115,
+      "fp": 16,
+      "fn": 82,
+      "tn": 65976,
+      "insiders_detected": "14/14",
+      "recall_by_scenario": {
+        "1": 0.938,
+        "2": 0.554,
+        "3": 0.5
+      },
+      "model": "FL-XGBoost (FedXgbCyclic + AEE)",
+      "strategy": "fedxgb_cyclic",
+      "partition": "org",
+      "raw_threshold": 0.4274878203868866,
+      "best_round": 42,
+      "train_time_s": 10.9,
+      "comm_MB_total": 6.85,
+      "aee_fl_crypto_ms": 19.11,
+      "aee_fl_overhead_KB": 3.4,
+      "aee_silo_tiers": {
+        "silo_0": "Tier1_AES128_GCM",
+        "silo_1": "Tier1_AES128_GCM",
+        "silo_2": "Tier2_AES256_GCM",
+        "silo_3": "Tier3_Dual_AES256_ChaCha",
+        "silo_4": "Tier1_AES128_GCM",
+        "silo_5": "Tier3_Dual_AES256_ChaCha",
+        "silo_6": "Tier1_AES128_GCM"
+      },
+      "aee_lossless_verified": true
+    }
+  },
+  "aee_bagging": {
+    "model": "FL-XGBoost (FedXgbBagging + AEE)",
+    "test_requests": 66189,
+    "benign_tier1_allow_pct": 98.89,
+    "benign_tier4_false_lockdown_pct": 0.056,
+    "benign_false_lockdowns": 37,
+    "malicious_tier4_key_revoked_pct": 59.39,
+    "malicious_hardened_or_revoked_pct": 70.05,
+    "malicious_elevated_pct": 95.94,
+    "tier_counts": {
+      "Tier1_AES128_GCM": 65270,
+      "Tier2_AES256_GCM": 698,
+      "Tier3_Dual_AES256_ChaCha": 67,
+      "Tier4_Key_Revocation": 154
+    },
+    "measured_latency_ms_per_tier": {
+      "Tier1_AES128_GCM": 0.009,
+      "Tier2_AES256_GCM": 0.0183,
+      "Tier3_Dual_AES256_ChaCha": 0.054,
+      "Tier4_Key_Revocation": 0.0032
+    },
+    "measured_overhead_bytes_per_tier": {
+      "Tier1_AES128_GCM": 29,
+      "Tier2_AES256_GCM": 45,
+      "Tier3_Dual_AES256_ChaCha": 137,
+      "Tier4_Key_Revocation": 64
+    },
+    "aee_avg_crypto_latency_ms": 0.0091,
+    "static_light_aes128_ms": 0.009,
+    "static_heavy_dual_ms": 0.054,
+    "latency_reduction_vs_static_heavy_pct": 83.07
+  },
+  "aee_cyclic": {
+    "model": "FL-XGBoost (FedXgbCyclic + AEE)",
+    "test_requests": 66189,
+    "benign_tier1_allow_pct": 97.09,
+    "benign_tier4_false_lockdown_pct": 0.023,
+    "benign_false_lockdowns": 15,
+    "malicious_tier4_key_revoked_pct": 54.31,
+    "malicious_hardened_or_revoked_pct": 79.19,
+    "malicious_elevated_pct": 97.97,
+    "tier_counts": {
+      "Tier1_AES128_GCM": 64074,
+      "Tier2_AES256_GCM": 1868,
+      "Tier3_Dual_AES256_ChaCha": 125,
+      "Tier4_Key_Revocation": 122
+    },
+    "measured_latency_ms_per_tier": {
+      "Tier1_AES128_GCM": 0.0085,
+      "Tier2_AES256_GCM": 0.0185,
+      "Tier3_Dual_AES256_ChaCha": 0.0547,
+      "Tier4_Key_Revocation": 0.0031
+    },
+    "measured_overhead_bytes_per_tier": {
+      "Tier1_AES128_GCM": 29,
+      "Tier2_AES256_GCM": 45,
+      "Tier3_Dual_AES256_ChaCha": 137,
+      "Tier4_Key_Revocation": 64
+    },
+    "aee_avg_crypto_latency_ms": 0.0088,
+    "static_light_aes128_ms": 0.0085,
+    "static_heavy_dual_ms": 0.0547,
+    "latency_reduction_vs_static_heavy_pct": 83.88
+  }
+}

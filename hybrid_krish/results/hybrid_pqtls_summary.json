@@ -1,0 +1,191 @@
+{
+  "threat_model": "Trusted Purchased Cloud + Trusted Data Owners & Data Users; Untrusted External Network Links; Zero Risk-Check in Transport Security Layer",
+  "metric_definition": "50-50 Balanced Accuracy = 0.5 * TPR + 0.5 * TNR",
+  "fl_detection": {
+    "bagging": {
+      "threshold": 0.6617938876152039,
+      "balanced_threshold": 0.09815160185098648,
+      "balanced_accuracy": 0.9640792100319189,
+      "roc_balanced_accuracy": 0.9795660510764879,
+      "roc_auc": 0.9969667912369627,
+      "pr_auc": 0.7391186481286731,
+      "precision": 0.7378048780487805,
+      "recall": 0.6142131979695431,
+      "f1": 0.6703601108033241,
+      "fpr": 0.0006515941326221361,
+      "accuracy": 0.9982021181767363,
+      "tp": 121,
+      "fp": 43,
+      "fn": 76,
+      "tn": 65949,
+      "insiders_detected": "13/14",
+      "recall_by_scenario": {
+        "1": 0.812,
+        "2": 0.599,
+        "3": 0.5
+      },
+      "model": "FedXgbBagging + Hybrid PQ-TLS 1.3 + PSK",
+      "fl_strategy": "FedXgbBagging",
+      "security_layer": "Hybrid PQ-TLS 1.3 + 0-RTT PSK",
+      "silos": 7,
+      "total_fl_transfers": 210,
+      "initial_handshakes": 7,
+      "psk_resumptions": 203,
+      "train_time_s": 16.85,
+      "fl_handshake_ms": 201.62,
+      "fl_record_crypto_ms": 27.21,
+      "fl_total_security_ms": 228.83,
+      "fl_security_overhead_KB": 68.54,
+      "plaintext_comm_MB": 48.41,
+      "secured_comm_MB": 48.49,
+      "utility_loss_pct": 0.0
+    },
+    "cyclic": {
+      "threshold": 0.6852248907089233,
+      "balanced_threshold": 0.17267635464668274,
+      "balanced_accuracy": 0.9734592502521455,
+      "roc_balanced_accuracy": 0.9783084382478602,
+      "roc_auc": 0.9974303915010773,
+      "pr_auc": 0.8028126982473313,
+      "precision": 0.8778625954198473,
+      "recall": 0.583756345177665,
+      "f1": 0.7012195121951219,
+      "fpr": 0.0002424536307431204,
+      "accuracy": 0.9985193914396652,
+      "tp": 115,
+      "fp": 16,
+      "fn": 82,
+      "tn": 65976,
+      "insiders_detected": "14/14",
+      "recall_by_scenario": {
+        "1": 0.938,
+        "2": 0.554,
+        "3": 0.5
+      },
+      "model": "FedXgbCyclic + Hybrid PQ-TLS 1.3 + PSK",
+      "fl_strategy": "FedXgbCyclic",
+      "security_layer": "Hybrid PQ-TLS 1.3 + 0-RTT PSK",
+      "silos": 7,
+      "total_fl_transfers": 56,
+      "initial_handshakes": 7,
+      "psk_resumptions": 49,
+      "train_time_s": 13.26,
+      "fl_handshake_ms": 220.48,
+      "fl_record_crypto_ms": 10.82,
+      "fl_total_security_ms": 231.29,
+      "fl_security_overhead_KB": 64.17,
+      "plaintext_comm_MB": 6.85,
+      "secured_comm_MB": 6.91,
+      "utility_loss_pct": 0.0
+    }
+  },
+  "transport_protocols": [
+    {
+      "protocol": "Classical TLS 1.3 mTLS + PSK",
+      "algorithms": "X25519 + ECDSA-P256 + 0-RTT PSK + AES-256-GCM",
+      "quantum_safe": "No",
+      "classical_fallback": "Yes",
+      "risk_check_needed": "No",
+      "handshake_ms": 0.473,
+      "handshake_KB": 0.26,
+      "resumed_4KB_ms": 0.0283,
+      "avg_access_req_ms": 0.0297,
+      "cyclic_56_sec_ms": 4.89,
+      "cyclic_56_overhead_KB": 3.4,
+      "bagging_210_sec_ms": 9.24,
+      "bagging_210_overhead_KB": 7.77,
+      "access_latency_saved_vs_no_psk_pct": 99.86
+    },
+    {
+      "protocol": "Static Lattice PQC (No PSK)",
+      "algorithms": "ML-KEM-768 + ML-DSA-65 + AES-256-GCM",
+      "quantum_safe": "Yes",
+      "classical_fallback": "No",
+      "risk_check_needed": "No",
+      "handshake_ms": 20.533,
+      "handshake_KB": 8.68,
+      "resumed_4KB_ms": 20.5613,
+      "avg_access_req_ms": 20.5613,
+      "cyclic_56_sec_ms": 1151.43,
+      "cyclic_56_overhead_KB": 487.76,
+      "bagging_210_sec_ms": 4317.87,
+      "bagging_210_overhead_KB": 1829.09,
+      "access_latency_saved_vs_no_psk_pct": 3.7
+    },
+    {
+      "protocol": "Hybrid PQ-TLS 1.3 (No PSK)",
+      "algorithms": "X25519+ML-KEM-768 + ECDSA+ML-DSA-65 + AES-256-GCM",
+      "quantum_safe": "Yes",
+      "classical_fallback": "Yes",
+      "risk_check_needed": "No",
+      "handshake_ms": 21.323,
+      "handshake_KB": 8.88,
+      "resumed_4KB_ms": 21.3511,
+      "avg_access_req_ms": 21.3511,
+      "cyclic_56_sec_ms": 1195.66,
+      "cyclic_56_overhead_KB": 499.02,
+      "bagging_210_sec_ms": 4483.73,
+      "bagging_210_overhead_KB": 1871.34,
+      "access_latency_saved_vs_no_psk_pct": 0.0
+    },
+    {
+      "protocol": "Hybrid PQ-TLS 1.3 + 0-RTT PSK (Proposed)",
+      "algorithms": "X25519+ML-KEM-768 + ECDSA+ML-DSA-65 + 0-RTT PSK + AES-256-GCM",
+      "quantum_safe": "Yes",
+      "classical_fallback": "Yes",
+      "risk_check_needed": "No",
+      "handshake_ms": 20.456,
+      "handshake_KB": 8.94,
+      "resumed_4KB_ms": 0.0283,
+      "avg_access_req_ms": 0.0901,
+      "cyclic_56_sec_ms": 144.77,
+      "cyclic_56_overhead_KB": 64.18,
+      "bagging_210_sec_ms": 149.12,
+      "bagging_210_overhead_KB": 68.54,
+      "access_latency_saved_vs_no_psk_pct": 99.58
+    }
+  ],
+  "handshake_byte_breakdown": [
+    {
+      "component": "X25519 Ephemeral Key Shares (Client + Server)",
+      "standard": "RFC 7748 (ECDHE)",
+      "bytes": 64
+    },
+    {
+      "component": "ML-KEM-768 Public Key Share (Server)",
+      "standard": "NIST FIPS 203",
+      "bytes": 1184
+    },
+    {
+      "component": "ML-KEM-768 Ciphertext Share (Client)",
+      "standard": "NIST FIPS 203",
+      "bytes": 1088
+    },
+    {
+      "component": "ECDSA-P256 Mutual Signatures (Client + Server)",
+      "standard": "FIPS 186-5",
+      "bytes": 142
+    },
+    {
+      "component": "ML-DSA-65 Mutual Signatures (Client + Server)",
+      "standard": "NIST FIPS 204",
+      "bytes": 6618
+    },
+    {
+      "component": "Encrypted 0-RTT PSK Session Ticket (AES-256-GCM)",
+      "standard": "RFC 8446 (TLS 1.3)",
+      "bytes": 60
+    },
+    {
+      "component": "Total 1-RTT Initial Mutual Handshake Payload",
+      "standard": "Hybrid PQ-TLS 1.3",
+      "bytes": 9156
+    },
+    {
+      "component": "0-RTT PSK Resumed Record Overhead (Header+Nonce+Tag)",
+      "standard": "AES-256-GCM AEAD",
+      "bytes": 29
+    }
+  ],
+  "psk_latency_saved_vs_uncached_hybrid_pqtls_pct": 99.58
+}
