@@ -1,6 +1,7 @@
 """Two processes on one host. Only serialized models cross the measured TCP links."""
 
 import argparse
+import hashlib
 import json
 import multiprocessing as mp
 import os
@@ -54,7 +55,7 @@ def reference(seed, n):
     return WORK / f"{arm}/{seed}-department-{n}" / BAG
 
 
-def coordinator(pipe, root):
+def coordinator(pipe, root, merge=None):
     with ThreadPoolExecutor(10) as pool:
         while True:
             spec = pipe.recv()
@@ -72,6 +73,7 @@ def coordinator(pipe, root):
             ids = range(len(names))
             events = []
             volume = payload = enc = dec = 0
+            digest = hashlib.sha256() if merge else None
             aggregate = setup = 0.0
             raw = b""
             start_cpu = process_time()
@@ -99,15 +101,21 @@ def coordinator(pipe, root):
                 events.append((down, [pair[1] for pair in packets]))
                 payload += sum(map(len, updates))
                 t = clock()
-                for data in updates:
-                    if (
-                        json.loads(data)["learner"]["gradient_booster"]["model"][
-                            "gbtree_model_param"
-                        ]["num_trees"]
-                        != "1"
-                    ):
-                        raise ValueError("Expected one tree")
-                    raw = aggregate_bagging(raw, data)
+                if merge is not None:
+                    raw = merge(raw, updates)
+                    for packet in [*updates, raw]:
+                        digest.update(len(packet).to_bytes(8, "big"))
+                        digest.update(packet)
+                else:
+                    for data in updates:
+                        if (
+                            json.loads(data)["learner"]["gradient_booster"]["model"][
+                                "gbtree_model_param"
+                            ]["num_trees"]
+                            != "1"
+                        ):
+                            raise ValueError("Expected one tree")
+                        raw = aggregate_bagging(raw, data)
                 aggregate += clock() - t
                 if step == rounds:
                     final_send = clock()
@@ -123,6 +131,7 @@ def coordinator(pipe, root):
                 s.close()
             pipe.send(
                 {
+                    **({"payload_hash": digest.hexdigest()} if digest else {}),
                     "events": events,
                     "final_send": final_send,
                     "aggregate_s": aggregate,
@@ -178,6 +187,7 @@ def trial(
     if config:
         params.update(
             max_depth=config["depth"],
+            reg_lambda=config.get("lambda", 1),
             eta=config["rate"] / n,
             scale_pos_weight=config["weight"],
             **config.get("sampling", {}),

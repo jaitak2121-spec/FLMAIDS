@@ -1,0 +1,31 @@
+{
+ "seeds":[211,223,227,229,233,239,241,251,257,263],
+ "validation":"2010-11-01","test":"2011-01-01","sensitivity":"2011-02-01",
+ "clients":5,"mode":"department","alpha":0.75,
+ "precision_floor":0.85,"fpr_limit":0.0005,"screen_seeds":2,"shortlist":3,
+ "max_relative_time":1.25,"max_relative_bytes":1.25,
+ "fields":["features","trees","depth","rate","weight","lambda","min_child_weight"],
+ "grid":[
+ ["core",120,5,0.4,5,1,1],
+ ["current",120,5,0.4,5,1,1],
+ ["compact",120,5,0.4,5,1,1],
+ ["metadata",120,5,0.4,5,1,1],
+ ["rich",120,5,0.4,5,1,1],
+ ["compact",90,4,0.55,5,1,1],
+ ["compact",120,3,0.55,10,2,2],
+ ["compact",100,6,0.5,2,1,1],
+ ["compact",150,4,0.35,5,2,2],
+ ["compact",120,5,0.4,1,1,1],
+ ["compact",120,5,0.4,10,1,1],
+ ["compact",120,5,0.4,20,1,1],
+ ["metadata",90,5,0.55,5,1,1],
+ ["metadata",100,4,0.5,2,1,1],
+ ["metadata",120,6,0.4,5,2,2],
+ ["rich",90,4,0.55,5,1,1],
+ ["rich",100,5,0.5,10,1,1],
+ ["rich",150,5,0.35,2,1,1],
+ ["core",90,5,0.55,5,1,1],
+ ["core",120,4,0.4,2,1,1]
+ ],
+ "arms":{"S0":"S0","S1":"S2","S2":"S4","A1":"H1","A2":"H1","A3":"H1","B1":"H1","B2":"H1"}
+}

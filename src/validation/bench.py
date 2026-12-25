@@ -209,7 +209,11 @@ def train(name, shards, val, seed, c, parallel=True, offline=False):
             totals["client_s"] += now() - t
         else:
             stamp = now()
-            down = [memoryview(raw).tobytes() for i in ids]
+            down = (
+                [raw] * len(ids)
+                if c.get("merge")
+                else [memoryview(raw).tobytes() for i in ids]
+            )
             totals["copy_s"] += now() - stamp
             if is_tree:
                 param = {**params, "eta": c["rate"] / len(ids)} if bag else params
@@ -239,11 +243,17 @@ def train(name, shards, val, seed, c, parallel=True, offline=False):
             totals["encode_s"] += sum(a[3] for a in responses)
             totals["updates"] += len(ids) if is_tree else sum(a[4] for a in responses)
             stamp = now()
-            up = [memoryview(a[0]).tobytes() for a in responses]
+            up = (
+                [a[0] for a in responses]
+                if c.get("merge")
+                else [memoryview(a[0]).tobytes() for a in responses]
+            )
             totals["copy_s"] += now() - stamp
             totals["payload"] += sum(map(len, up + down))
             stamp = now()
-            if bag:
+            if bag and c.get("merge"):
+                raw = c["merge"](raw, up)
+            elif bag:
                 for p in up:
                     raw = aggregate_bagging(raw, p)
             elif name == CYC:

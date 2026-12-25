@@ -1,6 +1,29 @@
 # FLMAIDS
 
-## Final validation for the research meeting
+## Paper study · parallel detection and secure model delivery
+
+[Research report](docs/paper/REPORT.md) · [Reproduce](docs/paper/METHODS.md) · [Locked model](docs/paper/lock.json) · [18 figures](docs/paper/FIGURES.md) · [LaTeX tables](docs/paper/tables.tex) · [Statistics](docs/paper/summary.csv)
+
+Five trusted departments train local XGBoost trees. The server merges their updates and returns a common model. Employee risk controls access separately from authenticated departmental transport.
+
+| New ten-seed comparison | Balanced accuracy | Precision | Recall | F1 | Fit time | Model |
+|---|---:|---:|---:|---:|---:|---:|
+| Central XGBoost, 120 | 98.15% | 96.71% | 96.31% | 96.51% | 1.707 s | 165 kB |
+| FedXgbCyclic, 120 | 91.96% | 69.06% | 84.10% | 75.12% | 2.535 s | 153 kB |
+| FedXgbBagging, 120 | 94.81% | 84.93% | 89.67% | 86.75% | 1.508 s | 195 kB |
+| Selected FedXgbBagging, 90 | 94.61% | 85.24% | 89.26% | 86.91% | 0.720 s | 146 kB |
+
+**Use the 90-tree model when local training and frequent updates matter.** Its 18 parallel rounds cut mean fit time by 52% relative to the 120-tree Bagging control. The change in balanced accuracy was −0.20 percentage points. The centralized reference requires pooling. The efficient model fell short of the 97% balanced accuracy and 90% F1 research targets. These are day-end results on 84,029 naturally distributed CERT r4.2 test days. They do not establish superiority over published MAIDS agent-level scores.
+
+Across [80 matched transport runs](docs/paper/transport.csv), every model and test prediction matched its locked reference. Persistent hybrid TLS used 10.19 MB per fit. Reconnecting every round with verified PSK used 11.43 MB. Employee replay averaged 217.8 malicious days denied, 40.6 false denials and 47.6 benign prompts under both encryption policies. [Security comparison](docs/paper/REPORT.md#6-static-and-risk-adaptive-hybrid-protection)
+
+![FLMAIDS architecture](docs/paper/architecture.png)
+
+Run `bash scripts/paper.sh --summarize` with the documented dependencies to rebuild the evidence from published CSVs. Use `--replay` with restricted local data for the frozen model or `--full` to repeat selection. Prior results below remain attributed to their own experiments.
+
+[Employee decisions](docs/paper/access.csv) · [Verified handshakes and training](docs/paper/transport.csv) · [Original MAIDS comparison](docs/paper/REPORT.md#7-comparison-with-published-maids)
+
+## Previous validation study · 120 and 900 trees
 
 [Final comparison](FINAL_COMPARISON.md) · [Protocol and audit](docs/final/PROTOCOL.md) · [Speaking guide](docs/final/SPEAKING.md) · [Security statistics](docs/final/final_security_comparison.csv) · [Model statistics](docs/final/final_model_comparison.csv)
 

@@ -68,3 +68,5 @@ __pycache__/
 !docs/team/*.csv
 !docs/team/*.pdf
 !docs/final/*.csv
+!docs/paper/*.csv
+!docs/paper/*.pdf

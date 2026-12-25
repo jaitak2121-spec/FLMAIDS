@@ -97,7 +97,7 @@ def tune(f, tr, v, selected):
     return z[z.selected]
 
 
-def serve(name, values, users, days, states, row, y, s):
+def serve(name, values, users, days, states, row, y, s, *, decisions=None):
     engine = AdaptiveEncryptionEngine()
     auth = Service(
         128 if name == "AES128" else 256, name in ("E5", "static", "resumed_gate")
@@ -161,6 +161,8 @@ def serve(name, values, users, days, states, row, y, s):
         prompts.append(prompted)
         levels.append(level)
         risks.append(score)
+    if decisions is not None:
+        decisions.extend(zip(levels, prompts, strict=True))
     assert all(auth.verify(*a) for a in auth.signed)
     levels = np.array(levels)
     deny = levels == 4

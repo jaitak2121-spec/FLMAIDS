@@ -1,0 +1,32 @@
+% models
+\begin{tabular}{lrrrrrrr}
+\hline
+Arm & Acc. & BA & P & R & F1 & Fit s & kB \\ \hline
+Central & 99.98 & 98.15 & 96.71 & 96.31 & 96.51 & 1.71 & 165.16 \\
+Cyclic & 99.78 & 91.96 & 69.06 & 84.10 & 75.12 & 2.53 & 152.70 \\
+Bagging & 99.92 & 94.81 & 84.93 & 89.67 & 86.75 & 1.51 & 194.70 \\
+Selected & 99.92 & 94.61 & 85.24 & 89.26 & 86.91 & 0.72 & 145.56 \\
+\hline\end{tabular}
+
+% transport
+\begin{tabular}{lrrrrrr}
+\hline
+Arm & FL s & MB & Full ms & PSK ms & Write ms & Read ms \\ \hline
+S0 & 0.71 & 10.01 & -- & -- & -- & -- \\
+S1 & 0.69 & 10.04 & 1.58 & -- & 7.81 & 12.34 \\
+S2 & 0.68 & 10.19 & 3.35 & -- & 7.73 & 12.13 \\
+A1 & 0.76 & 12.87 & 2.68 & -- & 7.81 & 12.44 \\
+A2 & 0.70 & 10.19 & 3.95 & -- & 7.88 & 12.22 \\
+A3 & 0.72 & 11.43 & 3.78 & 0.57 & 7.83 & 14.41 \\
+B1 & 0.70 & 10.19 & 3.73 & -- & 7.90 & 12.08 \\
+B2 & 0.72 & 11.43 & 3.93 & 0.57 & 7.77 & 14.09 \\
+\hline\end{tabular}
+
+% employee
+\begin{tabular}{lrrrr}
+\hline
+Arm & $\mu$s & Denied & False denials & Benign prompts \\ \hline
+static & 4.41 & 0.00 & 0.00 & 0.00 \\
+E5 & 4.86 & 217.80 & 40.60 & 47.60 \\
+E6 & 4.89 & 217.80 & 40.60 & 47.60 \\
+\hline\end{tabular}
