@@ -1,0 +1,4 @@
+Policy,Denied,False denial,Misses,Benign MFA,Mean µs,P95 µs
+Allow all,0.0,0.0,244.0,0.0,4.410890591343465,6.7875
+E5   Fixed session keys,217.8,40.6,26.2,47.6,4.855896772542812,7.1126000000000005
+E6   Tier-derived keys,217.8,40.6,26.2,47.6,4.894127503599948,7.9125
