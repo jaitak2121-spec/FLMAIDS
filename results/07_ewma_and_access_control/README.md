@@ -1,5 +1,11 @@
 # 07 · From a score to an employee decision
 
+## Primary 900-tree employee gate
+
+On the blend, both employee policies denied 237.9 malicious days on average, falsely denied 42.4 benign days and flagged 54.3 benign requests for step-up. The replay below applies to the 90-tree reference. [Primary study and data](../../docs/blend/README.md)
+
+## Earlier study
+
 [Dashboard](../README.md) · [Paired requests by seed](../../docs/paper/access.csv) · [Configuration](../../docs/paper/lock.json) · [Policy service](../../src/team/service.py) · [Policy statistics](../../docs/paper/summary.csv)
 
 Take the raw validation F1 cutoff for the fitted model and map it to .70 using the two linear segments in [calibration](../../src/security/access.py). Smooth each employee’s calibrated scores independently. Today receives weight .75 and the previous average receives .25. Start at the first observation and take the maximum of today and the updated average. Map the validation-selected risk threshold to .70 for enforcement. History resets at the test boundary. This permits a sudden high score to take effect immediately after day end.

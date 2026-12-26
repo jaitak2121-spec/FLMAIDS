@@ -156,3 +156,4 @@ __pycache__/
 !/results/11_security_validation/TESTS.md
 !/docs/blend/*.csv
 !/docs/blend/comparison.pdf
+!/docs/blend/FLMAIDS_primary_results.pdf

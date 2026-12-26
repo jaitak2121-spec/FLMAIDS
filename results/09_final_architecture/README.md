@@ -1,5 +1,11 @@
 # 09 · Two decision makers, two security responsibilities
 
+## Primary deployment configuration
+
+Use the 900-tree blend for detection with persistent hybrid TLS and verified PSK on reconnect. Five departments train the six ensembles with a total of 180 parallel rounds. The diagram below shows the earlier 90-tree example. [Primary study and data](../../docs/blend/README.md)
+
+## Earlier study
+
 [Dashboard](../README.md) · [Architecture PDF](../../docs/paper/architecture.pdf) · [Threat model](../../docs/paper/METHODS.md#transport-policy-and-trust-boundary) · [Frozen model](../../docs/paper/lock.json) · [Full security assumptions](../../docs/security/THREATS.md)
 
 ![Proposed architecture](../../docs/paper/architecture.png)

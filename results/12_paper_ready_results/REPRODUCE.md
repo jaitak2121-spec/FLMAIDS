@@ -1,5 +1,14 @@
 # Reproduce the dashboard
 
+Build the primary study publication files from the verified aggregates.
+
+~~~bash
+python -m scripts.blend_report
+python -m scripts.blend_book
+~~~
+
+To repeat measurements, use the [locked blend instructions](../../docs/blend/README.md). The reproduction steps below preserve the earlier 90-tree experiment.
+
 [Results](../README.md) · [Environment, restricted data and timing](../../docs/paper/METHODS.md) · [Original experiment script](../../scripts/paper.sh)
 
 Start in the repository root with the documented Python environment. These commands consume the published CSVs and never start a fit.

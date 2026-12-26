@@ -1,5 +1,11 @@
 # 11 · Security checks and regression evidence
 
+## Primary blend validation
+
+All 40 runs reproduced the archived model predictions. The two reconnect arms verified 17,400 resumptions. Testing of the earlier efficiency study is summarized below. [Primary study and data](../../docs/blend/README.md)
+
+## Earlier study
+
 [Dashboard](../README.md) · [Run regression tests](../../docs/paper/METHODS.md) · [Verification notes](../../docs/paper/REPORT.md#verification) · [Source checks](../../tests/security/test_paper.py) · [Transport evidence](../../docs/paper/transport.csv) · [Threat boundaries](../../docs/team/VALIDATION.md)
 
 The paper branch checked all 80 training results against the same per-partition checkpoint and test predictions. All five delivered models matched. Every one of the 1,700 expected resumed handshakes verified reuse. The replay matched all 840,290 E5 and E6 decision and prompt pairs. Local prediction caches and temporary PKI material remain private.

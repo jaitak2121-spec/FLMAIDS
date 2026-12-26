@@ -1,5 +1,11 @@
 # 04 · Choosing a tree budget
 
+## Accuracy-first selection
+
+The 900-tree blend is the primary detector. The 90-tree model remains the efficiency reference from the constrained search. [Primary study and data](../../docs/blend/README.md)
+
+## Earlier study
+
 [Dashboard](../README.md) · [Search grid](../../configs/paper.json) · [Screen](../../docs/paper/screen.csv) · [Validation rows](../../docs/paper/validation.csv) · [Frontier](../../docs/paper/frontier.csv) · [Learning curves](../../docs/paper/learning.csv) · [Stopping replay](../../docs/paper/early_stopping.csv)
 
 We screened 20 configurations on two assignments. Ten assignments repeated the reference plus three nonbaseline finalists. The precision floor of 85% and FPR limit of 0.05% apply to validation averages. Candidate 18 achieved the highest eligible average of balanced accuracy and F1. Candidate 16 with F2 achieved 96.63% validation balanced accuracy but precision fell to 70.32%.

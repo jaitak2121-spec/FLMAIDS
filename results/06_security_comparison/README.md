@@ -1,5 +1,11 @@
 # 06 · Static hybrid PQ-TLS and risk-adaptive hybrid PQAC
 
+## Primary 900-tree transport
+
+The 40 matched blend fits averaged 13.69 s (A) and 13.44 s (B) with persistent links, and 139.83 MB for either policy. The eight-arm tables below apply to the efficiency reference. [Primary study and data](../../docs/blend/README.md)
+
+## Earlier study
+
 [Dashboard](../README.md) · [80 measurements](../../docs/paper/transport.csv) · [Arm means](../12_paper_ready_results/security.csv) · [Statistical contrasts](../../docs/paper/summary.csv) · [Frozen suites](../../configs/security/suites.json) · [Methods](../../docs/paper/METHODS.md#transport-policy-and-trust-boundary)
 
 All arms trained the same selected 90-tree ensemble on each of ten partitions with five trusted departments. The server checked complete ordered model payloads. Delivered checkpoint bytes and prediction vectors matched for every arm. Each run averages 94.61% balanced accuracy across assignments and 86.91% F1. Below, FL includes fitting and delivery. Handshakes measure server TLS wall time. CPU values sum client and server process time as a percentage of wall time. Decimal MB exclude network headers.

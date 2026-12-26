@@ -1,5 +1,7 @@
 # Primary detector · matched hybrid security
 
+**[Print the primary 900-tree results](./FLMAIDS_primary_results.pdf)**
+
 The 900-tree FedXgbBagging blend is the accuracy-first FLMAIDS detector. It averaged **98.72% balanced accuracy, 86.01% precision, 97.50% recall and 91.07% F1** at the original validation-selected F2 cutoffs. Ordinary accuracy was 99.94%. The model missed 6.1 of 244 malicious days and falsely flagged 42.4 of 83,785 benign days per seed.
 
 ![Ten-seed detection, FL time, traffic and employee latency](comparison.png)

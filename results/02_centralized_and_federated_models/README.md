@@ -1,5 +1,11 @@
 # 02 · Detection evidence
 
+## Primary detection
+
+The blend achieved 98.72% balanced accuracy and 91.07% F1. The table and curves below describe the separate single-ensemble study. [Primary study and data](../../docs/blend/README.md)
+
+## Earlier study
+
 [Dashboard](../README.md) · [Seed scores](../../docs/paper/models.csv) · [Mean metrics](../12_paper_ready_results/models.csv) · [Intervals](../../docs/paper/summary.csv) · [All paired formats](../12_paper_ready_results/README.md)
 
 **Paper comparison.** Ten matched client assignments. All rows with window `full` use the same 244 positive and 83,785 benign days in 2011. The February-onward slice overlaps the full evaluation. Central means centralized XGBoost, Cyclic and Bagging use 120 trees, and Selected is the optimized 90-tree model. The pooled reference is deterministic for these settings.

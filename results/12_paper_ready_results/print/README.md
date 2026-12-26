@@ -1,6 +1,8 @@
-# FLMAIDS · Printable research results
+# FLMAIDS · Earlier 90-tree printable comparison
 
 [**Download all five pages as a single PDF**](FLMAIDS_results.pdf) · [Paper brief](../FINAL_RESULTS.md) · [All source measurements](../../historical/INDEX.md)
+
+For the primary detection model, use the [900-tree results booklet](../../../docs/blend/FLMAIDS_primary_results.pdf).
 
 Print on A4 landscape, one page per sheet. All pages use the chronological FLMAIDS lock and ten matched client partitions. In the graphs, orange means Cyclic 120, blue means Bagging 120 and green means Bagging 90. The employee page uses a color for each action. Security bars pair schedules by approach.
 

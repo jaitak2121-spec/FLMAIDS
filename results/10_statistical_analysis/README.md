@@ -1,5 +1,11 @@
 # 10 · Reading the statistical evidence
 
+## Primary study intervals
+
+The ten-seed balanced-accuracy interval is 97.96–99.49%. The persistent A/B time difference interval spans zero. Estimates below describe the earlier 90-tree study. [Primary study and data](../../docs/blend/README.md)
+
+## Earlier study
+
 [Dashboard](../README.md) · [630 estimates and contrasts](../../docs/paper/summary.csv) · [Inference implementation](../../src/paper/stats.py) · [Ten matched model outcomes](../../docs/paper/models.csv) · [Transport rows](../../docs/paper/transport.csv) · [Enforcement rows](../../docs/paper/access.csv)
 
 For each metric the summary provides n, mean, sample SD, median, empirical p95 and a two-sided Student 95% interval for the mean. Subtraction always uses the same seed on both sides. Detection rates in CSVs are fractions. Multiply by 100 to express percentage points. Each arm has one timing per seed. A seed's protection replay has 84,029 requests. Its request percentile is a different quantity from the across-seed percentile.

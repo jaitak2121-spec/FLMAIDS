@@ -1,12 +1,14 @@
 # FLMAIDS research results
 
+**[Print the primary 900-tree results](../docs/blend/FLMAIDS_primary_results.pdf)**
+
 ## Primary detector · 900-tree blend
 
 **98.72% balanced accuracy, 86.01% precision, 97.50% recall and 91.07% F1.** Across both security approaches, all 40 training runs on the original ten seeds preserved the locked predictions. Persistent A/B training averaged 13.69/13.44 s with 139.83 MB. Both paired timing intervals include zero. Use persistent hybrid TLS, verified PSK on reconnect and a separate adaptive employee access gate.
 
 [Matched results and graph](../docs/blend/README.md) · [LaTeX](../docs/blend/table.tex) · [Statistics](../docs/blend/summary.csv)
 
-**[Print the five-page comparison](12_paper_ready_results/print/FLMAIDS_results.pdf)** · [Preview pages and download tables](12_paper_ready_results/print/README.md)
+**[Print the earlier 90-tree comparison](12_paper_ready_results/print/FLMAIDS_results.pdf)** · [Preview pages and download tables](12_paper_ready_results/print/README.md)
 
 [Paper brief](12_paper_ready_results/FINAL_RESULTS.md) · [Tables and figures](12_paper_ready_results/README.md) · [Measured differences and 95% intervals](../docs/paper/summary.csv) · [Reproduce](../docs/paper/METHODS.md) · [Historical studies](historical/README.md) · [Complete CSV index](historical/INDEX.md)
 
@@ -22,7 +24,7 @@ MAIDS asks whether an agent should receive access to cloud data. FLMAIDS asks ho
 
 Each row represents an active CERT r4.2 account-day. Training ends in October 2010. We calibrated in November–December, then evaluated all 84,029 days in 2011, including 244 malicious days. We averaged sensitivity and specificity to obtain balanced accuracy. Always predicting benign achieves 99.710% ordinary accuracy, 50% balanced accuracy and zero recall. Day-end scores use histories available by that date. The test period had been studied previously. [01 · Labels, splits and leakage checks](01_dataset_and_methodology/README.md)
 
-## C. Centralized and federated detection
+## C. Earlier centralized and federated controls
 
 The pooled reference led detection. The federated alternatives let each client keep training records locally. Values are ten-seed means on the full chronological window. Precision, recall and F1 use the same frozen cutoff per model and seed.
 
@@ -64,7 +66,7 @@ Validation selected 90 trees with 48 features. Relative to Bagging 120, fitting 
 
 [04 · Search, tree counts and archived blend](04_model_optimization/README.md) · [Validation frontier](../docs/paper/frontier.csv) · [10 · Statistical interpretation](10_statistical_analysis/README.md)
 
-## G. Which security approach fits trusted departments?
+## G. Earlier 90-tree security controls
 
 Eighty loopback runs used the selected detector. A keeps a static hybrid link profile. B shares that profile and adds employee-tier key derivation. Each cell below averages ten complete fits. TLS call time, component latency and handshake time have separate measurement scopes.
 
@@ -86,7 +88,7 @@ Keep hybrid TLS 1.3 sessions open between trusted departments and the trusted ag
 
 ![Trusted departmental links and local employee risk](../docs/paper/architecture.png)
 
-## I. Employee access and EWMA
+## I. Earlier employee access replay
 
 The gate scores completed days. The service simulates one 4 KiB request per day. E5 uses fixed session keys and E6 derives keys for monitoring and step-up. Across 840,290 paired simulated requests the actions were identical.
 
@@ -102,6 +104,6 @@ The gate scores completed days. The service simulates one 4 KiB request per day.
 
 ## J. Findings and limitations
 
-The selected model missed the study goals of 97% balanced accuracy and 90% F1. Precision and missed malicious days remain important operating costs. The program uses a trusted simulator, shared Mac, loopback network, previously examined test cohort and simulated authentication. Client updates are visible to the server. Prospective validation on new data and real network and identity infrastructure would improve external validity.
+The primary blend met the targets of 97% balanced accuracy and 90% F1. The 90-tree reference missed both. Precision and missed malicious days remain important operating costs. The program uses a trusted simulator, shared Mac, loopback network, previously examined test cohort and simulated authentication. Client updates are visible to the server. Prospective validation on new data and real network and identity infrastructure would improve external validity.
 
 [11 · Security and regression checks](11_security_validation/README.md) · [12 · Paper and meeting material](12_paper_ready_results/README.md) · [All archived experiments](historical/README.md) · [Every source CSV](historical/INDEX.md)
