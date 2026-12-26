@@ -47,3 +47,13 @@ python -m src.workloads.access
 python -m src.workloads.inference
 python -m scripts.two_layer
 ```
+
+## Interpretation and consistency audit
+
+**Independent ground truth** means independent of model scores and CERT labels. Authorization deliberately depends on authentication, permission and simulated misuse. The oracle and the policy share the mandatory checks. The simulated MFA outcome depends on misuse, so it is evidence from the simulated verifier and cannot establish real MFA performance. Only one request per employee per day is generated. The next-day administrative reset means persistence of revocations across multiple requests is covered by a unit test, not measured by this replay.
+
+Authentication and permissions alone blocked 268 of 1,726 simulated misuse attempts. Lenient and strict policies blocked 273.9 and 275.2 on average, respectively, including those 268. These are repeated decisions on one draw of synthetic labels. Ten detector seeds do not constitute ten independent request populations. The case with valid credentials and independent misuse is deliberately difficult for behavior-based controls.
+
+**Timing scopes.** L1 CSV `infer_ms` is a single preliminary batch per seed repeated across policy rows. Use [inference.csv](../results/13_two_layer/inference.csv) for the matched five-pass benchmark. The fixed and adaptive gates share the same enforcement rules. L2 B and D-persistent share transport code, as do C and D-resume. Comparing these repeats estimates timing variation. A versus C isolates the reconnect policy. Wire overhead includes application framing and TLS in decimal MB. Each p95 shown is the mean of run-level percentiles. These serial loopback measurements exclude real packet loss, wide-area routing and concurrent production load.
+
+Run `python -m scripts.audit_workloads` with the private replay artifacts to check both public examples, reconstruct L1 decisions from saved probabilities, and reconcile payload digests, session events, volumes and timing summaries against L2 logs. This read-only audit cannot recover individual L1 timings, which were retained as aggregates only. Public checks use `python -m pytest -q tests/test_workloads.py`. The [paired CSV](../results/13_two_layer/paired.csv) uses native units indicated by metric suffixes and counts per run.

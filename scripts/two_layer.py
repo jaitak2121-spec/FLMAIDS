@@ -7,10 +7,91 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
+from scipy.stats import t as student
 
 from scripts.comparison_order import render, verified
 
 OUT = Path("results/13_two_layer")
+
+
+def paired(a, t):
+    """Ten matched runs per contrast. Intervals describe replay variability."""
+    rows = []
+    for policy in ["lenient", "strict"]:
+        g = a[a.rule == policy]
+        for metric in [
+            "mean_us",
+            "p95_us",
+            "false_denials",
+            "malicious_denied",
+            "unnecessary_challenges",
+            "unauthorized_grants",
+        ]:
+            rows.append(contrast(g, "keys", "fixed", "adaptive", policy, metric))
+    for mode, x, y in [
+        ("persistent", "B", "D-persistent"),
+        ("reconnect", "C", "D-resume"),
+    ]:
+        for metric in [
+            "mean_ms",
+            "p95_ms",
+            "full_ms",
+            "wire_bytes",
+            "overhead_bytes",
+            "resumed",
+            "full",
+        ] + (["resumed_ms"] if mode == "reconnect" else []):
+            rows.append(contrast(t, "mode", x, y, mode, metric))
+    return pd.DataFrame(rows)
+
+
+def contrast(g, key, x, y, condition, metric):
+    p = g.pivot(index="seed", columns=key, values=metric)[[x, y]]
+    assert len(p) == 10 and p.notna().all().all()
+    diff = p[y] - p[x]
+    margin = student.ppf(0.975, len(p) - 1) * diff.sem()
+    return {
+        "condition": condition,
+        "metric": metric,
+        "static": p[x].mean(),
+        "adaptive": p[y].mean(),
+        "delta": diff.mean(),
+        "lower": diff.mean() - margin,
+        "upper": diff.mean() + margin,
+        "pairs": len(p),
+    }
+
+
+def comparison(a, t):
+    pairs = paired(a, t)
+    pairs.to_csv(OUT / "paired.csv", index=False)
+    lines = [
+        "### Matched security comparison",
+        "",
+        "Static and adaptive refer to employee key handling. Both enforce the same risk tiers. Static uses session keys and adaptive derives keys for monitor and step-up. L2 compares replicate runs of identical transport code under each schedule. No employee risk enters TLS. The earlier training arm names are separate from these workload codes.",
+        "",
+        "| Condition | Static | Adaptive | Adaptive − static, 95% interval |",
+        "|---|---:|---:|---:|",
+    ]
+    for row in pairs.itertuples():
+        if row.metric not in ("mean_us", "mean_ms", "overhead_bytes"):
+            continue
+        label, scale = {
+            "mean_us": ("L1 request µs", 1),
+            "mean_ms": ("L2 exchange ms", 1),
+            "overhead_bytes": ("L2 overhead MB", 1e6),
+        }[row.metric]
+        lines.append(
+            f"| {label}, {row.condition} | {row.static / scale:.3f} | {row.adaptive / scale:.3f} | {row.delta / scale:+.3f} [{row.lower / scale:+.3f}, {row.upper / scale:+.3f}] |"
+        )
+    lines.extend(
+        [
+            "",
+            "[All paired outcomes](paired.csv) use unadjusted paired t intervals across ten seeds on a shared host. The small strict-policy latency increase is exploratory. The other mean latency intervals include zero. Employee decisions matched exactly and each matched L2 pair had equal communication volume. This does not establish equivalent protection against attacks. No hostile clients were simulated.",
+            "",
+        ]
+    )
+    return "\n".join(lines)
 
 
 def report():
@@ -51,7 +132,7 @@ def report():
 
 [Tables with sample SDs](summary.csv) · [Synthetic schemas and reproduction](../../synthetic/README.md) · [Vector figure](workflows.pdf)
 
-Sections 1–3 use CERT r4.2. Sections 4–7 distinguish the original secured training measurements from supplemental workload replays. Each new mean uses ten runs on one workload. The same 2011 cohort has been examined previously.
+Sections 1–3 use CERT r4.2. Sections 4–7 distinguish the original secured training measurements from supplemental workload replays. The original ten-method benchmark uses three seeds. New workload means use ten runs on one schedule per configuration, with identical inputs within each seed. The same 2011 cohort has been examined previously.
 
 ## 1."""
         + text
@@ -124,11 +205,12 @@ All authentication and permission failures were blocked. Most simulated misuse p
 
 [Transport results](l2.csv) for five trusted clients, six components, 180 rounds, 900 verified exchanges and 30 scheduled expiries per run. B reuses open connections. D repeats the matching transport with no employee risk input. All arms use identical payload bytes by seed. Overhead includes framing and TLS above serialized payload, excluding TCP/IP. The read hold simulates delayed application consumption on loopback. Timing varies on a shared host.
 
-| Arm | Full | Resumed | Reused open | TLS overhead MB | No hold ms | 1 ms hold ms | p95 ms |
-|---|---:|---:|---:|---:|---:|---:|---:|
+| Arm | Full | Resumed | Reused open | Framing + TLS MB | Mean ms | No hold ms | 1 ms hold ms | p95 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
 """
     for k, r in m.iterrows():
-        page += f"| {k} | {r.full:.0f} | {r.resumed:.0f} | {r.open_events:.0f} | {r.overhead_bytes / 1e6:.2f} | {r.local_ms:.3f} | {r.delayed_ms:.3f} | {r.p95_ms:.3f} |\n"
+        page += f"| {k} | {r.full:.0f} | {r.resumed:.0f} | {r.open_events:.0f} | {r.overhead_bytes / 1e6:.2f} | {r.mean_ms:.3f} | {r.local_ms:.3f} | {r.delayed_ms:.3f} | {r.p95_ms:.3f} |\n"
+    page += "\n" + comparison(a, t)
     page += """
 ![Access and transport comparisons](workflows.png)
 
@@ -147,6 +229,13 @@ def figure(a, m, t):
     fig, axes = plt.subplots(2, 2, figsize=(11, 6.8), layout="constrained")
     colors = ["#17577b", "#c5582c"]
     l = a[a["keys"] == "adaptive"]
+    assert (
+        a.groupby(["seed", "rule"])[["false_denials", "malicious_denied"]]
+        .nunique()
+        .eq(1)
+        .all()
+        .all()
+    )
     for ax, metric, title in zip(
         axes[0],
         ["false_denials", "malicious_denied"],
@@ -164,6 +253,7 @@ def figure(a, m, t):
         )
         ax.set_title(title, loc="left")
         ax.set_ylabel("Requests per run")
+        ax.bar_label(ax.containers[-1], fmt="%.1f", padding=3)
     for ax, field, title, scale, unit in [
         (
             axes[1, 0],
@@ -183,17 +273,22 @@ def figure(a, m, t):
         )
         ax.set_title(title, loc="left")
         ax.set_ylabel(unit)
+        ax.bar_label(ax.containers[-1], fmt="%.2f", padding=3)
     for ax in axes.flat:
         ax.set_axisbelow(True)
         ax.grid(axis="y", alpha=0.2)
         ax.spines[["top", "right"]].set_visible(False)
-        ax.margins(y=0.16)
+        ax.margins(y=0.23)
     fig.suptitle(
         "FLMAIDS   /   Synthetic workflow evaluation     •     Mean ± SD across ten runs",
         fontsize=14,
     )
     for ext in ["png", "pdf"]:
-        fig.savefig(OUT / f"workflows.{ext}", dpi=300)
+        fig.savefig(
+            OUT / f"workflows.{ext}",
+            dpi=300,
+            metadata={"CreationDate": None} if ext == "pdf" else None,
+        )
     plt.close(fig)
 
 

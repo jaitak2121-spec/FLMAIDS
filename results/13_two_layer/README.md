@@ -2,7 +2,7 @@
 
 [Tables with sample SDs](summary.csv) · [Synthetic schemas and reproduction](../../synthetic/README.md) · [Vector figure](workflows.pdf)
 
-Sections 1–3 use CERT r4.2. Sections 4–7 distinguish the original secured training measurements from supplemental workload replays. Each new mean uses ten runs on one workload. The same 2011 cohort has been examined previously.
+Sections 1–3 use CERT r4.2. Sections 4–7 distinguish the original secured training measurements from supplemental workload replays. The original ten-method benchmark uses three seeds. New workload means use ten runs on one schedule per configuration, with identical inputs within each seed. The same 2011 cohort has been examined previously.
 
 ## 1. All ten methods
 
@@ -105,13 +105,28 @@ All authentication and permission failures were blocked. Most simulated misuse p
 
 [Transport results](l2.csv) for five trusted clients, six components, 180 rounds, 900 verified exchanges and 30 scheduled expiries per run. B reuses open connections. D repeats the matching transport with no employee risk input. All arms use identical payload bytes by seed. Overhead includes framing and TLS above serialized payload, excluding TCP/IP. The read hold simulates delayed application consumption on loopback. Timing varies on a shared host.
 
-| Arm | Full | Resumed | Reused open | TLS overhead MB | No hold ms | 1 ms hold ms | p95 ms |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| A | 900 | 0 | 0 | 28.72 | 3.357 | 4.552 | 5.867 |
-| B | 60 | 0 | 840 | 2.17 | 0.544 | 1.718 | 3.609 |
-| C | 60 | 840 | 0 | 14.57 | 1.852 | 3.031 | 3.933 |
-| D-persistent | 60 | 0 | 840 | 2.17 | 0.524 | 1.694 | 3.512 |
-| D-resume | 60 | 840 | 0 | 14.57 | 2.109 | 3.264 | 4.352 |
+| Arm | Full | Resumed | Reused open | Framing + TLS MB | Mean ms | No hold ms | 1 ms hold ms | p95 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| A | 900 | 0 | 0 | 28.72 | 3.954 | 3.357 | 4.552 | 5.867 |
+| B | 60 | 0 | 840 | 2.17 | 1.130 | 0.544 | 1.718 | 3.609 |
+| C | 60 | 840 | 0 | 14.57 | 2.441 | 1.852 | 3.031 | 3.933 |
+| D-persistent | 60 | 0 | 840 | 2.17 | 1.108 | 0.524 | 1.694 | 3.512 |
+| D-resume | 60 | 840 | 0 | 14.57 | 2.686 | 2.109 | 3.264 | 4.352 |
+
+### Matched security comparison
+
+Static and adaptive refer to employee key handling. Both enforce the same risk tiers. Static uses session keys and adaptive derives keys for monitor and step-up. L2 compares replicate runs of identical transport code under each schedule. No employee risk enters TLS. The earlier training arm names are separate from these workload codes.
+
+| Condition | Static | Adaptive | Adaptive − static, 95% interval |
+|---|---:|---:|---:|
+| L1 request µs, lenient | 5.214 | 5.147 | -0.067 [-0.300, +0.165] |
+| L1 request µs, strict | 5.080 | 5.256 | +0.176 [+0.003, +0.350] |
+| L2 exchange ms, persistent | 1.130 | 1.108 | -0.022 [-0.082, +0.037] |
+| L2 overhead MB, persistent | 2.165 | 2.165 | +0.000 [+0.000, +0.000] |
+| L2 exchange ms, reconnect | 2.441 | 2.686 | +0.245 [-0.164, +0.654] |
+| L2 overhead MB, reconnect | 14.573 | 14.573 | +0.000 [+0.000, +0.000] |
+
+[All paired outcomes](paired.csv) use unadjusted paired t intervals across ten seeds on a shared host. The small strict-policy latency increase is exploratory. The other mean latency intervals include zero. Employee decisions matched exactly and each matched L2 pair had equal communication volume. This does not establish equivalent protection against attacks. No hostile clients were simulated.
 
 ![Access and transport comparisons](workflows.png)
 

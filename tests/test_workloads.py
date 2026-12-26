@@ -97,3 +97,23 @@ def test_workload_results():
                 atol=1e-12,
                 rtol=1e-10,
             )
+
+
+def test_paired_publication():
+    from scripts.two_layer import paired
+
+    a = pd.read_csv(DEST / "l1.csv")
+    t = pd.read_csv(DEST / "l2.csv")
+    table = paired(a, t)
+    pd.testing.assert_frame_equal(
+        table, pd.read_csv(DEST / "paired.csv"), atol=1e-12, rtol=1e-12
+    )
+    assert table[~table.metric.str.endswith(("_ms", "_us"))].delta.eq(0).all()
+    page = (DEST / "README.md").read_text()
+    for row in table[table.metric.isin(["mean_us", "mean_ms"])].itertuples():
+        assert f"| {row.static:.3f} | {row.adaptive:.3f} |" in page
+    previous = ""
+    for line in page.splitlines():
+        if line.startswith("|") and previous.startswith("|"):
+            assert line.count("|") == previous.count("|")
+        previous = line

@@ -10,6 +10,17 @@
 
 **Department communication (L2).** Across 45,000 verified loopback exchanges, persistent hybrid mutual TLS used the least traffic. On the same reconnect schedule, verified PSK saved 14.14 MB per 900 exchanges compared with fresh handshakes. Both security approaches kept employee risk out of TLS negotiation.
 
+[Matched security comparison](results/13_two_layer/README.md#matched-security-comparison) · [Paired differences](results/13_two_layer/paired.csv)
+
+| Synthetic workload | Static keys | Adaptive keys | Matched outcome |
+|---|---:|---:|---|
+| L1 lenient | 5.21 µs | 5.15 µs | 273.9 misuse attempts blocked, 202.4 false denials |
+| L1 strict | 5.08 µs | 5.26 µs | 275.2 misuse attempts blocked, 219.8 false denials |
+| L2 persistent | 1.130 ms | 1.108 ms | 2.17 MB overhead per 900 exchanges |
+| L2 reconnect with PSK | 2.441 ms | 2.686 ms | 14.57 MB overhead per 900 exchanges |
+
+L1 times measure mean request enforcement. L2 times measure mean exchange latency with identical TLS settings. Employee key handling runs outside the transport timer. L2 differences reflect run variability.
+
 **Earlier comparison tables**
 
 1. [All ten methods in the original IID and department benchmarks](results/12_paper_ready_results/FINAL_RESULTS.md#1-all-ten-methods)
@@ -51,7 +62,7 @@ The pooled reference requires centralized records. The efficient federated model
 
 [Detection evidence](results/02_centralized_and_federated_models/README.md) · [Optimization](results/04_model_optimization/README.md) · [Paired confidence intervals](docs/paper/summary.csv) · [MAIDS comparison](results/08_maids_vs_flmaids/README.md)
 
-## Architecture
+## Architecture · earlier 90-tree measurements
 
 ![FLMAIDS update delivery and employee controls](docs/paper/architecture.png)
 

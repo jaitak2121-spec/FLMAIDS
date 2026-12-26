@@ -10,6 +10,17 @@
 
 **Department communication (L2).** Across 45,000 verified loopback exchanges, persistent hybrid mutual TLS used the least traffic. On the same reconnect schedule, verified PSK saved 14.14 MB per 900 exchanges compared with fresh handshakes. Both security approaches kept employee risk out of TLS negotiation.
 
+[Matched security comparison](../../results/13_two_layer/README.md#matched-security-comparison) · [Paired differences](../../results/13_two_layer/paired.csv)
+
+| Synthetic workload | Static keys | Adaptive keys | Matched outcome |
+|---|---:|---:|---|
+| L1 lenient | 5.21 µs | 5.15 µs | 273.9 misuse attempts blocked, 202.4 false denials |
+| L1 strict | 5.08 µs | 5.26 µs | 275.2 misuse attempts blocked, 219.8 false denials |
+| L2 persistent | 1.130 ms | 1.108 ms | 2.17 MB overhead per 900 exchanges |
+| L2 reconnect with PSK | 2.441 ms | 2.686 ms | 14.57 MB overhead per 900 exchanges |
+
+L1 times measure mean request enforcement. L2 times measure mean exchange latency with identical TLS settings. Employee key handling runs outside the transport timer. L2 differences reflect run variability.
+
 ### Interpretation
 
 These experiments support keeping connections open and resuming eligible sessions after disconnection. They do not demonstrate a speed advantage for adaptive over fixed employee keys. The [L1 results](../../results/13_two_layer/l1.csv) quantify access friction and residual misuse. An independent authorization decision is essential because behavioral scores alone cannot establish legitimate purpose. The [L2 results](../../results/13_two_layer/l2.csv) measure real hybrid TLS under scheduled expiry and synthetic delay. They exclude FL training and production network transit. The [inference replay](../../results/13_two_layer/inference.csv) scores the same active days without retuning either detector.
@@ -88,7 +99,7 @@ For the selected model, the 95% seed interval for balanced accuracy was 93.08–
 
 Paired sign-flip tests adjusted for 13 comparisons gave p=.0254 for the selected versus original Bagging fit-time difference and p=1.0 for their balanced accuracy difference. The [summary](summary.csv) gives all interval endpoints, medians, p95 and adjusted probabilities.
 
-## 6. Static and risk-adaptive hybrid protection
+## 6. Static and risk-adaptive hybrid protection · 90-tree study
 
 **Use persistent hybrid TLS and resume when reconnecting.** Keep a separate employee gate with fixed AES-256-GCM session encryption unless tier-specific keys are explicitly required. The tested alternatives do not change department authentication based on individual risk.
 
