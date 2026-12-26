@@ -1,6 +1,16 @@
 # FLMAIDS research results
 
-**Read the verified comparisons in order**
+## Two-layer security evaluation
+
+[Eight paper tables and architecture](13_two_layer/README.md) · [Means and standard deviations](13_two_layer/summary.csv) · [Supplementary datasets and reproduction](../synthetic/README.md) · [Figure](13_two_layer/workflows.pdf)
+
+**CERT detection.** The 900-tree detector retained 98.72% balanced accuracy and 91.07% F1 across ten runs. The 90-tree alternative scored 94.61% and 86.91%. The separate 99.10% threshold analysis remains retrospective.
+
+**Employee access (L1).** On 84,029 simulated requests, strict thresholds blocked 1.3 more misuse attempts per run than lenient thresholds, at the cost of 17.4 additional false denials. Misuse was drawn independently of employee behavior. Most misuse with valid permissions passed. MFA and administrator actions were simulated.
+
+**Department communication (L2).** Across 45,000 verified loopback exchanges, persistent hybrid mutual TLS used the least traffic. On the same reconnect schedule, verified PSK saved 14.14 MB per 900 exchanges compared with fresh handshakes. Both security approaches kept employee risk out of TLS negotiation.
+
+**Earlier comparison tables**
 
 1. [All ten methods in the original IID and department benchmarks](12_paper_ready_results/FINAL_RESULTS.md#1-all-ten-methods)
 2. [Matched FedXgbBagging versus FedXgbCyclic](12_paper_ready_results/FINAL_RESULTS.md#2-fedxgbbagging-versus-fedxgbcyclic)

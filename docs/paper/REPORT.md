@@ -1,5 +1,21 @@
 # FLMAIDS | Detection, resource cost and secure delivery
 
+## Two-layer security evaluation
+
+[Eight paper tables and architecture](../../results/13_two_layer/README.md) · [Means and standard deviations](../../results/13_two_layer/summary.csv) · [Supplementary datasets and reproduction](../../synthetic/README.md) · [Figure](../../results/13_two_layer/workflows.pdf)
+
+**CERT detection.** The 900-tree detector retained 98.72% balanced accuracy and 91.07% F1 across ten runs. The 90-tree alternative scored 94.61% and 86.91%. The separate 99.10% threshold analysis remains retrospective.
+
+**Employee access (L1).** On 84,029 simulated requests, strict thresholds blocked 1.3 more misuse attempts per run than lenient thresholds, at the cost of 17.4 additional false denials. Misuse was drawn independently of employee behavior. Most misuse with valid permissions passed. MFA and administrator actions were simulated.
+
+**Department communication (L2).** Across 45,000 verified loopback exchanges, persistent hybrid mutual TLS used the least traffic. On the same reconnect schedule, verified PSK saved 14.14 MB per 900 exchanges compared with fresh handshakes. Both security approaches kept employee risk out of TLS negotiation.
+
+### Interpretation
+
+These experiments support keeping connections open and resuming eligible sessions after disconnection. They do not demonstrate a speed advantage for adaptive over fixed employee keys. The [L1 results](../../results/13_two_layer/l1.csv) quantify access friction and residual misuse. An independent authorization decision is essential because behavioral scores alone cannot establish legitimate purpose. The [L2 results](../../results/13_two_layer/l2.csv) measure real hybrid TLS under scheduled expiry and synthetic delay. They exclude FL training and production network transit. The [inference replay](../../results/13_two_layer/inference.csv) scores the same active days without retuning either detector.
+
+![Workflow measurements](../../results/13_two_layer/workflows.png)
+
 ## Primary detector · 900-tree blend
 
 **98.72% balanced accuracy, 86.01% precision, 97.50% recall and 91.07% F1.** Across both security approaches, all 40 training runs on the original ten seeds preserved the locked predictions. Persistent A/B training averaged 13.69/13.44 s with 139.83 MB. Both paired timing intervals include zero. Use persistent hybrid TLS, verified PSK on reconnect and a separate adaptive employee access gate.

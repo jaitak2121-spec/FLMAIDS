@@ -157,3 +157,16 @@ __pycache__/
 !/docs/blend/*.csv
 !/docs/blend/comparison.pdf
 !/docs/blend/FLMAIDS_primary_results.pdf
+
+# Reviewed aggregate workload evidence and synthetic examples
+!/synthetic/l1_sample.csv
+!/synthetic/l2_sample.csv
+!/results/13_two_layer/
+/results/13_two_layer/*
+!/results/13_two_layer/README.md
+!/results/13_two_layer/l1.csv
+!/results/13_two_layer/l2.csv
+!/results/13_two_layer/inference.csv
+!/results/13_two_layer/summary.csv
+!/results/13_two_layer/workflows.png
+!/results/13_two_layer/workflows.pdf
