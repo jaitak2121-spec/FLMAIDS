@@ -1,8 +1,14 @@
 # FLMAIDS | Detection, resource cost and secure delivery
 
+## Primary detector · 900-tree blend
+
+**98.72% balanced accuracy, 86.01% precision, 97.50% recall and 91.07% F1.** Across both security approaches, all 40 training runs on the original ten seeds preserved the locked predictions. Persistent A/B training averaged 13.69/13.44 s with 139.83 MB. Both paired timing intervals include zero. Use persistent hybrid TLS, verified PSK on reconnect and a separate adaptive employee access gate.
+
+[Matched results and graph](../blend/README.md) · [LaTeX](../blend/table.tex) · [Statistics](../blend/summary.csv)
+
 [Reproduction and audit](METHODS.md) · [Frozen configuration](lock.json) · [Per-seed models](models.csv) · [Statistical estimates](summary.csv) · [LaTeX tables](tables.tex) · [Figure index](FIGURES.md)
 
-**Choose 90-tree Bagging for the parallel deployment study.** The reference 120-tree Bagging model achieved the highest mean federated balanced accuracy of the three new federated fits. The selected configuration reduced fit time from 1.508 to 0.720 seconds and exchanged 44.7% fewer model bytes. Persistent mutual hybrid TLS averaged .700 seconds in the separate live FL harness. Employee key derivation changed mean request latency by .038 µs and produced identical actions. The evidence favors a shared TLS policy for departments and adaptive employee enforcement.
+**The 90-tree model is the efficiency reference.** The reference 120-tree Bagging model achieved the highest mean federated balanced accuracy of the three new federated fits. The selected configuration reduced fit time from 1.508 to 0.720 seconds and exchanged 44.7% fewer model bytes. Persistent mutual hybrid TLS averaged .700 seconds in the separate live FL harness. Employee key derivation changed mean request latency by .038 µs and produced identical actions. The evidence favors a shared TLS policy for departments and adaptive employee enforcement.
 
 ## 1. Dataset and evaluation
 
@@ -56,7 +62,7 @@ A single 90-tree histogram ensemble uses 48 features, depth 5, nominal rate .55 
 
 Relative to original Bagging, average fit time fell 52.2%, model size 25.2%, exchange 44.7% and batch inference 24.0%. Process RSS was slightly higher. Balanced accuracy changed by −.20 percentage points (95% interval −1.85 to +1.45) and F1 by +.16 (−2.07 to +2.39). These small differences do not show improved detection. The selected model averaged 217.8 true positives, 40.6 false positives, 26.2 misses and 83,744.4 true negatives. On the overlapping February-onward slice, balanced accuracy was 94.74% and F1 was 85.92%.
 
-The 97% balanced and 90% F1 targets remain unmet by this efficient model. The [earlier 900-tree blend](../security/target_test.csv) averaged 98.72% balanced accuracy and 91.07% F1 on ten different seeds. Its [three-seed persistent trial](../team/transport.csv) averaged 19.69 s and 135.65 MB. Treat it as a historical accuracy-focused option. No paired 900-tree performance claim follows from these new runs.
+The 97% balanced and 90% F1 targets remain unmet by this efficient model. The [primary 900-tree blend](../security/target_test.csv) averaged 98.72% balanced accuracy and 91.07% F1 on ten different seeds. Its [three-seed persistent trial](../team/transport.csv) averaged 19.69 s and 135.65 MB. The matched 900-tree transport follow-up is linked above.
 
 For the selected model, the 95% seed interval for balanced accuracy was 93.08–96.14%. Scenario recall averaged 74.38%, 90.66% and 50.00% for scenarios 1–3. The denominators were 16, 226 and 2. Scenario 3 remains particularly uncertain. Overall recall counts all 244 positives, so the second scenario dominates that metric. The model's pooled-day estimate should travel with the [client distributions](clients.csv).
 

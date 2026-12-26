@@ -1,5 +1,9 @@
 # 12 · Publication package
 
+**[Primary 900-tree paper results and matched security figure](../../docs/blend/README.md)** · [Vector PDF](../../docs/blend/comparison.pdf) · [LaTeX table](../../docs/blend/table.tex)
+
+The package below preserves the 90-tree efficiency study.
+
 [Dashboard](../README.md) · **[FINAL_RESULTS.md](FINAL_RESULTS.md)** · [Reproduce the dashboard](REPRODUCE.md) · [Contribution summary](CONTRIBUTIONS.md) · [Limitations](LIMITATIONS.md) · [Professor meeting notes](MEETING.md)
 
 **[Print all five pages](print/FLMAIDS_results.pdf)** · [Separate charts, PDFs and CSV tables](print/README.md) · [Rebuild the publication package](REPRODUCE.md)

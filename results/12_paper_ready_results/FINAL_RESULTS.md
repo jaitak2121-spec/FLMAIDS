@@ -1,10 +1,16 @@
 # FLMAIDS · Final experimental evidence
 
+## Primary detector · 900-tree blend
+
+**98.72% balanced accuracy, 86.01% precision, 97.50% recall and 91.07% F1.** Across both security approaches, all 40 training runs on the original ten seeds preserved the locked predictions. Persistent A/B training averaged 13.69/13.44 s with 139.83 MB. Both paired timing intervals include zero. Use persistent hybrid TLS, verified PSK on reconnect and a separate adaptive employee access gate.
+
+[Matched results and graph](../../docs/blend/README.md) · [LaTeX](../../docs/blend/table.tex) · [Statistics](../../docs/blend/summary.csv)
+
 **[Print the five-page comparison](print/FLMAIDS_results.pdf)** · [Preview pages and download tables](print/README.md)
 
 [All research results](../README.md) · [Methods](../../docs/paper/METHODS.md) · [Full report](../../docs/paper/REPORT.md) · [Model table CSV](models.csv) · [Transport table CSV](security.csv) · [LaTeX](../../docs/paper/tables.tex) · [Graphic files](README.md)
 
-**Research question.** Can five departments jointly train an insider detector quickly while protecting update traffic and containing employee false alarms? The selected design pairs a parallel 90-tree detector with persistent hybrid TLS and a separate four-tier local gate. The operating point was frozen on validation. The test population contains 244 malicious days among 84,029 observations. The ten matched partitions use the same underlying days.
+**Research question.** Can five departments jointly train an insider detector quickly while protecting update traffic and containing employee false alarms? The earlier efficiency design pairs a parallel 90-tree detector with persistent hybrid TLS and a separate four-tier local gate. The operating point was frozen on validation. The test population contains 244 malicious days among 84,029 observations. The ten matched partitions use the same underlying days.
 
 ## Detection and efficiency
 

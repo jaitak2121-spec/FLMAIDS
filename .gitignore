@@ -154,3 +154,5 @@ __pycache__/
 !/results/12_paper_ready_results/print/transport.pdf
 !/results/12_paper_ready_results/print/transport.png
 !/results/11_security_validation/TESTS.md
+!/docs/blend/*.csv
+!/docs/blend/comparison.pdf

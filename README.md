@@ -1,5 +1,13 @@
 # FLMAIDS
 
+## Primary detector · 900-tree blend
+
+**98.72% balanced accuracy, 86.01% precision, 97.50% recall and 91.07% F1.** Across both security approaches, all 40 training runs on the original ten seeds preserved the locked predictions. Persistent A/B training averaged 13.69/13.44 s with 139.83 MB. Both paired timing intervals include zero. Use persistent hybrid TLS, verified PSK on reconnect and a separate adaptive employee access gate.
+
+[Matched results and graph](docs/blend/README.md) · [LaTeX](docs/blend/table.tex) · [Statistics](docs/blend/summary.csv)
+
+![Matched 900-tree security comparison](docs/blend/comparison.png)
+
 **[Print the five-page comparison](results/12_paper_ready_results/print/FLMAIDS_results.pdf)** · [Preview pages and download tables](results/12_paper_ready_results/print/README.md)
 
 **Federated insider detection for departments that keep their own training records.** Five sites build trees against a shared model, a trusted server assembles their updates and an employee service applies the resulting risk score at day end.
@@ -17,7 +25,7 @@ The [results directory](results/README.md) brings together the complete experime
 | FedXgbBagging, 120 | 94.81% | 84.93% | 89.67% | 86.75% | 1.508 s | 195 kB |
 | Selected FedXgbBagging, 90 | 94.61% | 85.24% | 89.26% | 86.91% | 0.720 s | 146 kB |
 
-**Use 90-tree FedXgbBagging for frequent departmental updates.** Five clients each add one tree per round. The selected 18-round design reduced mean fit time by 52.2%, exchange volume by 44.7% and model storage by 25.2% versus Bagging 120. Balanced accuracy fell 0.20 percentage points and process RSS rose from 1,023 to 1,029 MB. The [900-tree blend](results/04_model_optimization/README.md) remains the historical accuracy-focused choice.
+**Use the 90-tree model when communications or retraining cost dominates.** Five clients each add one tree per round. The selected 18-round design reduced mean fit time by 52.2%, exchange volume by 44.7% and model storage by 25.2% versus Bagging 120. Balanced accuracy fell 0.20 percentage points and process RSS rose from 1,023 to 1,029 MB. The [900-tree blend](results/04_model_optimization/README.md) is the primary accuracy-focused choice.
 
 The pooled reference requires centralized records. The efficient federated model fell short of the 97% balanced accuracy and 90% F1 research goals. The published MAIDS paper uses a different prediction task.
 

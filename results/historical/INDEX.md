@@ -2,7 +2,7 @@
 
 [Study crosswalk](README.md) · [Dashboard](../README.md)
 
-The catalog covers 143 published sources, including 132 original CSVs and 11 review CSVs. This list links to the published, tracked CSVs at the original study paths. Each group has its own timing conditions and protocol. Component rows represent primitive trials. Client rows contain aggregate client counts. Headline detection comparisons use only the full-window model rows from the paper study.
+The catalog covers 146 published sources, including 132 original CSVs and 14 review CSVs. This list links to the published, tracked CSVs at the original study paths. Each group has its own timing conditions and protocol. Component rows represent primitive trials. Client rows contain aggregate client counts. Headline detection comparisons use only the full-window model rows from the paper study.
 
 ## docs/aee · 8 files
 
@@ -221,3 +221,9 @@ The catalog covers 143 published sources, including 132 original CSVs and 11 rev
 - [table2.csv](../12_paper_ready_results/print/table2.csv)
 - [table3.csv](../12_paper_ready_results/print/table3.csv)
 - [table4.csv](../12_paper_ready_results/print/table4.csv)
+
+## docs/blend · 3 files
+
+- [access.csv](../../docs/blend/access.csv)
+- [summary.csv](../../docs/blend/summary.csv)
+- [transport.csv](../../docs/blend/transport.csv)
