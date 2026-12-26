@@ -4,6 +4,8 @@
 
 **98.72% balanced accuracy, 86.01% precision, 97.50% recall and 91.07% F1.** Across both security approaches, all 40 training runs on the original ten seeds preserved the locked predictions. Persistent A/B training averaged 13.69/13.44 s with 139.83 MB. Both paired timing intervals include zero. Use persistent hybrid TLS, verified PSK on reconnect and a separate adaptive employee access gate.
 
+**The primary model exceeded 97% balanced accuracy in 9 of 10 runs** (mean 98.72%, sample SD 1.07 percentage points). The separate 99.10% result uses a different threshold rule on the same previously examined days. [Balanced comparison and limitations](../blend/BALANCED.md) · [Per-run counts and scores](../blend/balanced_audit.csv)
+
 [Matched results and graph](../blend/README.md) · [LaTeX](../blend/table.tex) · [Statistics](../blend/summary.csv)
 
 [Reproduction and audit](METHODS.md) · [Frozen configuration](lock.json) · [Per-seed models](models.csv) · [Statistical estimates](summary.csv) · [LaTeX tables](tables.tex) · [Figure index](FIGURES.md)
