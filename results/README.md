@@ -1,5 +1,11 @@
 # FLMAIDS research results
 
+**Read the verified comparisons in order**
+
+1. [All ten methods in the original IID and department benchmarks](12_paper_ready_results/FINAL_RESULTS.md#1-all-ten-methods)
+2. [Matched FedXgbBagging versus FedXgbCyclic](12_paper_ready_results/FINAL_RESULTS.md#2-fedxgbbagging-versus-fedxgbcyclic)
+3. [Both security approaches on the 900-tree blend](12_paper_ready_results/FINAL_RESULTS.md#3-static-hybrid-pq-tls-versus-risk-adaptive-hybrid-pqac)
+
 **[Print the primary 900-tree results](../docs/blend/FLMAIDS_primary_results.pdf)**
 
 ## Primary detector · 900-tree blend

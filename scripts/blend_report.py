@@ -10,7 +10,7 @@ from src.paper.stats import estimate
 LABELS = ["A · persistent", "A · PSK", "B · persistent", "B · PSK"]
 
 
-def summary():
+def summary(*, write=True):
     detection, _ = check()
     tls = pd.read_csv(DEST / "transport.csv")
     access = pd.read_csv(DEST / "access.csv")
@@ -70,7 +70,13 @@ def summary():
                             **estimate(x),
                         }
                     )
-    pd.DataFrame(rows).to_csv(DEST / "summary.csv", index=False)
+    calculated = pd.DataFrame(rows)
+    if write:
+        calculated.to_csv(DEST / "summary.csv", index=False)
+    else:
+        pd.testing.assert_frame_equal(
+            calculated, pd.read_csv(DEST / "summary.csv"), check_exact=False, atol=1e-12
+        )
     return detection, tls, access
 
 

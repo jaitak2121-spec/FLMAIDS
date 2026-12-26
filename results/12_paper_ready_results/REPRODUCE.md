@@ -5,6 +5,7 @@ Build the primary study publication files from the verified aggregates.
 ~~~bash
 python -m scripts.blend_report
 python -m scripts.blend_book
+python -m scripts.comparison_order
 ~~~
 
 To repeat measurements, use the [locked blend instructions](../../docs/blend/README.md). The reproduction steps below preserve the earlier 90-tree experiment.
