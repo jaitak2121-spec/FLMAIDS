@@ -171,3 +171,8 @@ __pycache__/
 !/results/13_two_layer/workflows.png
 !/results/13_two_layer/workflows.pdf
 !/results/13_two_layer/paired.csv
+!/synthetic/l1_requests.csv
+!/synthetic/l2_exchanges.csv
+!/results/DEMO.md
+!/results/13_two_layer/latency_histograms.png
+!/results/13_two_layer/latency_histograms.pdf

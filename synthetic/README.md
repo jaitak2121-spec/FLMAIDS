@@ -1,6 +1,15 @@
 # Supplemental workflow datasets
 
-The two generators use seed **42026** and the frozen blend seeds 17, 29, 43, 59, 71, 83, 97, 107, 127 and 149. Only examples and aggregate results are public. Private outputs live under ignored `results/synthetic_private/`. Do not publish row-level scores, account mappings, model files or keys.
+The two generators use seed **42026** and the frozen blend seeds 17, 29, 43, 59, 71, 83, 97, 107, 127 and 149. The public CSVs contain synthetic employee aliases and request fields or exchange metadata. Private inputs and intermediate files stay under the original local paths. No CERT account mapping, employee predictions, cryptographic keys or model payload bytes are included.
+
+| Dataset | Full CSV | Sample | Generation code |
+|---|---|---|---|
+| L1 · 84,029 requests | [synthetic/l1_requests.csv](l1_requests.csv) | [synthetic/l1_sample.csv](l1_sample.csv) | [src/workloads/access.py](../src/workloads/access.py) |
+| L2 · 45,000 exchanges | [synthetic/l2_exchanges.csv](l2_exchanges.csv) | [synthetic/l2_sample.csv](l2_sample.csv) | [src/workloads/transport.py](../src/workloads/transport.py) |
+
+Open **Raw** or **Download raw file** for large CSVs. L1 contains the single request population used across seeds. L2 combines 50 logs of 900 exchanges each. The payload column identifies a local file, not its contents. [Evaluation outcomes](../results/13_two_layer/README.md) are separate from these records.
+
+Run `python -m scripts.demo_index` from the repository root to rebuild the catalog and [histograms](../results/13_two_layer/latency_histograms.pdf) from public records. With the archived private logs, add `--export` to reproduce the public CSVs. The exporter reads the existing `results/synthetic_private/` files without changing generator paths or running training.
 
 ## L1 · [request example](l1_sample.csv) · [generator](../src/workloads/access.py)
 

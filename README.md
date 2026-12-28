@@ -1,4 +1,21 @@
 # FLMAIDS
+## Demonstration directory map
+
+Start with the [eight final comparisons](results/13_two_layer/README.md), then open the [complete results catalog](results/DEMO.md) for individual graphs, histograms, tables, PDFs and experimental CSVs. The catalog links to files in place so earlier studies remain reproducible.
+
+| Repository path | What to open |
+|---|---|
+| [results/](results/README.md) | [All figures and data](results/DEMO.md) · [Historical studies](results/historical/README.md) |
+| [results/01–04](results/01_dataset_and_methodology/README.md) | [ML benchmarks](results/02_centralized_and_federated_models/README.md) · [Cyclic vs Bagging](results/03_cyclic_vs_bagging/README.md) · [Optimization](results/04_model_optimization/README.md) |
+| [results/05–07](results/05_cryptographic_benchmarks/README.md) | [Security methods](results/06_security_comparison/README.md) · [Employee policy](results/07_ewma_and_access_control/README.md) |
+| [results/08–11](results/08_maids_vs_flmaids/README.md) | [Architecture](results/09_final_architecture/README.md) · [Statistics](results/10_statistical_analysis/README.md) · [Security validation](results/11_security_validation/README.md) |
+| [results/12_paper_ready_results/](results/12_paper_ready_results/README.md) | Paper tables and earlier efficiency study |
+| [results/13_two_layer/](results/13_two_layer/README.md) | [Inference](results/13_two_layer/inference.csv) · [L1 outcomes](results/13_two_layer/l1.csv) · [L2 timings](results/13_two_layer/l2.csv) · [Paired differences](results/13_two_layer/paired.csv) · [Latency histograms](results/13_two_layer/latency_histograms.pdf) |
+| [docs/blend/](docs/blend/README.md) | [Primary 900-tree report](docs/blend/FLMAIDS_primary_results.pdf) · [Threshold audit](docs/blend/BALANCED.md) · [Research report](docs/paper/REPORT.md) |
+| [synthetic/](synthetic/README.md) | [L1 requests](synthetic/l1_requests.csv) · [60 examples](synthetic/l1_sample.csv) · [L2 exchanges](synthetic/l2_exchanges.csv) · [85 examples](synthetic/l2_sample.csv) |
+| [src/workloads/](src/workloads) | [L1 generator](src/workloads/access.py) · [L2 generator](src/workloads/transport.py) · [Dataset methodology](synthetic/README.md) · [Export and indexing](scripts/demo_index.py) |
+
+The synthetic records test security workflows. CERT r4.2 supplies the detection evidence. Use **Raw** or **Download raw file** for the full CSVs if GitHub limits its preview.
 
 ## Two-layer security evaluation
 

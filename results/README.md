@@ -1,5 +1,7 @@
 # FLMAIDS research results
 
+[Complete demonstration catalog](DEMO.md) · [L2 latency histograms](13_two_layer/latency_histograms.pdf) · [Full L1 and L2 datasets, examples and methodology](../synthetic/README.md)
+
 ## Two-layer security evaluation
 
 [Eight paper tables and architecture](13_two_layer/README.md) · [Means and standard deviations](13_two_layer/summary.csv) · [Supplementary datasets and reproduction](../synthetic/README.md) · [Figure](13_two_layer/workflows.pdf)
