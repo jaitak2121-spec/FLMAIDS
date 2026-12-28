@@ -1,4 +1,9 @@
 # Supplemental workflow datasets
+## Separate experiment · five synthetic FL clients
+
+[Department datasets and generation protocol](../synthetic/departments/README.md) · [Bagging vs Cyclic](../results/14_synthetic_clients/README.md) · [Figure](../results/14_synthetic_clients/comparison.png) · [Ten paired runs](../results/14_synthetic_clients/runs.csv)
+
+HR, Finance, IT, Operations and Sales have independent synthetic employee populations. This experiment uses 120 trees per method. Its results are separate from the primary CERT detector and the L1/L2 workflow studies.
 
 The two generators use seed **42026** and the frozen blend seeds 17, 29, 43, 59, 71, 83, 97, 107, 127 and 149. The public CSVs contain synthetic employee aliases and request fields or exchange metadata. Private inputs and intermediate files stay under the original local paths. No CERT account mapping, employee predictions, cryptographic keys or model payload bytes are included.
 

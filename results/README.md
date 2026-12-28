@@ -1,4 +1,9 @@
 # FLMAIDS research results
+## Separate experiment · five synthetic FL clients
+
+[Department datasets and generation protocol](../synthetic/departments/README.md) · [Bagging vs Cyclic](14_synthetic_clients/README.md) · [Figure](14_synthetic_clients/comparison.png) · [Ten paired runs](14_synthetic_clients/runs.csv)
+
+HR, Finance, IT, Operations and Sales have independent synthetic employee populations. This experiment uses 120 trees per method. Its results are separate from the primary CERT detector and the L1/L2 workflow studies.
 
 [Complete demonstration catalog](DEMO.md) · [L2 latency histograms](13_two_layer/latency_histograms.pdf) · [Full L1 and L2 datasets, examples and methodology](../synthetic/README.md)
 

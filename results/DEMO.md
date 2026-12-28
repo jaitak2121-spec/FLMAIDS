@@ -27,6 +27,7 @@ Each arm includes ten runs of 900 exchanges. The plot combines both read holds a
 - [11_security_validation](11_security_validation/README.md)
 - [12_paper_ready_results](12_paper_ready_results/README.md)
 - [13_two_layer](13_two_layer/README.md)
+- [14_synthetic_clients](14_synthetic_clients/README.md)
 - [historical](historical/README.md)
 
 ## docs/blend
@@ -479,3 +480,24 @@ Each arm includes ten runs of 900 exchanges. The plot combines both read holds a
 | `table3` | [CSV](../results/12_paper_ready_results/print/table3.csv) |
 | `table4` | [CSV](../results/12_paper_ready_results/print/table4.csv) |
 | `transport` | [PDF](../results/12_paper_ready_results/print/transport.pdf) · [PNG](../results/12_paper_ready_results/print/transport.png) |
+
+## results/14_synthetic_clients
+
+| Artifact | Files |
+|---|---|
+| `by_department` | [CSV](../results/14_synthetic_clients/by_department.csv) |
+| `comparison` | [PDF](../results/14_synthetic_clients/comparison.pdf) · [PNG](../results/14_synthetic_clients/comparison.png) |
+| `profile` | [CSV](../results/14_synthetic_clients/profile.csv) |
+| `runs` | [CSV](../results/14_synthetic_clients/runs.csv) |
+| `summary` | [CSV](../results/14_synthetic_clients/summary.csv) |
+| `transfers` | [CSV](../results/14_synthetic_clients/transfers.csv) |
+
+## synthetic/departments
+
+| Artifact | Files |
+|---|---|
+| `Finance` | [CSV](../synthetic/departments/Finance.csv) |
+| `HR` | [CSV](../synthetic/departments/HR.csv) |
+| `IT` | [CSV](../synthetic/departments/IT.csv) |
+| `Operations` | [CSV](../synthetic/departments/Operations.csv) |
+| `Sales` | [CSV](../synthetic/departments/Sales.csv) |

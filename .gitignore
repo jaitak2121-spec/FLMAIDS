@@ -176,3 +176,12 @@ __pycache__/
 !/results/DEMO.md
 !/results/13_two_layer/latency_histograms.png
 !/results/13_two_layer/latency_histograms.pdf
+
+# Independent synthetic departmental client benchmark
+!/synthetic/departments/*.csv
+!/results/14_synthetic_clients/
+/results/14_synthetic_clients/*
+!/results/14_synthetic_clients/README.md
+!/results/14_synthetic_clients/*.csv
+!/results/14_synthetic_clients/*.png
+!/results/14_synthetic_clients/*.pdf
