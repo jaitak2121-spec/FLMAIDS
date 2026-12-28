@@ -1,6 +1,6 @@
 # Five independent synthetic FL clients
 
-[Benchmark and results](../../results/14_synthetic_clients/README.md) · [Generator](../../src/departments/generate.py) · [Training code](../../src/departments/benchmark.py)
+[Integrated demo](../../docs/application/README.md) · [Optimized results](../../results/15_application/README.md) · [Original benchmark and results](../../results/14_synthetic_clients/README.md) · [Generator](../../src/departments/generate.py) · [Training code](../../src/departments/benchmark.py)
 
 These are new training datasets. No CERT records, L1 request rows, L2 messages, trained models or saved scores enter the generator. Each department has its own employees and independent draws. Shared modeling assumptions make the five populations comparable. They are illustrative workplace profiles, without empirical calibration.
 
@@ -11,6 +11,8 @@ These are new training datasets. No CERT records, L1 request rows, L2 messages, 
 | [IT](IT.csv) | 96 | 21% | 3.6 | More sessions, web traffic, device use and maintenance |
 | [Operations](Operations.csv) | 165 | 48% | 2.3 | Shift work, weekend attendance and fewer emails |
 | [Sales](Sales.csv) | 125 | 10% | 3.3 | High email volume and web use |
+
+First 20 rows of each file — [HR](samples/HR.csv) · [Finance](samples/Finance.csv) · [IT](samples/IT.csv) · [Operations](samples/Operations.csv) · [Sales](samples/Sales.csv). These previews never enter training.
 
 ## How records and labels are generated
 

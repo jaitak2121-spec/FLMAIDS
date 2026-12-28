@@ -1,9 +1,11 @@
-# Supplemental workflow datasets
-## Separate experiment · five synthetic FL clients
+# Research datasets
+## Live application · five independent departmental clients
 
-[Department datasets and generation protocol](../synthetic/departments/README.md) · [Bagging vs Cyclic](../results/14_synthetic_clients/README.md) · [Figure](../results/14_synthetic_clients/comparison.png) · [Ten paired runs](../results/14_synthetic_clients/runs.csv)
+[Department datasets and generation protocol](../synthetic/departments/README.md) · [Optimized application](../results/15_application/README.md) · [Original Bagging vs Cyclic](../results/14_synthetic_clients/README.md) · [Figure](../results/14_synthetic_clients/comparison.png) · [Ten paired runs](../results/14_synthetic_clients/runs.csv)
 
-HR, Finance, IT, Operations and Sales have independent synthetic employee populations. This experiment uses 120 trees per method. Its results are separate from the primary CERT detector and the L1/L2 workflow studies.
+HR, Finance, IT, Operations and Sales have independent synthetic employee populations. The earlier comparison used 120 trees per method. Its results are separate from the primary CERT detector and the L1/L2 workflow studies.
+
+## Archived supplementary workloads
 
 The two generators use seed **42026** and the frozen blend seeds 17, 29, 43, 59, 71, 83, 97, 107, 127 and 149. The public CSVs contain synthetic employee aliases and request fields or exchange metadata. Private inputs and intermediate files stay under the original local paths. No CERT account mapping, employee predictions, cryptographic keys or model payload bytes are included.
 

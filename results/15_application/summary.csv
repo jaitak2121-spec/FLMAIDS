@@ -1,0 +1,343 @@
+study,method,metric,n,mean,sample_sd
+Screening controls,FedAvg,accuracy,5,0.9900063365619627,0.0015820053114306623
+Screening controls,FedAvg,average_precision,5,0.3247059199154258,0.06328636547972337
+Screening controls,FedAvg,balanced_accuracy,5,0.6835331896908926,0.029376474692718983
+Screening controls,FedAvg,cut,5,0.38354862928390504,0.09007810479810499
+Screening controls,FedAvg,f1,5,0.3428707177538109,0.03636027467539849
+Screening controls,FedAvg,fn,5,96.6,9.235799911215056
+Screening controls,FedAvg,fp,5,124.2,40.4623281584241
+Screening controls,FedAvg,fpr,5,0.005660893345487693,0.0018442264429546083
+Screening controls,FedAvg,infer_ms,5,0.8005665978998877,0.04502538844463907
+Screening controls,FedAvg,model_bytes,5,11157.0,0.0
+Screening controls,FedAvg,payload,5,1115700.0,0.0
+Screening controls,FedAvg,pr_auc,5,0.3227065990471222,0.06378747546336898
+Screening controls,FedAvg,precision,5,0.3261405801405801,0.06111612332982276
+Screening controls,FedAvg,recall,5,0.37272727272727274,0.05997272669620165
+Screening controls,FedAvg,roc_auc,5,0.9372891238205732,0.003322151928742372
+Screening controls,FedAvg,tn,5,21815.8,40.4623281584241
+Screening controls,FedAvg,tp,5,57.4,9.235799911215054
+Screening controls,FedAvg,train_s,5,0.28628576700284614,0.012860031584784595
+Screening controls,FedProx,accuracy,5,0.9898071874717118,0.00226292205621412
+Screening controls,FedProx,average_precision,5,0.31661702613846454,0.060522768453115126
+Screening controls,FedProx,balanced_accuracy,5,0.6821433306893654,0.037406316122279515
+Screening controls,FedProx,cut,5,0.375506317615509,0.08761601959560555
+Screening controls,FedProx,f1,5,0.3379089921889108,0.03891817402546896
+Screening controls,FedProx,fn,5,97.0,11.853269591129697
+Screening controls,FedProx,fp,5,128.2,59.073682803766346
+Screening controls,FedProx,fpr,5,0.005843208751139471,0.002692510610928275
+Screening controls,FedProx,infer_ms,5,0.8004418006748892,0.028063613358617838
+Screening controls,FedProx,model_bytes,5,11157.0,0.0
+Screening controls,FedProx,payload,5,1115700.0,0.0
+Screening controls,FedProx,pr_auc,5,0.31459185061512984,0.06097011409661032
+Screening controls,FedProx,precision,5,0.32891469174433186,0.08511403448555646
+Screening controls,FedProx,recall,5,0.37012987012987014,0.07696928305928376
+Screening controls,FedProx,roc_auc,5,0.9357586215061147,0.003359399847768455
+Screening controls,FedProx,tn,5,21811.8,59.073682803766346
+Screening controls,FedProx,tp,5,57.0,11.853269591129697
+Screening controls,FedProx,train_s,5,0.38546740900346776,0.008900858596953906
+Screening controls,MLP,accuracy,5,0.9922784466370962,0.000456666905245896
+Screening controls,MLP,average_precision,5,0.4462685216763404,0.026450542911340778
+Screening controls,MLP,balanced_accuracy,5,0.7607627650380612,0.01236876646746757
+Screening controls,MLP,cut,5,0.6504577577114106,0.12129161432490818
+Screening controls,MLP,f1,5,0.48719635896794167,0.01331520286918633
+Screening controls,MLP,fn,5,73.0,3.872983346207417
+Screening controls,MLP,fp,5,97.6,12.541929676090518
+Screening controls,MLP,fpr,5,0.0044484958979033725,0.0005716467491381277
+Screening controls,MLP,infer_ms,5,0.817566599289421,0.03843550756840562
+Screening controls,MLP,model_bytes,5,11157.0,0.0
+Screening controls,MLP,payload,5,0.0,0.0
+Screening controls,MLP,pr_auc,5,0.45048301781274197,0.013885022096125308
+Screening controls,MLP,precision,5,0.454982028241335,0.02407892926601797
+Screening controls,MLP,recall,5,0.525974025974026,0.025149242507840362
+Screening controls,MLP,roc_auc,5,0.9653176313203662,0.0030127433022510744
+Screening controls,MLP,tn,5,21842.4,12.541929676090518
+Screening controls,MLP,tp,5,81.0,3.872983346207417
+Screening controls,MLP,train_s,5,0.3919629153984715,0.336540875277186
+Screening controls,XGBoost,accuracy,5,0.9931203041549741,1.2412670766236366e-16
+Screening controls,XGBoost,average_precision,5,0.4893334885635136,6.206335383118183e-17
+Screening controls,XGBoost,balanced_accuracy,5,0.7353949377878275,0.0
+Screening controls,XGBoost,cut,5,0.2103116512298584,0.0
+Screening controls,XGBoost,f1,5,0.4899328859060403,0.0
+Screening controls,XGBoost,fn,5,81.0,0.0
+Screening controls,XGBoost,fp,5,71.0,0.0
+Screening controls,XGBoost,fpr,5,0.0032360984503190518,0.0
+Screening controls,XGBoost,infer_ms,5,16.84431639878312,0.24387386079609175
+Screening controls,XGBoost,model_bytes,5,264062.0,0.0
+Screening controls,XGBoost,payload,5,0.0,0.0
+Screening controls,XGBoost,pr_auc,5,0.48789588959297864,0.0
+Screening controls,XGBoost,precision,5,0.5069444444444444,0.0
+Screening controls,XGBoost,recall,5,0.47402597402597396,6.206335383118183e-17
+Screening controls,XGBoost,roc_auc,5,0.9749411026530442,0.0
+Screening controls,XGBoost,tn,5,21869.0,0.0
+Screening controls,XGBoost,tp,5,73.0,0.0
+Screening controls,XGBoost,train_s,5,0.9846554858071613,0.0209855352568446
+"Equal budget, 120 trees each",FedXgbBagging,accuracy,5,0.9915090069702182,0.000865660300158237
+"Equal budget, 120 trees each",FedXgbBagging,average_precision,5,0.4480324798428569,0.012830410178953132
+"Equal budget, 120 trees each",FedXgbBagging,balanced_accuracy,5,0.7881014336620534,0.027767158613870895
+"Equal budget, 120 trees each",FedXgbBagging,cut,5,0.5414878129959106,0.05858042835560818
+"Equal budget, 120 trees each",FedXgbBagging,download_bytes,5,10991338.0,31315.458163660962
+"Equal budget, 120 trees each",FedXgbBagging,f1,5,0.4885992847344718,0.011008653077507069
+"Equal budget, 120 trees each",FedXgbBagging,fn,5,64.4,8.734987120768983
+"Equal budget, 120 trees each",FedXgbBagging,fp,5,123.2,27.289191999764302
+"Equal budget, 120 trees each",FedXgbBagging,fpr,5,0.005615314494074749,0.0012438100273365678
+"Equal budget, 120 trees each",FedXgbBagging,infer_ms,5,17.709083198860753,0.2548443836220446
+"Equal budget, 120 trees each",FedXgbBagging,model_bytes,5,189955.6,924.1497714115392
+"Equal budget, 120 trees each",FedXgbBagging,pr_auc,5,0.44478919422925056,0.013430486116109242
+"Equal budget, 120 trees each",FedXgbBagging,precision,5,0.42570649649716613,0.03540530692583363
+"Equal budget, 120 trees each",FedXgbBagging,recall,5,0.5818181818181818,0.056720695589408975
+"Equal budget, 120 trees each",FedXgbBagging,roc_auc,5,0.958425339473653,0.0038967935603733007
+"Equal budget, 120 trees each",FedXgbBagging,steps,5,24.0,0.0
+"Equal budget, 120 trees each",FedXgbBagging,tn,5,21816.8,27.289191999764302
+"Equal budget, 120 trees each",FedXgbBagging,tp,5,89.6,8.734987120768983
+"Equal budget, 120 trees each",FedXgbBagging,train_s,5,0.7251985333976336,0.028252034840968276
+"Equal budget, 120 trees each",FedXgbBagging,upload_bytes,5,287533.6,924.1497714115392
+"Equal budget, 120 trees each",FedXgbCyclic,accuracy,5,0.9902054856522133,0.0027323272336771363
+"Equal budget, 120 trees each",FedXgbCyclic,average_precision,5,0.3229660042919573,0.042617735865261366
+"Equal budget, 120 trees each",FedXgbCyclic,balanced_accuracy,5,0.7074907954397471,0.021313125884617205
+"Equal budget, 120 trees each",FedXgbCyclic,cut,5,0.8624013066291809,0.06810427062397297
+"Equal budget, 120 trees each",FedXgbCyclic,download_bytes,5,4112928.8,20740.897188887466
+"Equal budget, 120 trees each",FedXgbCyclic,f1,5,0.38059338472527393,0.04778367728926933
+"Equal budget, 120 trees each",FedXgbCyclic,fn,5,89.2,6.833739825307955
+"Equal budget, 120 trees each",FedXgbCyclic,fp,5,127.2,64.34827115004722
+"Equal budget, 120 trees each",FedXgbCyclic,fpr,5,0.005797629899726526,0.0029329202894278587
+"Equal budget, 120 trees each",FedXgbCyclic,infer_ms,5,14.630916598252952,0.2845099839884288
+"Equal budget, 120 trees each",FedXgbCyclic,model_bytes,5,138656.0,641.2674948880538
+"Equal budget, 120 trees each",FedXgbCyclic,pr_auc,5,0.32025354628361635,0.04322797211004791
+"Equal budget, 120 trees each",FedXgbCyclic,precision,5,0.3575731231290633,0.07381637539123512
+"Equal budget, 120 trees each",FedXgbCyclic,recall,5,0.4207792207792208,0.044374933930571125
+"Equal budget, 120 trees each",FedXgbCyclic,roc_auc,5,0.9304373793936238,0.014219055400643416
+"Equal budget, 120 trees each",FedXgbCyclic,steps,5,60.0,0.0
+"Equal budget, 120 trees each",FedXgbCyclic,tn,5,21812.8,64.34827115004722
+"Equal budget, 120 trees each",FedXgbCyclic,tp,5,64.8,6.833739825307955
+"Equal budget, 120 trees each",FedXgbCyclic,train_s,5,0.9699365002001287,0.020303763454677094
+"Equal budget, 120 trees each",FedXgbCyclic,upload_bytes,5,4251584.8,21360.998752399195
+Validation-selected ensembles,FedXgbBagging,accuracy,5,0.9923689689508464,0.0010314182501040788
+Validation-selected ensembles,FedXgbBagging,average_precision,5,0.45488853295847076,0.013334119933581003
+Validation-selected ensembles,FedXgbBagging,balanced_accuracy,5,0.7743489919378707,0.01033108091606174
+Validation-selected ensembles,FedXgbBagging,cut,5,0.5657304048538208,0.05825978938516736
+Validation-selected ensembles,FedXgbBagging,download_bytes,5,20396510.0,131067.90530103089
+Validation-selected ensembles,FedXgbBagging,f1,5,0.5043703233034335,0.03163402704594214
+Validation-selected ensembles,FedXgbBagging,fn,5,68.8,3.271085446759225
+Validation-selected ensembles,FedXgbBagging,fp,5,99.8,24.38647165950827
+Validation-selected ensembles,FedXgbBagging,fpr,5,0.004548769371011851,0.001111507368254707
+Validation-selected ensembles,FedXgbBagging,infer_ms,5,37.645975199120585,1.3333955852325694
+Validation-selected ensembles,FedXgbBagging,model_bytes,5,452876.2,2528.649283708597
+Validation-selected ensembles,FedXgbBagging,pr_auc,5,0.45218492141152,0.013295818996724731
+Validation-selected ensembles,FedXgbBagging,precision,5,0.4669516833801571,0.05879151369145421
+Validation-selected ensembles,FedXgbBagging,recall,5,0.5532467532467533,0.021240814589345642
+Validation-selected ensembles,FedXgbBagging,roc_auc,5,0.9640888373249357,0.003946178558746155
+Validation-selected ensembles,FedXgbBagging,steps,5,36.0,0.0
+Validation-selected ensembles,FedXgbBagging,tn,5,21840.2,24.38647165950827
+Validation-selected ensembles,FedXgbBagging,tp,5,85.2,3.271085446759225
+Validation-selected ensembles,FedXgbBagging,train_s,5,1.051536850001139,0.04445304664996487
+Validation-selected ensembles,FedXgbBagging,upload_bytes,5,598891.2,2528.649283708597
+Validation-selected ensembles,FedXgbCyclic,accuracy,5,0.9919344618448447,0.001557536305622445
+Validation-selected ensembles,FedXgbCyclic,average_precision,5,0.4403792035371115,0.020333075508757483
+Validation-selected ensembles,FedXgbCyclic,balanced_accuracy,5,0.7625239436953202,0.02717540100322464
+Validation-selected ensembles,FedXgbCyclic,cut,5,0.5269146800041199,0.048599741198567824
+Validation-selected ensembles,FedXgbCyclic,download_bytes,5,36609673.6,195409.4810437815
+Validation-selected ensembles,FedXgbCyclic,f1,5,0.48042038885547944,0.02613220292054956
+Validation-selected ensembles,FedXgbCyclic,fn,5,72.4,8.648699324175862
+Validation-selected ensembles,FedXgbCyclic,fp,5,105.8,42.39929244692652
+Validation-selected ensembles,FedXgbCyclic,fpr,5,0.004822242479489517,0.0019325110504524394
+Validation-selected ensembles,FedXgbCyclic,infer_ms,5,70.23097479977878,0.5193267965831208
+Validation-selected ensembles,FedXgbCyclic,model_bytes,5,768309.4,3436.746542880345
+Validation-selected ensembles,FedXgbCyclic,pr_auc,5,0.4382374512611412,0.020300807890908996
+Validation-selected ensembles,FedXgbCyclic,precision,5,0.4483691297931047,0.06376287850080092
+Validation-selected ensembles,FedXgbCyclic,recall,5,0.5298701298701298,0.056160385221921204
+Validation-selected ensembles,FedXgbCyclic,roc_auc,5,0.9473043956954623,0.010412907469185084
+Validation-selected ensembles,FedXgbCyclic,steps,5,360.0,0.0
+Validation-selected ensembles,FedXgbCyclic,tn,5,21834.2,42.39929244692651
+Validation-selected ensembles,FedXgbCyclic,tp,5,81.6,8.648699324175862
+Validation-selected ensembles,FedXgbCyclic,train_s,5,4.563490416800778,0.11412310075593206
+Validation-selected ensembles,FedXgbCyclic,upload_bytes,5,37377983.0,198454.6825159336
+EWMA risk at 0.70 before persistent holds,FedXgbBagging,accuracy,5,0.992278446637096,0.0010314182501040827
+EWMA risk at 0.70 before persistent holds,FedXgbBagging,average_precision,5,0.45690376575695896,0.012802388434820056
+EWMA risk at 0.70 before persistent holds,FedXgbBagging,balanced_accuracy,5,0.7743034130864579,0.010331080916061778
+EWMA risk at 0.70 before persistent holds,FedXgbBagging,benign_t1,5,20763.4,103.91486900342993
+EWMA risk at 0.70 before persistent holds,FedXgbBagging,benign_t2,5,898.6,83.21838739124905
+EWMA risk at 0.70 before persistent holds,FedXgbBagging,benign_t3,5,176.2,15.303594349041013
+EWMA risk at 0.70 before persistent holds,FedXgbBagging,benign_t4,5,101.8,24.38647165950827
+EWMA risk at 0.70 before persistent holds,FedXgbBagging,f1,5,0.5013877425293523,0.031239217834235014
+EWMA risk at 0.70 before persistent holds,FedXgbBagging,fn,5,68.8,3.271085446759225
+EWMA risk at 0.70 before persistent holds,FedXgbBagging,fp,5,101.8,24.38647165950827
+EWMA risk at 0.70 before persistent holds,FedXgbBagging,fpr,5,0.004639927073837739,0.001111507368254707
+EWMA risk at 0.70 before persistent holds,FedXgbBagging,malicious_t1,5,21.8,1.3038404810405297
+EWMA risk at 0.70 before persistent holds,FedXgbBagging,malicious_t2,5,28.0,3.391164991562634
+EWMA risk at 0.70 before persistent holds,FedXgbBagging,malicious_t3,5,19.0,4.0
+EWMA risk at 0.70 before persistent holds,FedXgbBagging,malicious_t4,5,85.2,3.271085446759225
+EWMA risk at 0.70 before persistent holds,FedXgbBagging,policy_cut,5,0.7,0.0
+EWMA risk at 0.70 before persistent holds,FedXgbBagging,pr_auc,5,0.45419250532616023,0.012737799703302534
+EWMA risk at 0.70 before persistent holds,FedXgbBagging,precision,5,0.46180661301225356,0.05743037690411202
+EWMA risk at 0.70 before persistent holds,FedXgbBagging,raw_cut,5,0.5657304048538208,0.05825978938516736
+EWMA risk at 0.70 before persistent holds,FedXgbBagging,recall,5,0.5532467532467533,0.021240814589345642
+EWMA risk at 0.70 before persistent holds,FedXgbBagging,roc_auc,5,0.9572758645183441,0.0035150585911661236
+EWMA risk at 0.70 before persistent holds,FedXgbBagging,tn,5,21838.2,24.38647165950827
+EWMA risk at 0.70 before persistent holds,FedXgbBagging,tp,5,85.2,3.271085446759225
+EWMA risk at 0.70 before persistent holds,FedXgbCyclic,accuracy,5,0.9918620439938446,0.0015634437931141133
+EWMA risk at 0.70 before persistent holds,FedXgbCyclic,average_precision,5,0.44257991373292727,0.021381011462757234
+EWMA risk at 0.70 before persistent holds,FedXgbCyclic,balanced_accuracy,5,0.7631322733783991,0.02860320306225611
+EWMA risk at 0.70 before persistent holds,FedXgbCyclic,benign_t1,5,20373.6,508.5762479707443
+EWMA risk at 0.70 before persistent holds,FedXgbCyclic,benign_t2,5,1256.6,431.32968828959594
+EWMA risk at 0.70 before persistent holds,FedXgbCyclic,benign_t3,5,202.2,55.87217554382503
+EWMA risk at 0.70 before persistent holds,FedXgbCyclic,benign_t4,5,107.6,42.991859694598
+EWMA risk at 0.70 before persistent holds,FedXgbCyclic,f1,5,0.4786586927486904,0.024871908263330782
+EWMA risk at 0.70 before persistent holds,FedXgbCyclic,fn,5,72.2,9.093954035511725
+EWMA risk at 0.70 before persistent holds,FedXgbCyclic,fp,5,107.6,42.991859694598
+EWMA risk at 0.70 before persistent holds,FedXgbCyclic,fpr,5,0.004904284412032817,0.0019595195849862346
+EWMA risk at 0.70 before persistent holds,FedXgbCyclic,malicious_t1,5,25.2,1.6431676725154982
+EWMA risk at 0.70 before persistent holds,FedXgbCyclic,malicious_t2,5,27.2,4.3817804600413295
+EWMA risk at 0.70 before persistent holds,FedXgbCyclic,malicious_t3,5,19.8,5.890670590009257
+EWMA risk at 0.70 before persistent holds,FedXgbCyclic,malicious_t4,5,81.8,9.093954035511725
+EWMA risk at 0.70 before persistent holds,FedXgbCyclic,policy_cut,5,0.7,0.0
+EWMA risk at 0.70 before persistent holds,FedXgbCyclic,pr_auc,5,0.44043050284755114,0.02134529279731797
+EWMA risk at 0.70 before persistent holds,FedXgbCyclic,precision,5,0.4445747397998513,0.061891225905544606
+EWMA risk at 0.70 before persistent holds,FedXgbCyclic,raw_cut,5,0.5269146800041199,0.048599741198567824
+EWMA risk at 0.70 before persistent holds,FedXgbCyclic,recall,5,0.5311688311688312,0.059051649581244973
+EWMA risk at 0.70 before persistent holds,FedXgbCyclic,roc_auc,5,0.9351599995264536,0.010674000334232023
+EWMA risk at 0.70 before persistent holds,FedXgbCyclic,tn,5,21832.4,42.99185969459799
+EWMA risk at 0.70 before persistent holds,FedXgbCyclic,tp,5,81.8,9.093954035511725
+Security,adaptive,access_us,3,6.734278039093595,0.1897870122360187
+Security,adaptive,decision1,3,18345.666666666668,536.6100384202045
+Security,adaptive,decision2,3,620.6666666666666,25.423086620891123
+Security,adaptive,decision3,3,149.66666666666666,11.372481406154654
+Security,adaptive,decision4,3,2978.0,507.0394461972362
+Security,adaptive,fl_s,3,1.176700916667566,0.04371833324617289
+Security,adaptive,full,3,5.0,0.0
+Security,adaptive,full_ms,3,3.178880399597498,0.8885342386901395
+Security,adaptive,overhead_bytes,3,2901890.0,330.0
+Security,adaptive,payload_bytes,3,23301985.666666668,146186.94236262463
+Security,adaptive,policy_s,3,0.1487871389957339,0.004193154248342593
+Security,adaptive,read_cpu_ms,3,30.069952333333333,0.6043180889269595
+Security,adaptive,resumed,3,185.0,0.0
+Security,adaptive,resumed_ms,3,0.7844238179271227,0.015729020761086225
+Security,adaptive,tier1,3,20804.333333333332,138.53639714289287
+Security,adaptive,tier2,3,899.0,84.96469855181033
+Security,adaptive,tier3,3,196.0,24.576411454889016
+Security,adaptive,tier4,3,194.66666666666666,30.369941279714936
+Security,adaptive,total_s,3,1.5108226109999425,0.044671798947400636
+Security,adaptive,wire_bytes,3,26203875.666666668,146516.12941015515
+Security,adaptive,write_cpu_ms,3,17.189878666666665,0.1075098222970035
+Security,classical,access_us,3,3.3039695393608874,0.060412278397109304
+Security,classical,decision1,3,18345.666666666668,536.6100384202045
+Security,classical,decision2,3,620.6666666666666,25.423086620891123
+Security,classical,decision3,3,149.66666666666666,11.372481406154654
+Security,classical,decision4,3,2978.0,507.0394461972362
+Security,classical,fl_s,3,1.1278967503336996,0.01482823503693898
+Security,classical,full,3,5.0,0.0
+Security,classical,full_ms,3,1.350663932680618,0.0472024394138915
+Security,classical,overhead_bytes,3,416465.6666666667,331.51520829870435
+Security,classical,payload_bytes,3,23301985.666666668,146186.94236262463
+Security,classical,policy_s,3,0.07299790300263946,0.001334748878905734
+Security,classical,read_cpu_ms,3,28.71156933333333,0.24474237212287817
+Security,classical,resumed,3,185.0,0.0
+Security,classical,resumed_ms,3,0.6255720631137641,0.014171374131799268
+Security,classical,tier1,3,20804.333333333332,138.53639714289287
+Security,classical,tier2,3,899.0,84.96469855181033
+Security,classical,tier3,3,196.0,24.576411454889016
+Security,classical,tier4,3,194.66666666666666,30.369941279714936
+Security,classical,total_s,3,1.3827026386691916,0.015566091904510115
+Security,classical,wire_bytes,3,23718451.333333332,146517.84825861093
+Security,classical,write_cpu_ms,3,16.950194333333332,0.4580047402433014
+Security,fresh,access_us,3,3.283317869162385,0.06810867447550797
+Security,fresh,decision1,3,18345.666666666668,536.6100384202045
+Security,fresh,decision2,3,620.6666666666666,25.423086620891123
+Security,fresh,decision3,3,149.66666666666666,11.372481406154654
+Security,fresh,decision4,3,2978.0,507.0394461972362
+Security,fresh,fl_s,3,1.2130220276691641,0.014028999845621174
+Security,fresh,full,3,190.0,0.0
+Security,fresh,full_ms,3,2.8199317773932737,0.10661628853549783
+Security,fresh,overhead_bytes,3,6064000.0,330.0
+Security,fresh,payload_bytes,3,23301985.666666668,146186.94236262463
+Security,fresh,policy_s,3,0.07254162500127374,0.001504793053861873
+Security,fresh,read_cpu_ms,3,28.698091333333334,0.3692979788752344
+Security,fresh,resumed,3,0.0,0.0
+Security,fresh,tier1,3,20804.333333333332,138.53639714289287
+Security,fresh,tier2,3,899.0,84.96469855181033
+Security,fresh,tier3,3,196.0,24.576411454889016
+Security,fresh,tier4,3,194.66666666666666,30.369941279714936
+Security,fresh,total_s,3,1.4745996249985183,0.004814706810817569
+Security,fresh,wire_bytes,3,29365985.666666668,146516.12941015515
+Security,fresh,write_cpu_ms,3,18.927926666666668,0.9265153075553224
+Security,lattice,access_us,3,3.8285337649277573,0.4835119878312249
+Security,lattice,decision1,3,18345.666666666668,536.6100384202045
+Security,lattice,decision2,3,620.6666666666666,25.423086620891123
+Security,lattice,decision3,3,149.66666666666666,11.372481406154654
+Security,lattice,decision4,3,2978.0,507.0394461972362
+Security,lattice,fl_s,3,1.2143880133347313,0.03777673582633391
+Security,lattice,full,3,190.0,0.0
+Security,lattice,full_ms,3,2.616062270208842,0.04300437533814595
+Security,lattice,overhead_bytes,3,6051840.0,330.0
+Security,lattice,payload_bytes,3,23301985.666666668,146186.94236262463
+Security,lattice,policy_s,3,0.08458762500231387,0.010682713859143083
+Security,lattice,read_cpu_ms,3,28.40395033333333,0.990307239948458
+Security,lattice,resumed,3,0.0,0.0
+Security,lattice,tier1,3,20804.333333333332,138.53639714289287
+Security,lattice,tier2,3,899.0,84.96469855181033
+Security,lattice,tier3,3,196.0,24.576411454889016
+Security,lattice,tier4,3,194.66666666666666,30.369941279714936
+Security,lattice,total_s,3,1.4871153749991208,0.048718887287966826
+Security,lattice,wire_bytes,3,29353825.666666668,146516.12941015515
+Security,lattice,write_cpu_ms,3,18.875713666666666,0.9437427062808672
+Security,persistent,access_us,3,3.298856899186624,0.04196414779020155
+Security,persistent,decision1,3,18345.666666666668,536.6100384202045
+Security,persistent,decision2,3,620.6666666666666,25.423086620891123
+Security,persistent,decision3,3,149.66666666666666,11.372481406154654
+Security,persistent,decision4,3,2978.0,507.0394461972362
+Security,persistent,fl_s,3,1.1154209863331441,0.031012543897548213
+Security,persistent,full,3,5.0,0.0
+Security,persistent,full_ms,3,3.2978667339193635,0.41959392435605614
+Security,persistent,overhead_bytes,3,216705.0,330.0
+Security,persistent,payload_bytes,3,23301985.666666668,146186.94236262463
+Security,persistent,policy_s,3,0.07288494433062927,0.0009271558812767171
+Security,persistent,read_cpu_ms,3,28.773049333333333,0.9968742638554434
+Security,persistent,resumed,3,0.0,0.0
+Security,persistent,tier1,3,20804.333333333332,138.53639714289287
+Security,persistent,tier2,3,899.0,84.96469855181033
+Security,persistent,tier3,3,196.0,24.576411454889016
+Security,persistent,tier4,3,194.66666666666666,30.369941279714936
+Security,persistent,total_s,3,1.4063226669992825,0.05617095696902408
+Security,persistent,wire_bytes,3,23518690.666666668,146516.12941015515
+Security,persistent,write_cpu_ms,3,17.459065666666667,0.7870096897728351
+Security,psk,access_us,3,3.3296954678003416,0.12612574255571063
+Security,psk,decision1,3,18345.666666666668,536.6100384202045
+Security,psk,decision2,3,620.6666666666666,25.423086620891123
+Security,psk,decision3,3,149.66666666666666,11.372481406154654
+Security,psk,decision4,3,2978.0,507.0394461972362
+Security,psk,fl_s,3,1.1611143200013128,0.018450283662711214
+Security,psk,full,3,5.0,0.0
+Security,psk,full_ms,3,3.1376055335082733,0.4408263924498484
+Security,psk,overhead_bytes,3,2901890.0,330.0
+Security,psk,payload_bytes,3,23301985.666666668,146186.94236262463
+Security,psk,policy_s,3,0.07356629166558075,0.0027866221560258675
+Security,psk,read_cpu_ms,3,30.756338,0.6886346467561731
+Security,psk,resumed,3,185.0,0.0
+Security,psk,resumed_ms,3,0.798323291795945,0.029439837790018287
+Security,psk,tier1,3,20804.333333333332,138.53639714289287
+Security,psk,tier2,3,899.0,84.96469855181033
+Security,psk,tier3,3,196.0,24.576411454889016
+Security,psk,tier4,3,194.66666666666666,30.369941279714936
+Security,psk,total_s,3,1.4222237776654463,0.020125628412001093
+Security,psk,wire_bytes,3,26203875.666666668,146516.12941015515
+Security,psk,write_cpu_ms,3,17.217778,0.33788832185205786
+Security,recovery,access_us,3,3.2942440330608442,0.043939786682214176
+Security,recovery,decision1,3,18345.666666666668,536.6100384202045
+Security,recovery,decision2,3,620.6666666666666,25.423086620891123
+Security,recovery,decision3,3,149.66666666666666,11.372481406154654
+Security,recovery,decision4,3,2978.0,507.0394461972362
+Security,recovery,fl_s,3,1.1016995833342662,0.035142221388441315
+Security,recovery,full,3,5.0,0.0
+Security,recovery,full_ms,3,3.0765695322770625,0.5490954704049062
+Security,recovery,overhead_bytes,3,461030.0,330.0
+Security,recovery,payload_bytes,3,23301985.666666668,146186.94236262463
+Security,recovery,policy_s,3,0.07278302766644629,0.0009708056469568392
+Security,recovery,read_cpu_ms,3,28.257777666666666,0.4184449922180131
+Security,recovery,resumed,3,15.0,0.0
+Security,recovery,resumed_ms,3,0.8319545110377172,0.024688013987374382
+Security,recovery,tier1,3,20804.333333333332,138.53639714289287
+Security,recovery,tier2,3,899.0,84.96469855181033
+Security,recovery,tier3,3,196.0,24.576411454889016
+Security,recovery,tier4,3,194.66666666666666,30.369941279714936
+Security,recovery,total_s,3,1.3663966666669392,0.03770256406407307
+Security,recovery,wire_bytes,3,23763015.666666668,146516.12941015515
+Security,recovery,write_cpu_ms,3,17.18829,0.11800565907192659

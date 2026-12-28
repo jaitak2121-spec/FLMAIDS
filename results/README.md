@@ -1,40 +1,22 @@
 # FLMAIDS research results
-## Separate experiment · five synthetic FL clients
 
-[Department datasets and generation protocol](../synthetic/departments/README.md) · [Bagging vs Cyclic](14_synthetic_clients/README.md) · [Figure](14_synthetic_clients/comparison.png) · [Ten paired runs](14_synthetic_clients/runs.csv)
+## Integrated application
 
-HR, Finance, IT, Operations and Sales have independent synthetic employee populations. This experiment uses 120 trees per method. Its results are separate from the primary CERT detector and the L1/L2 workflow studies.
+Five independent synthetic departments train locally and exchange serialized models over mutually authenticated TLS. The coordinator aggregates trees and redistributes the global models for local scoring. The employee gate uses the last available day-end evidence. All 21 secured application trials reproduced their model and prediction digests.
 
-[Complete demonstration catalog](DEMO.md) · [L2 latency histograms](13_two_layer/latency_histograms.pdf) · [Full L1 and L2 datasets, examples and methodology](../synthetic/README.md)
+1. [Data and labeling](../synthetic/departments/README.md) · [Execution and methods](../docs/application/README.md)
+2. [Screening, equal-budget and ensemble comparisons](../results/15_application/README.md) · [Model selection](../results/15_application/validation.csv)
+3. [Live transport measurements](../results/15_application/security.csv) · [Employee risk tiers](../results/15_application/temporal.csv)
+4. [Manuscript corrections](../docs/application/AUDIT.md) · [LaTeX](../results/15_application/tables.tex) · [Detection figure](../results/15_application/detection.pdf) · [Security figure](../results/15_application/transport.pdf)
+5. [Historical studies and supplementary workloads](../results/historical/WORKFLOWS.md) · [All graphs and tables](../results/DEMO.md)
 
-## Two-layer security evaluation
+The synthetic test contains 154 malicious days among 22,094. At 120 trees, Bagging and Cyclic reached 48.86% and 38.06% F1. The validation-selected ensembles reached 50.44% and 48.04% at 240 and 480 trees. The Bagging ensemble reached 77.43% balanced accuracy and 55.32% recall. The strongest equal-budget Bagging model had higher balanced accuracy (78.81%) but lower F1. No synthetic configuration achieved both research targets.
 
-[Eight paper tables and architecture](13_two_layer/README.md) · [Means and standard deviations](13_two_layer/summary.csv) · [Supplementary datasets and reproduction](../synthetic/README.md) · [Figure](13_two_layer/workflows.pdf)
+The recommended transport keeps hybrid connections open and verifies PSK reuse after interruptions. Across three matched seeds, persistent links averaged 0.217 MB overhead, scheduled recovery 0.461 MB, PSK on every reconnect 2.902 MB and fresh hybrid connections 6.064 MB. The controller must address persistent false lockouts before operational use.
 
-**CERT detection.** The 900-tree detector retained 98.72% balanced accuracy and 91.07% F1 across ten runs. The 90-tree alternative scored 94.61% and 86.91%. The separate 99.10% threshold analysis remains retrospective.
+## Separate CERT reference and earlier studies
 
-**Employee access (L1).** On 84,029 simulated requests, strict thresholds blocked 1.3 more misuse attempts per run than lenient thresholds, at the cost of 17.4 additional false denials. Misuse was drawn independently of employee behavior. Most misuse with valid permissions passed. MFA and administrator actions were simulated.
-
-**Department communication (L2).** Across 45,000 verified loopback exchanges, persistent hybrid mutual TLS used the least traffic. On the same reconnect schedule, verified PSK saved 14.14 MB per 900 exchanges compared with fresh handshakes. Both security approaches kept employee risk out of TLS negotiation.
-
-[Matched security comparison](./13_two_layer/README.md#matched-security-comparison) · [Paired differences](./13_two_layer/paired.csv)
-
-| Synthetic workload | Static keys | Adaptive keys | Matched outcome |
-|---|---:|---:|---|
-| L1 lenient | 5.21 µs | 5.15 µs | 273.9 misuse attempts blocked, 202.4 false denials |
-| L1 strict | 5.08 µs | 5.26 µs | 275.2 misuse attempts blocked, 219.8 false denials |
-| L2 persistent | 1.130 ms | 1.108 ms | 2.17 MB overhead per 900 exchanges |
-| L2 reconnect with PSK | 2.441 ms | 2.686 ms | 14.57 MB overhead per 900 exchanges |
-
-L1 times measure mean request enforcement. L2 times measure mean exchange latency with identical TLS settings. Employee key handling runs outside the transport timer. L2 differences reflect run variability.
-
-**Earlier comparison tables**
-
-1. [All ten methods in the original IID and department benchmarks](12_paper_ready_results/FINAL_RESULTS.md#1-all-ten-methods)
-2. [Matched FedXgbBagging versus FedXgbCyclic](12_paper_ready_results/FINAL_RESULTS.md#2-fedxgbbagging-versus-fedxgbcyclic)
-3. [Both security approaches on the 900-tree blend](12_paper_ready_results/FINAL_RESULTS.md#3-static-hybrid-pq-tls-versus-risk-adaptive-hybrid-pqac)
-
-**[Print the primary 900-tree results](../docs/blend/FLMAIDS_primary_results.pdf)**
+The following results cover other configurations and populations. They do not describe live application accuracy.
 
 ## Primary detector · 900-tree blend
 

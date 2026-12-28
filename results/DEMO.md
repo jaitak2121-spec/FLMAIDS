@@ -1,10 +1,10 @@
 # Demonstration catalog
 
-[Final comparisons](13_two_layer/README.md) · [Research report](../docs/paper/REPORT.md) · [900-tree print edition](../docs/blend/FLMAIDS_primary_results.pdf) · [Datasets and schemas](../synthetic/README.md)
+[Integrated application](15_application/README.md) · [Research report](../docs/paper/REPORT.md) · [900-tree print edition](../docs/blend/FLMAIDS_primary_results.pdf) · [Datasets and schemas](../synthetic/README.md)
 
-Use the eight final comparisons for the presentation. The catalog below also includes earlier studies and contributor files for reference. Each folder keeps its own evaluation protocol.
+Start with the application tables and the separate CERT benchmark. The catalog below also includes earlier studies and contributor files for reference. Each folder keeps its own evaluation protocol.
 
-## L2 latency histograms
+## Archived L2 latency histograms
 
 Each arm includes ten runs of 900 exchanges. The plot combines both read holds and counts observations above the display range in each legend. Percentages include all observations in the denominator. These are exchange times, including connection setup when needed. L1 only retained aggregate timing statistics.
 
@@ -28,6 +28,7 @@ Each arm includes ten runs of 900 exchanges. The plot combines both read holds a
 - [12_paper_ready_results](12_paper_ready_results/README.md)
 - [13_two_layer](13_two_layer/README.md)
 - [14_synthetic_clients](14_synthetic_clients/README.md)
+- [15_application](15_application/README.md)
 - [historical](historical/README.md)
 
 ## docs/blend
@@ -42,26 +43,31 @@ Each arm includes ten runs of 900 exchanges. The plot combines both read holds a
 | `table` | [TEX](../docs/blend/table.tex) |
 | `transport` | [CSV](../docs/blend/transport.csv) |
 
-## results/13_two_layer
+## results/15_application
 
 | Artifact | Files |
 |---|---|
-| `inference` | [CSV](../results/13_two_layer/inference.csv) |
-| `l1` | [CSV](../results/13_two_layer/l1.csv) |
-| `l2` | [CSV](../results/13_two_layer/l2.csv) |
-| `latency_histograms` | [PDF](../results/13_two_layer/latency_histograms.pdf) · [PNG](../results/13_two_layer/latency_histograms.png) |
-| `paired` | [CSV](../results/13_two_layer/paired.csv) |
-| `summary` | [CSV](../results/13_two_layer/summary.csv) |
-| `workflows` | [PDF](../results/13_two_layer/workflows.pdf) · [PNG](../results/13_two_layer/workflows.png) |
+| `aes` | [CSV](../results/15_application/aes.csv) |
+| `controls` | [CSV](../results/15_application/controls.csv) |
+| `curves` | [CSV](../results/15_application/curves.csv) |
+| `detection` | [CSV](../results/15_application/detection.csv) · [PDF](../results/15_application/detection.pdf) · [PNG](../results/15_application/detection.png) |
+| `matched` | [CSV](../results/15_application/matched.csv) |
+| `security` | [CSV](../results/15_application/security.csv) |
+| `summary` | [CSV](../results/15_application/summary.csv) |
+| `tables` | [TEX](../results/15_application/tables.tex) |
+| `temporal` | [CSV](../results/15_application/temporal.csv) |
+| `transport` | [PDF](../results/15_application/transport.pdf) · [PNG](../results/15_application/transport.png) |
+| `validation` | [CSV](../results/15_application/validation.csv) |
 
-## synthetic
+## synthetic/departments
 
 | Artifact | Files |
 |---|---|
-| `l1_requests` | [CSV](../synthetic/l1_requests.csv) |
-| `l1_sample` | [CSV](../synthetic/l1_sample.csv) |
-| `l2_exchanges` | [CSV](../synthetic/l2_exchanges.csv) |
-| `l2_sample` | [CSV](../synthetic/l2_sample.csv) |
+| `Finance` | [CSV](../synthetic/departments/Finance.csv) |
+| `HR` | [CSV](../synthetic/departments/HR.csv) |
+| `IT` | [CSV](../synthetic/departments/IT.csv) |
+| `Operations` | [CSV](../synthetic/departments/Operations.csv) |
+| `Sales` | [CSV](../synthetic/departments/Sales.csv) |
 
 ## docs/aee
 
@@ -77,6 +83,12 @@ Each arm includes ten runs of 900 exchanges. The plot combines both read holds a
 | `table2_time_comm_org` | [CSV](../docs/aee/table2_time_comm_org.csv) |
 | `table3_scenario_recall_org` | [CSV](../docs/aee/table3_scenario_recall_org.csv) |
 | `table4_aee_latency_org` | [CSV](../docs/aee/table4_aee_latency_org.csv) |
+
+## docs/application
+
+| Artifact | Files |
+|---|---|
+| `architecture` | [PNG](../docs/application/architecture.png) |
 
 ## docs/daily
 
@@ -481,6 +493,18 @@ Each arm includes ten runs of 900 exchanges. The plot combines both read holds a
 | `table4` | [CSV](../results/12_paper_ready_results/print/table4.csv) |
 | `transport` | [PDF](../results/12_paper_ready_results/print/transport.pdf) · [PNG](../results/12_paper_ready_results/print/transport.png) |
 
+## results/13_two_layer
+
+| Artifact | Files |
+|---|---|
+| `inference` | [CSV](../results/13_two_layer/inference.csv) |
+| `l1` | [CSV](../results/13_two_layer/l1.csv) |
+| `l2` | [CSV](../results/13_two_layer/l2.csv) |
+| `latency_histograms` | [PDF](../results/13_two_layer/latency_histograms.pdf) · [PNG](../results/13_two_layer/latency_histograms.png) |
+| `paired` | [CSV](../results/13_two_layer/paired.csv) |
+| `summary` | [CSV](../results/13_two_layer/summary.csv) |
+| `workflows` | [PDF](../results/13_two_layer/workflows.pdf) · [PNG](../results/13_two_layer/workflows.png) |
+
 ## results/14_synthetic_clients
 
 | Artifact | Files |
@@ -492,12 +516,21 @@ Each arm includes ten runs of 900 exchanges. The plot combines both read holds a
 | `summary` | [CSV](../results/14_synthetic_clients/summary.csv) |
 | `transfers` | [CSV](../results/14_synthetic_clients/transfers.csv) |
 
-## synthetic/departments
+## synthetic
 
 | Artifact | Files |
 |---|---|
-| `Finance` | [CSV](../synthetic/departments/Finance.csv) |
-| `HR` | [CSV](../synthetic/departments/HR.csv) |
-| `IT` | [CSV](../synthetic/departments/IT.csv) |
-| `Operations` | [CSV](../synthetic/departments/Operations.csv) |
-| `Sales` | [CSV](../synthetic/departments/Sales.csv) |
+| `l1_requests` | [CSV](../synthetic/l1_requests.csv) |
+| `l1_sample` | [CSV](../synthetic/l1_sample.csv) |
+| `l2_exchanges` | [CSV](../synthetic/l2_exchanges.csv) |
+| `l2_sample` | [CSV](../synthetic/l2_sample.csv) |
+
+## synthetic/departments/samples
+
+| Artifact | Files |
+|---|---|
+| `Finance` | [CSV](../synthetic/departments/samples/Finance.csv) |
+| `HR` | [CSV](../synthetic/departments/samples/HR.csv) |
+| `IT` | [CSV](../synthetic/departments/samples/IT.csv) |
+| `Operations` | [CSV](../synthetic/departments/samples/Operations.csv) |
+| `Sales` | [CSV](../synthetic/departments/samples/Sales.csv) |

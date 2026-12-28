@@ -141,11 +141,11 @@ def index():
     lines = [
         "# Demonstration catalog",
         "",
-        "[Final comparisons](13_two_layer/README.md) · [Research report](../docs/paper/REPORT.md) · [900-tree print edition](../docs/blend/FLMAIDS_primary_results.pdf) · [Datasets and schemas](../synthetic/README.md)",
+        "[Integrated application](15_application/README.md) · [Research report](../docs/paper/REPORT.md) · [900-tree print edition](../docs/blend/FLMAIDS_primary_results.pdf) · [Datasets and schemas](../synthetic/README.md)",
         "",
-        "Use the eight final comparisons for the presentation. The catalog below also includes earlier studies and contributor files for reference. Each folder keeps its own evaluation protocol.",
+        "Start with the application tables and the separate CERT benchmark. The catalog below also includes earlier studies and contributor files for reference. Each folder keeps its own evaluation protocol.",
         "",
-        "## L2 latency histograms",
+        "## Archived L2 latency histograms",
         "",
         "Each arm includes ten runs of 900 exchanges. The plot combines both read holds and counts observations above the display range in each legend. Percentages include all observations in the denominator. These are exchange times, including connection setup when needed. L1 only retained aggregate timing statistics.",
         "",
@@ -163,7 +163,7 @@ def index():
     for folder, entries in sorted(
         groups.items(),
         key=lambda item: (
-            item[0] not in ["results/13_two_layer", "docs/blend", "synthetic"],
+            item[0] not in ["results/15_application", "docs/blend", "synthetic/departments"],
             item[0],
         ),
     ):

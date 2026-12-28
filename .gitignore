@@ -185,3 +185,15 @@ __pycache__/
 !/results/14_synthetic_clients/*.csv
 !/results/14_synthetic_clients/*.png
 !/results/14_synthetic_clients/*.pdf
+
+# Application evidence only
+!/results/15_application/
+/results/15_application/*
+!/results/15_application/README.md
+!/results/15_application/*.csv
+!/results/15_application/*.pdf
+!/results/15_application/*.png
+!/results/15_application/*.tex
+!/results/15_application/lock.json
+!/synthetic/departments/samples/*.csv
+!/results/historical/WORKFLOWS.md
