@@ -1,6 +1,8 @@
 # Demonstration catalog
 
-[Latest investigation](20_investigation/README.md) · [New populations](../synthetic/replications/README.md) · [Study 20 ZIP](20_investigation/Overleaf.zip)
+[Bulk work and early alerts](21_bulk/README.md) · [Feature files](../synthetic/behavior_v2/README.md)
+
+[Matched investigation](20_investigation/README.md) · [New populations](../synthetic/replications/README.md) · [Study 20 ZIP](20_investigation/Overleaf.zip)
 
 [Verification and directory tree](19_verification/README.md) · [Overleaf ZIP](FLMAIDS-Overleaf.zip) · [Matched evaluation](18_release/README.md) · [Dashboard](18_release/dashboard.html) · [Previous review](17_review/README.md) · [Earlier audit](16_audit/README.md) · [Original application](15_application/README.md) · [Research report](../docs/paper/REPORT.md) · [900-tree print edition](../docs/blend/FLMAIDS_primary_results.pdf) · [Datasets and schemas](../synthetic/README.md)
 
@@ -36,7 +38,30 @@ Each arm includes ten runs of 900 exchanges. The plot combines both read holds a
 - [18_release](18_release/README.md)
 - [19_verification](19_verification/README.md)
 - [20_investigation](20_investigation/README.md)
+- [21_bulk](21_bulk/README.md)
 - [historical](historical/README.md)
+
+## results/21_bulk
+
+| Artifact | Files |
+|---|---|
+| `audit` | [CSV](../results/21_bulk/audit.csv) |
+| `clients` | [CSV](../results/21_bulk/clients.csv) |
+| `comparison` | [PDF](../results/21_bulk/comparison.pdf) · [PNG](../results/21_bulk/comparison.png) · [TEX](../results/21_bulk/comparison.tex) |
+| `confusion` | [PDF](../results/21_bulk/confusion.pdf) · [PNG](../results/21_bulk/confusion.png) |
+| `departments` | [PDF](../results/21_bulk/departments.pdf) · [PNG](../results/21_bulk/departments.png) |
+| `diagnosis` | [CSV](../results/21_bulk/diagnosis.csv) |
+| `means` | [CSV](../results/21_bulk/means.csv) |
+| `paired` | [CSV](../results/21_bulk/paired.csv) |
+| `report` | [PDF](../results/21_bulk/report.pdf) |
+| `scores` | [CSV](../results/21_bulk/scores.csv) |
+| `selection` | [CSV](../results/21_bulk/selection.csv) |
+| `site_means` | [CSV](../results/21_bulk/site_means.csv) |
+| `supplement` | [PDF](../results/21_bulk/supplement.pdf) · [TEX](../results/21_bulk/supplement.tex) |
+| `transfer` | [CSV](../results/21_bulk/transfer.csv) |
+| `transitions` | [CSV](../results/21_bulk/transitions.csv) |
+| `validation` | [CSV](../results/21_bulk/validation.csv) |
+| `views` | [CSV](../results/21_bulk/views.csv) |
 
 ## results/20_investigation
 

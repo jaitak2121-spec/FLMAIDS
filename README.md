@@ -4,7 +4,9 @@ Five trusted departments train local XGBoost models. A coordinator receives encr
 
 **[Directory tree and five-step demo](results/19_verification/README.md) · [Study 18 ZIP](results/FLMAIDS-Overleaf.zip) · [Run the demo](docs/application/README.md) · [Study 18 comparison](results/18_release/README.md) · [Manuscript audit](docs/application/CORRECTIONS.md) · [Research catalog](results/DEMO.md)**
 
-## Latest comparison · Study 20
+[First-day detection, 900-tree comparison and five client feature files](results/21_bulk/README.md)
+
+## Matched comparison · Study 20
 
 [Results and figures](results/20_investigation/README.md) · [Paper PDF](results/20_investigation/paper.pdf) · [Overleaf ZIP](results/20_investigation/Overleaf.zip) · [MAIDS comparison](results/20_investigation/maids.csv) · [Five departments](synthetic/departments/README.md) · [Three independent replications](synthetic/replications/README.md)
 

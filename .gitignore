@@ -244,3 +244,15 @@ __pycache__/
 !/results/20_investigation/Overleaf.zip
 !/synthetic/replications/
 !/synthetic/replications/**
+
+# Aggregate evidence and reproducible behavioral views only
+!/results/21_bulk/
+/results/21_bulk/*
+!/results/21_bulk/*.md
+!/results/21_bulk/*.json
+!/results/21_bulk/*.csv
+!/results/21_bulk/*.png
+!/results/21_bulk/*.pdf
+!/results/21_bulk/*.tex
+!/results/21_bulk/Overleaf.zip
+!/synthetic/behavior_v2/*.csv.gz

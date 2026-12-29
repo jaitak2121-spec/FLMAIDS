@@ -141,7 +141,9 @@ def index():
     lines = [
         "# Demonstration catalog",
         "",
-        "[Latest investigation](20_investigation/README.md) · [New populations](../synthetic/replications/README.md) · [Study 20 ZIP](20_investigation/Overleaf.zip)",
+        "[Bulk work and early alerts](21_bulk/README.md) · [Feature files](../synthetic/behavior_v2/README.md)",
+        "",
+        "[Matched investigation](20_investigation/README.md) · [New populations](../synthetic/replications/README.md) · [Study 20 ZIP](20_investigation/Overleaf.zip)",
         "",
         "[Verification and directory tree](19_verification/README.md) · [Overleaf ZIP](FLMAIDS-Overleaf.zip) · [Matched evaluation](18_release/README.md) · [Dashboard](18_release/dashboard.html) · [Previous review](17_review/README.md) · [Earlier audit](16_audit/README.md) · [Original application](15_application/README.md) · [Research report](../docs/paper/REPORT.md) · [900-tree print edition](../docs/blend/FLMAIDS_primary_results.pdf) · [Datasets and schemas](../synthetic/README.md)",
         "",
@@ -165,6 +167,7 @@ def index():
     for folder, entries in sorted(
         groups.items(),
         key=lambda item: (
+            item[0] != "results/21_bulk",
             item[0] != "results/20_investigation",
             item[0] != "results/18_release",
             item[0] not in ["results/17_review", "results/16_audit", "results/15_application", "docs/blend", "synthetic/departments"],

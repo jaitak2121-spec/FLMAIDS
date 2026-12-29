@@ -1,0 +1,28 @@
+\documentclass[10pt,journal,onecolumn]{IEEEtran}
+\usepackage{graphicx}
+\begin{document}
+\title{Detecting the First Malicious Day Amid Legitimate Bulk Work}
+\author{Independent departmental simulation \textemdash{} supplementary results}
+\maketitle
+\section{Design}
+The five original departmental files comprise 133,716 active employee-days from 506 simulated accounts. We trained on 88,738 days (608 positives) through August 2025 and selected models and cutoffs on 22,884 September--October days (179 positives). Earlier analyses of November--December motivated this investigation. We report that window as a retrospective comparison and reserve three new populations from the same simulator for a transfer check. All seeds use the same dates. Identifiers group observations but are excluded as inputs.
+
+Five clients train one local tree each per round. The coordinator appends their contributions in a deterministic order. Two components each supply 120 trees in the original ensemble and 450 in the extended one. We average probabilities. Each fit selects a validation F1 maximum, breaking ties toward lower cutoffs. We also test a rule limiting false alarms to the original validation count within each seed. The predeclared criterion maximizes the mean of validation F1 and balanced accuracy, subject to preserving first-day recall and avoiding additional false alarms on average.
+
+The original profile has 111 inputs. A peer extension adds 12 local reference measures. A 49-input compact representation adds workload-adjusted deviations and temporal contrasts to those 12. Combined uses all 160 inputs. No permission records or destinations exist. Neither incident identity nor the benign bulk indicator enters a predictor.
+\begin{table}[h]\centering
+\caption{Mean test percentages at validation F1 cutoffs for seeds 17, 29, 43, 59 and 71. First is recall on 61 onset days. The final columns give mean numbers of false alerts.}
+\input{comparison.tex}
+\end{table}
+
+\section{Findings}
+The original ensemble retained the highest eligible validation objective. In the seed-17 replay it detected 87 of 154 positive days with 35 false alerts. The 602 legitimate bulk days accounted for 34 of these alerts. The generator gives legitimate and malicious work overlapping channels and intensities. Lowering sensitivity to all large transfers would also affect true incidents. Of 61 positives with no immediately preceding positive active day, only 17 were detected, versus 70 of 93 continued days. The 44 missed starts comprised 17 mail, 14 file and 13 administrative cases. This definition can join back-to-back incidents.
+
+Across five fits the extended budget changed F1 by $+0.96$ percentage points (paired 95\% interval $[-1.26,3.18]$) and reduced first-day recall by 3.61 points. Peer features increased first-day recall by 5.25 points, with 7.8 more false alerts per run. Combined produced 65.29\% mean F1 on the three new populations versus 65.10\% for the original. The paired difference interval across population means was $[-1.42,1.79]$ points. These descriptive intervals capture only the specified sources of variation. Transfer within a simulator cannot establish workplace performance.
+
+\clearpage
+\noindent\includegraphics[width=.94\linewidth]{comparison.pdf}\par\medskip
+\noindent\includegraphics[width=.94\linewidth]{confusion.pdf}
+\clearpage
+\noindent\includegraphics[width=.94\linewidth]{departments.pdf}
+\end{document}

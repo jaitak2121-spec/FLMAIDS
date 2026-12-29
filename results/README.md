@@ -1,6 +1,8 @@
 # FLMAIDS research results
 
-## Latest comparison · Study 20
+[First-day detection, 900-tree comparison and five client feature files](21_bulk/README.md)
+
+## Matched comparison · Study 20
 
 [Results and figures](../results/20_investigation/README.md) · [Paper PDF](../results/20_investigation/paper.pdf) · [Overleaf ZIP](../results/20_investigation/Overleaf.zip) · [MAIDS comparison](../results/20_investigation/maids.csv) · [Five departments](../synthetic/departments/README.md) · [Three independent replications](../synthetic/replications/README.md)
 
