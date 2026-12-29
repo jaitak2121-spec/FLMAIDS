@@ -1,6 +1,6 @@
 # Demonstration catalog
 
-[Integrated application](15_application/README.md) · [Research report](../docs/paper/REPORT.md) · [900-tree print edition](../docs/blend/FLMAIDS_primary_results.pdf) · [Datasets and schemas](../synthetic/README.md)
+[Latest audit](16_audit/README.md) · [Original application](15_application/README.md) · [Research report](../docs/paper/REPORT.md) · [900-tree print edition](../docs/blend/FLMAIDS_primary_results.pdf) · [Datasets and schemas](../synthetic/README.md)
 
 Start with the application tables and the separate CERT benchmark. The catalog below also includes earlier studies and contributor files for reference. Each folder keeps its own evaluation protocol.
 
@@ -29,6 +29,7 @@ Each arm includes ten runs of 900 exchanges. The plot combines both read holds a
 - [13_two_layer](13_two_layer/README.md)
 - [14_synthetic_clients](14_synthetic_clients/README.md)
 - [15_application](15_application/README.md)
+- [16_audit](16_audit/README.md)
 - [historical](historical/README.md)
 
 ## docs/blend
@@ -58,6 +59,30 @@ Each arm includes ten runs of 900 exchanges. The plot combines both read holds a
 | `temporal` | [CSV](../results/15_application/temporal.csv) |
 | `transport` | [PDF](../results/15_application/transport.pdf) · [PNG](../results/15_application/transport.png) |
 | `validation` | [CSV](../results/15_application/validation.csv) |
+
+## results/16_audit
+
+| Artifact | Files |
+|---|---|
+| `aes` | [CSV](../results/16_audit/aes.csv) |
+| `companion` | [PDF](../results/16_audit/companion.pdf) · [TEX](../results/16_audit/companion.tex) |
+| `convergence` | [CSV](../results/16_audit/convergence.csv) |
+| `curves` | [CSV](../results/16_audit/curves.csv) |
+| `detection-tables` | [TEX](../results/16_audit/detection-tables.tex) |
+| `detection` | [CSV](../results/16_audit/detection.csv) · [PDF](../results/16_audit/detection.pdf) · [PNG](../results/16_audit/detection.png) |
+| `errors` | [CSV](../results/16_audit/errors.csv) |
+| `holds` | [CSV](../results/16_audit/holds.csv) |
+| `policy` | [PDF](../results/16_audit/policy.pdf) · [PNG](../results/16_audit/policy.png) |
+| `profiles` | [CSV](../results/16_audit/profiles.csv) |
+| `replication` | [CSV](../results/16_audit/replication.csv) |
+| `security-tables` | [TEX](../results/16_audit/security-tables.tex) |
+| `security` | [CSV](../results/16_audit/security.csv) |
+| `summary` | [CSV](../results/16_audit/summary.csv) |
+| `table_iv` | [CSV](../results/16_audit/table_iv.csv) |
+| `tables` | [TEX](../results/16_audit/tables.tex) |
+| `temporal` | [CSV](../results/16_audit/temporal.csv) |
+| `transport` | [PDF](../results/16_audit/transport.pdf) · [PNG](../results/16_audit/transport.png) |
+| `validation` | [CSV](../results/16_audit/validation.csv) |
 
 ## synthetic/departments
 

@@ -1,0 +1,61 @@
+{
+  "FedXgbBagging": [
+    0,
+    5
+  ],
+  "FedXgbCyclic": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "security_method": "FedXgbBagging",
+  "grid": [
+    [
+      "core",
+      5,
+      5,
+      0.4,
+      1
+    ],
+    [
+      "relative",
+      4,
+      5,
+      0.25,
+      1
+    ],
+    [
+      "relative",
+      5,
+      15,
+      0.25,
+      1
+    ],
+    [
+      "relative",
+      4,
+      2,
+      0.4,
+      2
+    ],
+    [
+      "relative",
+      3,
+      10,
+      0.2,
+      2
+    ],
+    [
+      "core",
+      4,
+      10,
+      0.2,
+      2
+    ]
+  ],
+  "prefix": {
+    "FedXgbBagging": "history_",
+    "FedXgbCyclic": "history_"
+  }
+}

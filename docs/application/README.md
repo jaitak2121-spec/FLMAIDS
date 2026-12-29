@@ -1,6 +1,6 @@
 # Application demonstration and experimental methods
 
-[Results](../../results/15_application/README.md) · [Paper corrections](AUDIT.md) · [Source](../../src/application/demo.py)
+[Latest results](../../results/16_audit/README.md) · [Original results](../../results/15_application/README.md) · [Paper corrections](CORRECTIONS.md) · [Source](../../src/application/demo.py)
 
 ## Start here
 
@@ -10,10 +10,12 @@ Use the repository root on Apple Silicon macOS with Python 3.11, Xcode command l
 brew install openssl@3 libomp
 python3.11 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-bash scripts/demo.sh
+FLMAIDS_OUTPUT=results/16_audit bash scripts/demo.sh
 ```
 
-The terminal is the live interface. Watch the five training counts, component progress, synthetic user scores, decision examples and verified delivery totals. Seed 17 should return 201 raw alerts including 83 of 154 malicious days, 21,822 true negatives, five full handshakes and 15 verified resumptions on the tested environment. The demo returns a nonzero exit on a model, prediction or validation cutoff mismatch. Machine or library changes can cause byte-level differences. Investigate those differences before accepting new digests.
+The terminal is the live interface. Watch the five training counts, component progress, synthetic user scores, decision examples and verified delivery totals. The history-enhanced run at seed 17 returned **168 alerts, 99 true positives, 21,871 true negatives and 2,499 blocked days**. Of these, 2,328 were below the daily deny tier. Five full handshakes and 15 verified resumptions delivered 23.56 MB. See the [feature audit and error breakdown](../../results/16_audit/README.md). Run `bash scripts/reproduce_audit.sh` for a new isolated study.
+
+For the original application, run `bash scripts/demo.sh` with FLMAIDS_OUTPUT unset. Seed 17 should return 201 raw alerts including 83 of 154 malicious days, 21,822 true negatives, five full handshakes and 15 verified resumptions on the tested environment. The demo returns a nonzero exit on a model, prediction or validation cutoff mismatch. Machine or library changes can cause byte-level differences. Investigate those differences before accepting new digests.
 
 ## What executes
 
@@ -24,7 +26,7 @@ The terminal is the live interface. Watch the five training counts, component pr
 5. Each employee-day supplies one local 4 KiB resource decision. Below 20 allow, from 20 monitor, from 45 hold for step-up, and from 70 revoke and deny. No automatic MFA success. Tier 3 rotates the adaptive key cache and withholds data. Tier 4 records a local revocation and computes an HMAC token. Revoked accounts remain blocked for the replay. There is no recovery operator, external identity provider, delivered SOC notification or evidence of memory zeroization. These are simulated behavioral decisions for assumed eligible users. Real permissions must be checked separately.
 6. The default gate protects permitted resources with AES-256-GCM and a fresh per-run key. The adaptive control uses the contributor engine's cached AES-128-GCM at tier 1 and HKDF-derived AES-256-GCM at tier 2. No protected data is delivered on a challenge or denial. The employee workflow has no dependency on the older synthetic request or communication datasets.
 
-## Model selection
+## Original model selection
 
 The [fixed grid](../../results/15_application/lock.json) lists feature family, maximum depth, positive weight, nominal rate and trees per visit. Each strategy has the same six 120-tree fits and two within-family probability averages per screening seed (211 and 223). The core uses the 48 existing causal inputs. Relative features add 16 residuals normalized by the square root of one plus the prior mean, five off-hours fractions, attachments per message and log bytes per message. Ratios use one plus the message or event count. Bagging divides shrinkage by the five contributors. Both methods use histogram trees, 90% row and column sampling, regularization 1 and base probability 0.5.
 
@@ -42,9 +44,9 @@ The seven modes share the optimized Bagging payloads for seeds 17, 29 and 43 in 
 
 FL seconds include local fitting, exchanges, aggregation and redistribution. Total seconds include local data loading, TLS contexts, FL, validation, inference and access processing, excluding startup, PKI generation and post-run comparison. TLS wire volume counts server BIO reads and writes, including framing and acknowledgements, excluding IP/TCP. Handshake time is the slower endpoint per connection. CPU measurements sum SSL read and write calls across both peers. A separate AES trial times raw encryption and decryption on the two final model components, with one warmup and 20 timed operations per component and seed. Neither timing should be subtracted from the other.
 
-A material limitation is the 2,978 denied employee-days on average across the three security seeds. A single false alarm can propagate through the persistent hold. These are not 2,978 independent malicious detections. Use the system for demonstration and analyst review only.
+In the original study a material limitation is the 2,978 denied employee-days on average across the three security seeds. A single false alarm can propagate through the persistent hold. These are not 2,978 independent malicious detections. Use the system for demonstration and analyst review only.
 
-## Repeat without overwriting published runs
+## Repeat the original study without overwriting published runs
 
 ```bash
 bash scripts/reproduce_application.sh
@@ -53,6 +55,6 @@ bash scripts/reproduce_application.sh
 
 The first command creates an ignored output directory, selects on validation, evaluates both strategies and controls, verifies the temporal replay and runs the security comparison. It prints the path. For public figures alone use `python -m src.application.report` with the study environment. The original contributor test suites run in their own directories. The hybrid prototype requires an isolated pqcrypto 1.0.0 installation. No test requires enabling 0-RTT.
 
-## Verification record
+## Original verification record
 
 A second execution from validation selection through the complete security comparison reproduced every validation row, locked choice, model digest, test score, curve point, risk count and policy decision digest. The classical control differed by 5–16 bytes per run with fresh credentials. The other six modes reproduced their wire totals. Runtime and CPU timing varied. The [application tests](../../tests/test_application.py) check local labels, prefix stability, validation selection, confusion counts, delivered artifacts and rejection of incorrect frame digests. The [security suite](../../tests/security/test_team.py) also checks expired tickets, key rotation and duplicate messages. These tests do not establish production readiness.

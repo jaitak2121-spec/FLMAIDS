@@ -1,0 +1,33 @@
+\documentclass[10pt,conference,onecolumn]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setlength{\textfloatsep}{7pt}
+\setlength{\intextsep}{7pt}
+\begin{document}
+\title{FLMAIDS: Independent Department Simulation}
+\author{Experimental supplement}
+\maketitle
+The 2025 simulation covers 506 employees. January through August supplied training data and September through October supplied validation data. November through December contained 154 malicious and 21,940 benign days. These dates were used in earlier research. Each method kept its original components, tree budget and per-seed validation procedure. No CERT records entered this simulation.
+\begin{figure*}[!h]
+\centering
+\includegraphics[width=.72\textwidth]{detection.pdf}
+\caption{Independent synthetic departments. Lines represent five model seeds. Legends report mean full-domain trapezoidal areas. Each validation point averages the available component predictions, then averages areas over seeds. Bagging uses 36 parallel rounds and Cyclic uses 360 sequential steps. Bars use validation F1 cutoffs for 57 copy, 43 send and 54 administration days.}
+\end{figure*}
+\input{detection-tables.tex}
+\clearpage
+\section*{Delivery and employee access}
+
+The additional features reduced false alerts but lowered Bagging recall on first positive days from 50.16\% to 34.43\%. A revoked account remains blocked through the replay. Benign days under a hold are a burden estimate, since the generator does not label resource entitlement. Deployment would require an independently verified recovery process.
+\input{security-tables.tex}
+\begin{figure*}[!h]
+\centering
+\includegraphics[width=.93\textwidth]{transport.pdf}
+\caption{Authenticated loopback delivery of the history-enhanced Bagging ensemble. Means and sample standard deviations cover three runs per mode. Full handshake bars exclude resumed connections. Only Fresh and PSK isolate ticket reuse under matched hybrid reconnect schedules.}
+\end{figure*}
+\begin{figure*}[!h]
+\centering
+\includegraphics[width=.85\textwidth]{policy.pdf}
+\caption{Left, daily risk tiers before revocation carryover, five seeds. Right, mean and sample standard deviation of local decision time with the same PSK schedule, three seeds. Denials and simulated challenges withhold the payload.}
+\end{figure*}
+\end{document}

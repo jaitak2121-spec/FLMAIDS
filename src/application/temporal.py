@@ -30,7 +30,7 @@ def run():
     timings = []
     for method in [BAG, CYC]:
         ids = lock[method]
-        nodes = clients(GRID[ids[0]][0], True)
+        nodes = clients(lock.get("prefix", {}).get(method, "") + GRID[ids[0]][0], True)
         users = pd.concat([n.events.user for n in nodes], ignore_index=True)
         for seed in SEEDS:
             models = [train(nodes, method, i, seed)[0] for i in ids]

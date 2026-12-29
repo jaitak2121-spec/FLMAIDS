@@ -1,0 +1,351 @@
+study,method,metric,n,mean,sample_sd
+Original,FedXgbBagging,cut,5,0.5657304048538208,0.05825978938516736
+Original,FedXgbBagging,infer_ms,5,37.645975199120585,1.3333955852325694
+Original,FedXgbBagging,train_s,5,1.051536850001139,0.04445304664996487
+Original,FedXgbBagging,upload_bytes,5,598891.2,2528.649283708597
+Original,FedXgbBagging,download_bytes,5,20396510.0,131067.90530103089
+Original,FedXgbBagging,model_bytes,5,452876.2,2528.649283708597
+Original,FedXgbBagging,steps,5,36.0,0.0
+Original,FedXgbBagging,tn,5,21840.2,24.38647165950827
+Original,FedXgbBagging,fp,5,99.8,24.38647165950827
+Original,FedXgbBagging,fn,5,68.8,3.271085446759225
+Original,FedXgbBagging,tp,5,85.2,3.271085446759225
+Original,FedXgbBagging,accuracy,5,0.9923689689508464,0.0010314182501040788
+Original,FedXgbBagging,balanced_accuracy,5,0.7743489919378707,0.01033108091606174
+Original,FedXgbBagging,precision,5,0.4669516833801571,0.05879151369145421
+Original,FedXgbBagging,recall,5,0.5532467532467533,0.021240814589345642
+Original,FedXgbBagging,f1,5,0.5043703233034335,0.03163402704594214
+Original,FedXgbBagging,fpr,5,0.004548769371011851,0.001111507368254707
+Original,FedXgbBagging,average_precision,5,0.45488853295847076,0.013334119933581003
+Original,FedXgbBagging,pr_auc,5,0.45218492141152,0.013295818996724731
+Original,FedXgbBagging,roc_auc,5,0.9640888373249357,0.003946178558746155
+Original,FedXgbCyclic,cut,5,0.5269146800041199,0.048599741198567824
+Original,FedXgbCyclic,infer_ms,5,70.23097479977878,0.5193267965831208
+Original,FedXgbCyclic,train_s,5,4.563490416800778,0.11412310075593206
+Original,FedXgbCyclic,upload_bytes,5,37377983.0,198454.6825159336
+Original,FedXgbCyclic,download_bytes,5,36609673.6,195409.4810437815
+Original,FedXgbCyclic,model_bytes,5,768309.4,3436.746542880345
+Original,FedXgbCyclic,steps,5,360.0,0.0
+Original,FedXgbCyclic,tn,5,21834.2,42.39929244692651
+Original,FedXgbCyclic,fp,5,105.8,42.39929244692652
+Original,FedXgbCyclic,fn,5,72.4,8.648699324175862
+Original,FedXgbCyclic,tp,5,81.6,8.648699324175862
+Original,FedXgbCyclic,accuracy,5,0.9919344618448447,0.001557536305622445
+Original,FedXgbCyclic,balanced_accuracy,5,0.7625239436953202,0.02717540100322464
+Original,FedXgbCyclic,precision,5,0.4483691297931047,0.06376287850080092
+Original,FedXgbCyclic,recall,5,0.5298701298701298,0.056160385221921204
+Original,FedXgbCyclic,f1,5,0.48042038885547944,0.02613220292054956
+Original,FedXgbCyclic,fpr,5,0.004822242479489517,0.0019325110504524394
+Original,FedXgbCyclic,average_precision,5,0.4403792035371115,0.020333075508757483
+Original,FedXgbCyclic,pr_auc,5,0.4382374512611412,0.020300807890908996
+Original,FedXgbCyclic,roc_auc,5,0.9473043956954623,0.010412907469185084
+History,FedXgbBagging,cut,5,0.6028334856033325,0.09136447944411433
+History,FedXgbBagging,infer_ms,5,38.357199798338115,0.4459343042656508
+History,FedXgbBagging,train_s,5,1.2347318914020433,0.018749425459488555
+History,FedXgbBagging,upload_bytes,5,593464.8,2176.318726657472
+History,FedXgbBagging,download_bytes,5,20365978.0,102387.54377364465
+History,FedXgbBagging,model_bytes,5,447449.8,2176.318726657472
+History,FedXgbBagging,steps,5,36.0,0.0
+History,FedXgbBagging,tn,5,21892.8,15.770225109363532
+History,FedXgbBagging,fp,5,47.2,15.770225109363533
+History,FedXgbBagging,fn,5,66.2,8.700574693662482
+History,FedXgbBagging,tp,5,87.8,8.700574693662482
+History,FedXgbBagging,accuracy,5,0.9948673848103559,0.00032888389833592163
+History,FedXgbBagging,balanced_accuracy,5,0.7839892741715895,0.02789296537523332
+History,FedXgbBagging,precision,5,0.6581697058738801,0.05419743534078134
+History,FedXgbBagging,recall,5,0.5701298701298702,0.05649723827053564
+History,FedXgbBagging,f1,5,0.6070169752442094,0.010539669923827986
+History,FedXgbBagging,fpr,5,0.0021513217866909753,0.000718788747008365
+History,FedXgbBagging,average_precision,5,0.6487850068377249,0.009761696855822339
+History,FedXgbBagging,pr_auc,5,0.647969383879856,0.009819769503895603
+History,FedXgbBagging,roc_auc,5,0.9780147154577419,0.0016822975058623307
+History,FedXgbCyclic,cut,5,0.4741428554058075,0.06739770624037046
+History,FedXgbCyclic,infer_ms,5,72.42034160299227,0.2796256856072321
+History,FedXgbCyclic,train_s,5,5.5865477749874115,0.014690238309019221
+History,FedXgbCyclic,upload_bytes,5,36264200.4,299475.05514950654
+History,FedXgbCyclic,download_bytes,5,35520290.4,294813.6803564244
+History,FedXgbCyclic,model_bytes,5,743910.0,4753.741736779565
+History,FedXgbCyclic,steps,5,360.0,0.0
+History,FedXgbCyclic,tn,5,21878.4,19.957454747537323
+History,FedXgbCyclic,fp,5,61.6,19.95745474753732
+History,FedXgbCyclic,fn,5,59.8,6.906518659932802
+History,FedXgbCyclic,tp,5,94.2,6.906518659932802
+History,FedXgbCyclic,accuracy,5,0.9945052955553544,0.0007295334736474367
+History,FedXgbCyclic,balanced_accuracy,5,0.8044403272206372,0.02211910290946573
+History,FedXgbCyclic,precision,5,0.6129809809969105,0.06821186288296965
+History,FedXgbCyclic,recall,5,0.6116883116883118,0.044847523765797453
+History,FedXgbCyclic,f1,5,0.608932259049692,0.02928423769342516
+History,FedXgbCyclic,fpr,5,0.002807657247037375,0.0009096378645185653
+History,FedXgbCyclic,average_precision,5,0.6329870004036227,0.006021554851360994
+History,FedXgbCyclic,pr_auc,5,0.6321477199634142,0.00604714604452344
+History,FedXgbCyclic,roc_auc,5,0.9672118173531118,0.0038269414157021155
+History EWMA,FedXgbBagging,raw_cut,5,0.6028334856033325,0.09136447944411433
+History EWMA,FedXgbBagging,policy_cut,5,0.7,0.0
+History EWMA,FedXgbBagging,tn,5,21890.4,16.14930339054908
+History EWMA,FedXgbBagging,fp,5,49.6,16.14930339054908
+History EWMA,FedXgbBagging,fn,5,66.2,8.700574693662482
+History EWMA,FedXgbBagging,tp,5,87.8,8.700574693662482
+History EWMA,FedXgbBagging,accuracy,5,0.9947587580338553,0.0003438060833680174
+History EWMA,FedXgbBagging,balanced_accuracy,5,0.7839345795498941,0.027883526710822174
+History EWMA,FedXgbBagging,precision,5,0.646620941067402,0.05291421074282875
+History EWMA,FedXgbBagging,recall,5,0.5701298701298702,0.05649723827053564
+History EWMA,FedXgbBagging,f1,5,0.6020356456635525,0.00984044687402635
+History EWMA,FedXgbBagging,fpr,5,0.0022607110300820418,0.0007360666996603955
+History EWMA,FedXgbBagging,average_precision,5,0.6438889673302326,0.012086429233071903
+History EWMA,FedXgbBagging,pr_auc,5,0.6430793511920854,0.012144071382710677
+History EWMA,FedXgbBagging,roc_auc,5,0.970565355337461,0.0019595801788310904
+History EWMA,FedXgbBagging,benign_t1,5,21525.4,57.00701711193105
+History EWMA,FedXgbBagging,malicious_t1,5,23.8,2.6832815729997477
+History EWMA,FedXgbBagging,benign_t2,5,294.6,33.35865704730933
+History EWMA,FedXgbBagging,malicious_t2,5,23.6,4.979959839195493
+History EWMA,FedXgbBagging,benign_t3,5,70.4,9.423375191511797
+History EWMA,FedXgbBagging,malicious_t3,5,18.8,4.919349550499538
+History EWMA,FedXgbBagging,benign_t4,5,49.6,16.14930339054908
+History EWMA,FedXgbBagging,malicious_t4,5,87.8,8.700574693662482
+History EWMA,FedXgbCyclic,raw_cut,5,0.4741428554058075,0.06739770624037046
+History EWMA,FedXgbCyclic,policy_cut,5,0.7,0.0
+History EWMA,FedXgbCyclic,tn,5,21876.2,20.945166506857852
+History EWMA,FedXgbCyclic,fp,5,63.8,20.945166506857852
+History EWMA,FedXgbCyclic,fn,5,59.2,6.723094525588643
+History EWMA,FedXgbCyclic,tp,5,94.8,6.723094525588643
+History EWMA,FedXgbCyclic,accuracy,5,0.9944328777043541,0.0007553326363844775
+History EWMA,FedXgbCyclic,balanced_accuracy,5,0.8063382424321348,0.02148258688896304
+History EWMA,FedXgbCyclic,precision,5,0.606575118952749,0.06946928079923054
+History EWMA,FedXgbCyclic,recall,5,0.6155844155844157,0.043656457958367825
+History EWMA,FedXgbCyclic,f1,5,0.6074807963463195,0.027897758724676563
+History EWMA,FedXgbCyclic,fpr,5,0.002907930720145852,0.0009546566320354536
+History EWMA,FedXgbCyclic,average_precision,5,0.6263910577434719,0.005897250138704338
+History EWMA,FedXgbCyclic,pr_auc,5,0.6255694023725714,0.005919616915544745
+History EWMA,FedXgbCyclic,roc_auc,5,0.9577154932578816,0.0047228152156663615
+History EWMA,FedXgbCyclic,benign_t1,5,21436.6,78.75468240047698
+History EWMA,FedXgbCyclic,malicious_t1,5,28.6,2.0736441353327724
+History EWMA,FedXgbCyclic,benign_t2,5,362.4,56.09188889670234
+History EWMA,FedXgbCyclic,malicious_t2,5,16.6,3.7815340802378077
+History EWMA,FedXgbCyclic,benign_t3,5,77.2,6.648308055437864
+History EWMA,FedXgbCyclic,malicious_t3,5,14.0,4.242640687119285
+History EWMA,FedXgbCyclic,benign_t4,5,63.8,20.945166506857852
+History EWMA,FedXgbCyclic,malicious_t4,5,94.8,6.723094525588643
+Replication history,FedXgbBagging,population,5,20260702.0,0.0
+Replication history,FedXgbBagging,cut,5,0.6028334856033325,0.09136447944411433
+Replication history,FedXgbBagging,tn,5,21939.6,15.192103211866355
+Replication history,FedXgbBagging,fp,5,43.4,15.192103211866355
+Replication history,FedXgbBagging,fn,5,74.0,8.54400374531753
+Replication history,FedXgbBagging,tp,5,85.0,8.54400374531753
+Replication history,FedXgbBagging,accuracy,5,0.9946978592719719,0.00037732090279476776
+Replication history,FedXgbBagging,balanced_accuracy,5,0.7663084710684098,0.026556894124081954
+Replication history,FedXgbBagging,precision,5,0.6701491611354715,0.0578775335669567
+Replication history,FedXgbBagging,recall,5,0.5345911949685533,0.053735872612059934
+Replication history,FedXgbBagging,f1,5,0.5908574652658649,0.019505476955370745
+Replication history,FedXgbBagging,fpr,5,0.0019742528317336122,0.0006910841655764162
+Replication history,FedXgbBagging,average_precision,5,0.6338621908177571,0.00987723399277519
+Replication history,FedXgbBagging,pr_auc,5,0.6330003497119424,0.00987272704076964
+Replication history,FedXgbBagging,roc_auc,5,0.9762894540864482,0.0013671300425079555
+Replication history,FedXgbCyclic,population,5,20260702.0,0.0
+Replication history,FedXgbCyclic,cut,5,0.4741428554058075,0.06739770624037046
+Replication history,FedXgbCyclic,tn,5,21932.2,15.91225942473287
+Replication history,FedXgbCyclic,fp,5,50.8,15.91225942473287
+Replication history,FedXgbCyclic,fn,5,68.4,9.889388252060893
+Replication history,FedXgbCyclic,tp,5,90.6,9.889388252060893
+Replication history,FedXgbCyclic,accuracy,5,0.9946165658025471,0.00028812461218927964
+Replication history,FedXgbCyclic,balanced_accuracy,5,0.7837502220841319,0.030741931364860902
+Replication history,FedXgbCyclic,precision,5,0.6482153892110245,0.05174177643519331
+Replication history,FedXgbCyclic,recall,5,0.569811320754717,0.06219741039032006
+Replication history,FedXgbCyclic,f1,5,0.602205255035601,0.01594643090866352
+Replication history,FedXgbCyclic,fpr,5,0.0023108765864531685,0.0007238438531925975
+Replication history,FedXgbCyclic,average_precision,5,0.6294678118120546,0.013843606315095295
+Replication history,FedXgbCyclic,pr_auc,5,0.628728361058503,0.013875174905036532
+Replication history,FedXgbCyclic,roc_auc,5,0.9716270748952092,0.0031242886222084907
+Replication original,FedXgbBagging,population,5,20260702.0,0.0
+Replication original,FedXgbBagging,cut,5,0.5657304048538208,0.05825978938516736
+Replication original,FedXgbBagging,tn,5,21896.8,19.84187491140895
+Replication original,FedXgbBagging,fp,5,86.2,19.84187491140895
+Replication original,FedXgbBagging,fn,5,77.8,8.467585252006618
+Replication original,FedXgbBagging,tp,5,81.2,8.467585252006618
+Replication original,FedXgbBagging,accuracy,5,0.9925932616746455,0.0005522093424549454
+Replication original,FedXgbBagging,balanced_accuracy,5,0.7533853060269271,0.0262038074109503
+Replication original,FedXgbBagging,precision,5,0.4893420525952302,0.03428893132683683
+Replication original,FedXgbBagging,recall,5,0.5106918238993711,0.05325525315727432
+Replication original,FedXgbBagging,f1,5,0.4970406324130625,0.01393059886543182
+Replication original,FedXgbBagging,fpr,5,0.00392121184551699,0.0009026008693721945
+Replication original,FedXgbBagging,average_precision,5,0.4815203618134333,0.011437853342279569
+Replication original,FedXgbBagging,pr_auc,5,0.47991863348975083,0.011483819578979324
+Replication original,FedXgbBagging,roc_auc,5,0.9549557019045878,0.004136664461592396
+Replication original,FedXgbCyclic,population,5,20260702.0,0.0
+Replication original,FedXgbCyclic,cut,5,0.5269146800041199,0.048599741198567824
+Replication original,FedXgbCyclic,tn,5,21902.6,31.341665558805264
+Replication original,FedXgbCyclic,fp,5,80.4,31.341665558805264
+Replication original,FedXgbCyclic,fn,5,85.6,4.219004621945797
+Replication original,FedXgbCyclic,tp,5,73.4,4.219004621945797
+Replication original,FedXgbCyclic,accuracy,5,0.992502935597507,0.0013412738149144216
+Replication original,FedXgbCyclic,balanced_accuracy,5,0.7289889242602273,0.012964668326838008
+Replication original,FedXgbCyclic,precision,5,0.4903368155873723,0.0812964904993201
+Replication original,FedXgbCyclic,recall,5,0.46163522012578617,0.02653462026381004
+Replication original,FedXgbCyclic,f1,5,0.4720865921706503,0.04062418605167023
+Replication original,FedXgbCyclic,fpr,5,0.003657371605331392,0.0014257228566985972
+Replication original,FedXgbCyclic,average_precision,5,0.43760442125576027,0.024922045066781414
+Replication original,FedXgbCyclic,pr_auc,5,0.4361619083657821,0.024908859185834586
+Replication original,FedXgbCyclic,roc_auc,5,0.9345954292296191,0.018126282474039256
+Security,adaptive,fl_s,3,1.3160154446619952,0.006740577939480602
+Security,adaptive,total_s,3,1.7055565420014318,0.012039045502438056
+Security,adaptive,full,3,5.0,0.0
+Security,adaptive,resumed,3,185.0,0.0
+Security,adaptive,full_ms,3,2.94937779835891,0.10900803538064373
+Security,adaptive,resumed_ms,3,0.7379975762723752,0.012786503537987012
+Security,adaptive,write_cpu_ms,3,16.416819333333333,0.10326282199481684
+Security,adaptive,read_cpu_ms,3,28.751966999999997,0.7715123194862143
+Security,adaptive,wire_bytes,3,26076061.666666668,74759.78764906527
+Security,adaptive,payload_bytes,3,23174281.666666668,74650.1675104171
+Security,adaptive,overhead_bytes,3,2901780.0,110.0
+Security,adaptive,access_us,3,6.8804181377498255,0.15290069589071703
+Security,adaptive,policy_s,3,0.15201595833544465,0.003378187975009506
+Security,adaptive,tier1,3,21526.0,57.29746940310715
+Security,adaptive,tier2,3,330.3333333333333,28.571547618799606
+Security,adaptive,tier3,3,94.33333333333333,2.3094010767585034
+Security,adaptive,tier4,3,143.33333333333334,27.501515109777742
+Security,adaptive,decision1,3,19729.333333333332,429.41394170815335
+Security,adaptive,decision2,3,192.66666666666666,15.53490693030806
+Security,adaptive,decision3,3,69.33333333333333,1.5275252316519468
+Security,adaptive,decision4,3,2102.6666666666665,420.835280523548
+Security,classical,fl_s,3,1.3089000833376,0.010388286265062408
+Security,classical,total_s,3,1.6173700696672313,0.010432877655298633
+Security,classical,full,3,5.0,0.0
+Security,classical,resumed,3,185.0,0.0
+Security,classical,full_ms,3,1.1968556655726086,0.05039148849844462
+Security,classical,resumed_ms,3,0.5874486306843743,0.011818151291648635
+Security,classical,write_cpu_ms,3,16.514436999999997,0.1504941524844069
+Security,classical,read_cpu_ms,3,28.394288666666668,0.37476992606175497
+Security,classical,wire_bytes,3,23590646.333333332,74759.83555582057
+Security,classical,payload_bytes,3,23174281.666666668,74650.1675104171
+Security,classical,overhead_bytes,3,416364.6666666667,110.00151514108038
+Security,classical,access_us,3,3.4710907183544077,0.05835254521959281
+Security,classical,policy_s,3,0.07669027833132229,0.0012892411340816837
+Security,classical,tier1,3,21526.0,57.29746940310715
+Security,classical,tier2,3,330.3333333333333,28.571547618799606
+Security,classical,tier3,3,94.33333333333333,2.3094010767585034
+Security,classical,tier4,3,143.33333333333334,27.501515109777742
+Security,classical,decision1,3,19729.333333333332,429.41394170815335
+Security,classical,decision2,3,192.66666666666666,15.53490693030806
+Security,classical,decision3,3,69.33333333333333,1.5275252316519468
+Security,classical,decision4,3,2102.6666666666665,420.835280523548
+Security,fresh,fl_s,3,1.3905221943326371,0.011737192470496588
+Security,fresh,total_s,3,1.7023686253329895,0.010565315346293057
+Security,fresh,full,3,190.0,0.0
+Security,fresh,resumed,3,0.0,0.0
+Security,fresh,full_ms,3,2.6211060628268394,0.011342427434485847
+Security,fresh,write_cpu_ms,3,18.120222000000002,0.4229967520773658
+Security,fresh,read_cpu_ms,3,27.134131333333332,0.9063738570900708
+Security,fresh,wire_bytes,3,29238171.666666668,74759.78764906527
+Security,fresh,payload_bytes,3,23174281.666666668,74650.1675104171
+Security,fresh,overhead_bytes,3,6063890.0,110.0
+Security,fresh,access_us,3,3.4849644851774895,0.025094129665624826
+Security,fresh,policy_s,3,0.07699680533551145,0.0005544297008323158
+Security,fresh,tier1,3,21526.0,57.29746940310715
+Security,fresh,tier2,3,330.3333333333333,28.571547618799606
+Security,fresh,tier3,3,94.33333333333333,2.3094010767585034
+Security,fresh,tier4,3,143.33333333333334,27.501515109777742
+Security,fresh,decision1,3,19729.333333333332,429.41394170815335
+Security,fresh,decision2,3,192.66666666666666,15.53490693030806
+Security,fresh,decision3,3,69.33333333333333,1.5275252316519468
+Security,fresh,decision4,3,2102.6666666666665,420.835280523548
+Security,lattice,fl_s,3,1.3650086250030047,0.011417634502257534
+Security,lattice,total_s,3,1.674676027672831,0.012024620864307079
+Security,lattice,full,3,190.0,0.0
+Security,lattice,resumed,3,0.0,0.0
+Security,lattice,full_ms,3,2.5258592824173864,0.0865184500556184
+Security,lattice,write_cpu_ms,3,18.56212233333333,0.46698759667076095
+Security,lattice,read_cpu_ms,3,27.841979,0.25755564772103123
+Security,lattice,wire_bytes,3,29226011.666666668,74759.78764906527
+Security,lattice,payload_bytes,3,23174281.666666668,74650.1675104171
+Security,lattice,overhead_bytes,3,6051730.0,110.0
+Security,lattice,access_us,3,3.3922658641198353,0.04568528673226092
+Security,lattice,policy_s,3,0.07494872200186364,0.0010093707250625706
+Security,lattice,tier1,3,21526.0,57.29746940310715
+Security,lattice,tier2,3,330.3333333333333,28.571547618799606
+Security,lattice,tier3,3,94.33333333333333,2.3094010767585034
+Security,lattice,tier4,3,143.33333333333334,27.501515109777742
+Security,lattice,decision1,3,19729.333333333332,429.41394170815335
+Security,lattice,decision2,3,192.66666666666666,15.53490693030806
+Security,lattice,decision3,3,69.33333333333333,1.5275252316519468
+Security,lattice,decision4,3,2102.6666666666665,420.835280523548
+Security,persistent,fl_s,3,1.270520333336511,0.00813122662703316
+Security,persistent,total_s,3,1.618362471999717,0.04196138192977088
+Security,persistent,full,3,5.0,0.0
+Security,persistent,resumed,3,0.0,0.0
+Security,persistent,full_ms,3,2.904108266617792,0.20938352175827857
+Security,persistent,write_cpu_ms,3,16.560083333333335,0.20595776415889894
+Security,persistent,read_cpu_ms,3,27.354769333333333,0.4035000381726544
+Security,persistent,wire_bytes,3,23390876.666666668,74759.78764906527
+Security,persistent,payload_bytes,3,23174281.666666668,74650.1675104171
+Security,persistent,overhead_bytes,3,216595.0,110.0
+Security,persistent,access_us,3,3.436189312617671,0.030636095500264388
+Security,persistent,policy_s,3,0.07591916667297482,0.0006768738939828412
+Security,persistent,tier1,3,21526.0,57.29746940310715
+Security,persistent,tier2,3,330.3333333333333,28.571547618799606
+Security,persistent,tier3,3,94.33333333333333,2.3094010767585034
+Security,persistent,tier4,3,143.33333333333334,27.501515109777742
+Security,persistent,decision1,3,19729.333333333332,429.41394170815335
+Security,persistent,decision2,3,192.66666666666666,15.53490693030806
+Security,persistent,decision3,3,69.33333333333333,1.5275252316519468
+Security,persistent,decision4,3,2102.6666666666665,420.835280523548
+Security,psk,fl_s,3,1.3178930969976743,0.008680286255037105
+Security,psk,total_s,3,1.6330433056670397,0.013740566107246516
+Security,psk,full,3,5.0,0.0
+Security,psk,resumed,3,185.0,0.0
+Security,psk,full_ms,3,2.654511134217804,0.06312534667640102
+Security,psk,resumed_ms,3,0.7420220900261943,0.008607640846370097
+Security,psk,write_cpu_ms,3,16.526610666666667,0.06469057910030886
+Security,psk,read_cpu_ms,3,28.853719,0.4627156947068041
+Security,psk,wire_bytes,3,26076061.666666668,74759.78764906527
+Security,psk,payload_bytes,3,23174281.666666668,74650.1675104171
+Security,psk,overhead_bytes,3,2901780.0,110.0
+Security,psk,access_us,3,3.4637942128176817,0.04879890406598557
+Security,psk,policy_s,3,0.07652906933799386,0.001078162986433884
+Security,psk,tier1,3,21526.0,57.29746940310715
+Security,psk,tier2,3,330.3333333333333,28.571547618799606
+Security,psk,tier3,3,94.33333333333333,2.3094010767585034
+Security,psk,tier4,3,143.33333333333334,27.501515109777742
+Security,psk,decision1,3,19729.333333333332,429.41394170815335
+Security,psk,decision2,3,192.66666666666666,15.53490693030806
+Security,psk,decision3,3,69.33333333333333,1.5275252316519468
+Security,psk,decision4,3,2102.6666666666665,420.835280523548
+Security,recovery,fl_s,3,1.317637597671516,0.053479929919307286
+Security,recovery,total_s,3,1.6324760833376786,0.056798542439098286
+Security,recovery,full,3,5.0,0.0
+Security,recovery,resumed,3,15.0,0.0
+Security,recovery,full_ms,3,2.458916733545872,0.14645627382901688
+Security,recovery,resumed_ms,3,0.9032786662121199,0.12151257798041083
+Security,recovery,write_cpu_ms,3,17.403023,0.4494343468260973
+Security,recovery,read_cpu_ms,3,27.435949666666662,0.6750281221055404
+Security,recovery,wire_bytes,3,23635201.666666668,74759.78764906527
+Security,recovery,payload_bytes,3,23174281.666666668,74650.1675104171
+Security,recovery,overhead_bytes,3,460920.0,110.0
+Security,recovery,access_us,3,3.4930964215199953,0.17848715906620388
+Security,recovery,policy_s,3,0.07717647233706278,0.003943495292408707
+Security,recovery,tier1,3,21526.0,57.29746940310715
+Security,recovery,tier2,3,330.3333333333333,28.571547618799606
+Security,recovery,tier3,3,94.33333333333333,2.3094010767585034
+Security,recovery,tier4,3,143.33333333333334,27.501515109777742
+Security,recovery,decision1,3,19729.333333333332,429.41394170815335
+Security,recovery,decision2,3,192.66666666666666,15.53490693030806
+Security,recovery,decision3,3,69.33333333333333,1.5275252316519468
+Security,recovery,decision4,3,2102.6666666666665,420.835280523548
+Holds,history,accounts,5,85.6,16.10279478848315
+Holds,history,first_benign,5,42.0,13.019216566291536
+Holds,history,direct,5,137.4,24.805241381611264
+Holds,history,denied,5,2059.2,354.4491500906724
+Holds,history,benign_direct,5,49.6,16.14930339054908
+Holds,history,benign_carried,5,1906.6,332.4286389587997
+Holds,history,benign_denied,5,1956.2,348.22291710914146
+Holds,history,carried_after_benign,5,900.2,248.4163843227737
+Holds,history,malicious_denied,5,103.0,6.363961030678928
+Holds,history,max_benign_days,5,50.2,1.0954451150103321
+Holds,original,accounts,5,118.4,17.271363582531635
+Holds,original,first_benign,5,77.4,17.271363582531635
+Holds,original,direct,5,187.0,26.296387584609413
+Holds,original,denied,5,2847.6,449.0120265649908
+Holds,original,benign_direct,5,101.8,24.38647165950827
+Holds,original,benign_carried,5,2641.4,423.4551924348077
+Holds,original,benign_denied,5,2743.2,447.6038427002163
+Holds,original,carried_after_benign,5,1758.0,411.5276418419545
+Holds,original,malicious_denied,5,104.4,4.098780306383839
+Holds,original,max_benign_days,5,50.2,0.8366600265340756

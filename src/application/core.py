@@ -57,6 +57,9 @@ GRID = [
 
 
 def matrix(f, kind):
+    if kind.startswith("history_"):
+        extra = history(f)
+        return np.column_stack([matrix(f, kind[8:]), extra]).astype("f")
     base = features(f)
     if kind == "core":
         return base
@@ -204,3 +207,34 @@ def metrics(y, p, cut):
     return dict(
         **counts(y, p, cut), pr_auc=auc(recall, precision), roc_auc=roc_auc_score(y, p)
     )
+
+
+def history(f):
+    """Personal activity changes adjusted for the overall daily workload."""
+    if (
+        not f.date.is_monotonic_increasing
+        or f.duplicated(["user", "date"]).any()
+        or not f.groupby("user").date.diff().dropna().gt(pd.Timedelta(0)).all()
+    ):
+        raise ValueError("Require ordered unique local account-days")
+    z = f[FEATURES[:5]].astype(float)
+    late = f[FEATURES[5:10]].sum(axis=1)
+    z["late"] = late
+    z["attachments"] = f.attachments
+    users = f.user
+    n = f.groupby("user").cumcount().clip(lower=1)
+    prior = (z.groupby(users).cumsum() - z).div(n, axis=0)
+    # Robust work intensity across file, web and mail. Subtract common activity.
+    load = (
+        (1 + z[["file", "http", "email"]]) / (1 + prior[["file", "http", "email"]])
+    ).median(axis=1)
+    expected = prior.mul(load, axis=0)
+    expected["attachments"] = prior.attachments * (1 + z.email) / (1 + prior.email)
+    expected["late"] = (
+        prior.late
+        * (1 + z.iloc[:, :5].sum(axis=1))
+        / (1 + prior.iloc[:, :5].sum(axis=1))
+    )
+    delta = (z - expected) / np.sqrt(1 + expected)
+    last = delta.groupby(users).shift().fillna(0)
+    return np.column_stack([delta, last, np.minimum(delta, last), delta + last])

@@ -86,7 +86,9 @@ def evaluate():
     for j, seed in enumerate(SEEDS):
         for method in [BAG, CYC] if j % 2 == 0 else [CYC, BAG]:
             ids = lock[method]
-            nodes = clients(GRID[ids[0]][0], True)
+            nodes = clients(
+                lock.get("prefix", {}).get(method, "") + GRID[ids[0]][0], True
+            )
             models = []
             costs = []
             for idx in ids:

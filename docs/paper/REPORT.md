@@ -1,6 +1,20 @@
 # FLMAIDS research results
 
-## Integrated application
+## Final demonstration
+
+[Two-page supplement](../../results/16_audit/companion.pdf) · [Full results and methodology](../../results/16_audit/README.md) · [Paper corrections](../../docs/application/CORRECTIONS.md) · [Independent client datasets](../../synthetic/departments/README.md)
+
+| Comparison | Evidence |
+|---|---|
+| Ten-method CERT benchmark and original client study | [All methods](../../docs/daily/analysis/all-methods.csv) · [900-tree primary detector](../../docs/blend/README.md) · [Independent clients](../../results/14_synthetic_clients/README.md) |
+| Five-site selection and controls | [Equal budget and controls](../../results/15_application/README.md) · [History validation](../../results/16_audit/validation.csv) |
+| Bagging vs Cyclic | [Detection](../../results/16_audit/detection.pdf) · [Five seeds](../../results/16_audit/detection.csv) · [Fresh population](../../results/16_audit/replication.csv) |
+| Security and account holds | [Transport](../../results/16_audit/transport.pdf) · [21 trials](../../results/16_audit/security.csv) · [Policy](../../results/16_audit/policy.pdf) · [Lockout audit](../../results/16_audit/holds.csv) |
+| Tables, variability and graphs | [LaTeX](../../results/16_audit/tables.tex) · [Means and SDs](../../results/16_audit/summary.csv) · [Complete catalog](../../results/DEMO.md) |
+
+CERT remains at 98.72% balanced accuracy and 91.07% F1. In the separate simulation, adding workload-adjusted activity history raised Bagging to 78.40% balanced accuracy and 60.70% F1, and Cyclic to 80.44% and 60.89%. Bagging missed more first positive days. Persistent holds affected an average of 1,906.6 benign days below the deny threshold. Human review and verified recovery remain necessary.
+
+## Original integrated application
 
 Five independent synthetic departments train locally and exchange serialized models over mutually authenticated TLS. The coordinator aggregates trees and redistributes the global models for local scoring. The employee gate uses the last available day-end evidence. All 21 secured application trials reproduced their model and prediction digests.
 

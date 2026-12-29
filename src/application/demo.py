@@ -172,6 +172,10 @@ def policy(nodes, p, cut, adaptive, display):
         outcomes.append(level)
     elapsed = perf_counter() - start
     if display:
+        carried = sum(a == 4 and b != 4 for a, b in zip(outcomes, levels, strict=True))
+        print(
+            f"Revoked accounts pending review {len(aee.revoked_users)} | direct tier 4 {levels.count(4)} | lower-tier days still blocked {carried}"
+        )
         for level in [1, 2, 3, 4]:
             ix = np.flatnonzero(np.array(outcomes) == level)
             if len(ix):
@@ -205,7 +209,7 @@ def execute(root, mode, seed, display=False):
     method = lock["security_method"]
     ids = lock[method]
     start = perf_counter()
-    nodes = clients(GRID[ids[0]][0], True)
+    nodes = clients(lock.get("prefix", {}).get(method, "") + GRID[ids[0]][0], True)
     if display:
         print(
             "FLMAIDS |", method, "|", mode, "| X25519MLKEM768 / ML-DSA-65 / AES-256-GCM"

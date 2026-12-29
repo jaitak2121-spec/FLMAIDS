@@ -1,5 +1,7 @@
 # Manuscript and repository crosswalk
 
+[Exact discrepancies and required edits](CORRECTIONS.md) · [Subsequent feature and lockout study](../../results/16_audit/README.md)
+
 Reviewed the supplied ten-page *Federated Learning-Based Malicious Agent Detection and Data Security* PDF. This audit applies to the submitted PDF snapshot. It does not certify subsequent Overleaf edits. The invitation and source PDF remain private.
 
 ## What belongs together
@@ -26,7 +28,7 @@ Recomputed solely from p. 8 counts. Balanced accuracy is half of recall plus spe
 | Bagging | 121 / 43 / 76 / 65,949 | 61.42% | 0.0652% | .6704 | 80.68% | 96.41% | 97.96% |
 | Cyclic | 115 / 16 / 82 / 65,976 | 58.38% | 0.0242% | .7012 | 79.18% | 97.35% | 97.83% |
 
-## Recommended paper text
+## Original application study
 
 The original chronological CERT benchmark yielded 98.72% balanced accuracy and 91.07% F1 for a frozen 900-tree FedXgbBagging blend across ten assignments. The 99.10% balanced accuracy result is a supplementary retrospective threshold analysis. The manuscript's user-disjoint CERT study and the independent departmental simulation address different populations.
 

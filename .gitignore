@@ -197,3 +197,12 @@ __pycache__/
 !/results/15_application/lock.json
 !/synthetic/departments/samples/*.csv
 !/results/historical/WORKFLOWS.md
+
+!/results/16_audit/
+/results/16_audit/*
+!/results/16_audit/*.md
+!/results/16_audit/*.csv
+!/results/16_audit/*.pdf
+!/results/16_audit/*.png
+!/results/16_audit/*.tex
+!/results/16_audit/lock.json
