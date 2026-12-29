@@ -242,3 +242,5 @@ __pycache__/
 !/results/20_investigation/lock.json
 !/results/20_investigation/dashboard.html
 !/results/20_investigation/Overleaf.zip
+!/synthetic/replications/
+!/synthetic/replications/**
