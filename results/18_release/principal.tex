@@ -1,0 +1,26 @@
+\begin{table*}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Test percentages, mean and sample SD. FPR is a mean. CERT uses temporal F2 decisions and clients use raw validation F1 cutoffs.}
+\begin{tabular}{lrrrrrr}
+\hline
+Study & Seeds & BA & Precision & Recall & F1 & FPR \\ \hline
+CERT Bagging & 10 & 98.72 $\pm$ 1.07 & 86.01 $\pm$ 9.29 & 97.50 $\pm$ 2.16 & 91.07 $\pm$ 5.07 & 0.051 \\
+CERT Cyclic & 10 & 98.75 $\pm$ 1.21 & 86.14 $\pm$ 7.78 & 97.54 $\pm$ 2.42 & 91.29 $\pm$ 4.75 & 0.049 \\
+Clients Bagging & 5 & 77.90 $\pm$ 1.32 & 70.28 $\pm$ 4.51 & 55.97 $\pm$ 2.69 & 62.16 $\pm$ 0.61 & 0.170 \\
+Clients Cyclic & 5 & 78.54 $\pm$ 1.23 & 68.58 $\pm$ 4.47 & 57.27 $\pm$ 2.49 & 62.30 $\pm$ 1.26 & 0.187 \\
+\hline
+\end{tabular}
+\end{table*}
+\begin{table*}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Offline cost and ranking. Steps count parallel rounds or sequential visits. Areas use the full domain.}
+\begin{tabular}{lrrrrrr}
+\hline
+Study & Steps & Fit s & Payload MB & Model kB & PR-AUC & ROC-AUC \\ \hline
+CERT Bagging & 180 & 13.27 $\pm$ 1.14 & 130.53 $\pm$ 10.34 & 1267.17 $\pm$ 66.87 & 0.9880 & 0.999958 \\
+CERT Cyclic & 900 & 32.32 $\pm$ 2.63 & 207.50 $\pm$ 11.51 & 1274.01 $\pm$ 67.64 & 0.9871 & 0.999950 \\
+Clients Bagging & 48 & 1.92 $\pm$ 0.16 & 23.21 $\pm$ 0.11 & 384.84 $\pm$ 2.65 & 0.6604 & 0.979073 \\
+Clients Cyclic & 240 & 4.16 $\pm$ 0.18 & 47.19 $\pm$ 0.23 & 384.60 $\pm$ 1.06 & 0.6533 & 0.978843 \\
+\hline
+\end{tabular}
+\end{table*}

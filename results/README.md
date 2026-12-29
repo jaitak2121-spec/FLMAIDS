@@ -1,6 +1,24 @@
 # FLMAIDS research results
 
-## Final comparison and recovery
+## Final matched evaluation
+
+[Full report](18_release/README.md) · [Five-page PDF](18_release/paper.pdf) · [Dashboard snapshot](18_release/dashboard.html) · [All studies and individual files](DEMO.md)
+
+**Primary CERT result** · 900-tree Bagging, 98.72% balanced accuracy and 91.07% F1. Cyclic averaged 98.75% and 91.29%. The separate five-client simulation used 240 trees per strategy and yielded 62.16% and 62.30% F1. Use Bagging for parallel operation and lower communication cost. The updated security study uses 250 exchanges including deployment. Earlier studies below retain their historical figures and conclusions.
+
+| Evidence | Direct files |
+|---|---|
+| Matched detectors | [CERT](18_release/cert.csv) · [Clients](18_release/detection.csv) · [Controls](18_release/controls.csv) · [Fresh draw](18_release/replication.csv) · [Plot](18_release/comparison.pdf) |
+| Optimization | [Validation](18_release/validation.csv) · [Chosen trees](18_release/lock.json) · [Controls](18_release/control_validation.csv) · [Chosen controls](18_release/control_lock.csv) |
+| Detection plots | [Four panels](18_release/curves.pdf) · [Curve points](18_release/curves.csv) · [Convergence](18_release/prefix.csv) · [Scenarios](18_release/scenarios.csv) · [Site chart](18_release/departments.pdf) · [Sites](18_release/departments.csv) |
+| Uncertainty | [Mean and SD](18_release/summary.csv) · [Paired intervals](18_release/paired.csv) · [Histograms](18_release/histograms.pdf) |
+| Security | [Measurements](18_release/security.csv) · [Comparison](18_release/security.pdf) · [Access](18_release/recovery.csv) · [Review outcomes](18_release/recovery.pdf) |
+| LaTeX | [Source](18_release/paper.tex) · [Replacement paragraphs](18_release/manuscript.tex) · [All tables](18_release/tables.tex) · [Models](18_release/models.tex) · [TLS and policy](18_release/security.tex) |
+
+<details>
+<summary>Historical studies and source tables</summary>
+
+## Previous review with unequal synthetic budgets
 
 [Review and limitations](17_review/README.md) · [Print PDF](17_review/review.pdf) · [Paper tables](17_review/tables.tex) · [All files](DEMO.md)
 
@@ -156,3 +174,5 @@ The gate scores completed days. The service simulates one 4 KiB request per day.
 The primary blend met the targets of 97% balanced accuracy and 90% F1. The 90-tree reference missed both. Precision and missed malicious days remain important operating costs. The program uses a trusted simulator, shared Mac, loopback network, previously examined test cohort and simulated authentication. Client updates are visible to the server. Prospective validation on new data and real network and identity infrastructure would improve external validity.
 
 [11 · Security and regression checks](11_security_validation/README.md) · [12 · Paper and meeting material](12_paper_ready_results/README.md) · [All archived experiments](historical/README.md) · [Every source CSV](historical/INDEX.md)
+
+</details>

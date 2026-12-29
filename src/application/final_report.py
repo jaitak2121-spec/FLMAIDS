@@ -51,7 +51,7 @@ def datasets():
     return {"CERT": cert, "Clients": syn}
 
 
-def summarize(data, sec):
+def summarize(data, sec, *, release=False):
     stats = []
     paired = []
 
@@ -61,13 +61,28 @@ def summarize(data, sec):
                 stats.append([source, model, key, len(v), v.mean(), v.std()])
 
     for study, d in data.items():
+        measures = MEASURES.copy()
+        if release:
+            measures = [
+                k
+                for k in measures + ["infer_ms", "peak_rss_mb", "delta_rss_mb"]
+                if k in d
+            ]
         for name, g in d.groupby("method"):
-            record(study, name, g[MEASURES])
-        for k in MEASURES:
+            record(study, name, g[measures])
+        if study == "Controls":
+            continue
+        for k in measures:
             a = d.pivot(index="seed", columns="method", values=k)[METHODS]
             assert a.notna().all().all()
             paired.append(pair(study, k, a))
-    old = pd.read_csv(Path("results/16_audit/detection.csv"))
+    old = pd.read_csv(
+        Path(
+            "results/17_review/detection.csv"
+            if release
+            else "results/16_audit/detection.csv"
+        )
+    )
     for method in METHODS:
         for k in ["balanced_accuracy", "precision", "recall", "f1", "pr_auc"]:
             a = pd.concat(
@@ -78,11 +93,26 @@ def summarize(data, sec):
                 axis=1,
             )
             assert a.notna().all().all()
-            paired.append(pair("Variation minus history " + method, k, a))
+            paired.append(
+                pair(
+                    (
+                        "Matched minus previous "
+                        if release
+                        else "Variation minus history "
+                    )
+                    + method,
+                    k,
+                    a,
+                )
+            )
     assert (
         sec.verified.all()
         and sec.groupby("seed")[
-            ["decisions_digest", "baseline_decisions_digest", "transcript"]
+            [
+                "decisions_digest",
+                "payload_bytes" if release else "baseline_decisions_digest",
+                "transcript",
+            ]
         ]
         .nunique()
         .eq(1)
@@ -92,6 +122,9 @@ def summarize(data, sec):
     assert len(sec) == 21 and sec.groupby("seed")["mode"].nunique().eq(7).all()
     for name, g in sec.groupby("mode"):
         record("TLS", name, g.select_dtypes("number").drop(columns="seed"))
+    if release:
+        for name, g in pd.read_csv(OUT / "recovery.csv").groupby("workflow"):
+            record("Access", name, g.select_dtypes("number").drop(columns="seed"))
     for a, b in [("psk", "fresh"), ("adaptive", "psk")]:
         for k in ["fl_s", "total_s", "overhead_bytes", "access_us"]:
             paired.append(
@@ -139,7 +172,7 @@ def table(title, head, rows):
     )
 
 
-def tables(data, s, h):
+def tables(data, s, h, extra=None):
     score = []
     cost = []
 
@@ -178,6 +211,74 @@ def tables(data, s, h):
         ["Study", "Steps", "Fit s", "Payload MB", "Model kB", "PR-AUC", "ROC-AUC"],
         cost,
     )
+    if extra:
+        principal = x
+        scores = []
+        resources = []
+        for source, d in {**data, **extra}.items():
+            for name, g in d.groupby("method"):
+                label = source + " " + name.removeprefix("FedXgb")
+                if source in extra:
+                    scores.append(
+                        [label]
+                        + [
+                            f"{100 * g[k].mean():.2f}"
+                            for k in (
+                                "accuracy",
+                                "balanced_accuracy",
+                                "precision",
+                                "recall",
+                                "f1",
+                            )
+                        ]
+                        + [
+                            f"{g.fpr.mean() * 100:.3f}",
+                            f"{g.pr_auc.mean():.4f}",
+                            f"{g.roc_auc.mean():.4f}",
+                        ]
+                    )
+                if "train_s" in g:
+                    resources.append(
+                        [
+                            label,
+                            f"{100 * g.accuracy.mean():.3f}",
+                            pm(g.infer_ms),
+                            pm(g.peak_rss_mb),
+                            f"{g.train_s.mean():.2f}",
+                            f"{g.payload_mb.mean():.2f}",
+                            f"{g.model_kb.mean():.1f}",
+                        ]
+                    )
+        x += table(
+            "Independent clients, five seeds. Controls use the original population. Fresh uses new employees and frozen detectors. Rates in percent.",
+            [
+                "Study",
+                "Acc.",
+                "BA",
+                "Prec.",
+                "Recall",
+                "F1",
+                "FPR",
+                "PR-AUC",
+                "ROC-AUC",
+            ],
+            scores,
+        )
+        x += table(
+            "Batch scoring and shared-process memory. Fit and communication exclude deployment and TLS.",
+            [
+                "Study",
+                r"Acc. (\%)",
+                "Infer ms",
+                "Peak RSS MB",
+                "Fit s",
+                "MB",
+                "kB model",
+            ],
+            resources,
+        )
+        (OUT / "principal.tex").write_text(principal)
+        (OUT / "comparators.tex").write_text(x[len(principal) :])
     m = s.groupby("mode").mean(numeric_only=True).loc[MODES]
     rows = [
         [
@@ -209,7 +310,11 @@ def tables(data, s, h):
         rows,
     )
     rows = []
-    for pre, name in [("baseline_", "No proof"), ("", "Simulated review")]:
+    for pre, name in (
+        [("baseline_", "No proof"), ("single_", "One low"), ("", "Sustained")]
+        if extra
+        else [("baseline_", "No proof"), ("", "Simulated review")]
+    ):
         rows.append(
             [name]
             + [
@@ -241,7 +346,7 @@ def tables(data, s, h):
         (OUT / (name + ".tex")).write_text(value)
 
 
-def figures(data, sec, h):
+def figures(data, sec, h, *, release=False):
     plt.rcParams.update(
         {"font.size": 9, "axes.titleweight": "bold", "pdf.fonttype": 42}
     )
@@ -262,7 +367,11 @@ def figures(data, sec, h):
         ax.set(
             title="CERT r4.2  /  900 trees each"
             if name == "CERT"
-            else "Independent clients  /  240 vs 480 trees",
+            else (
+                "Independent clients  /  240 trees each"
+                if release
+                else "Independent clients  /  240 vs 480 trees"
+            ),
             ylim=(0, 130),
             yticks=range(0, 101, 20),
             ylabel="Test score (%)",
@@ -290,7 +399,54 @@ def figures(data, sec, h):
         ax.set_xticks([0, 1], ["CERT", "Independent clients"])
         ax.set(title=title, ylabel=unit, ylim=(0, ax.get_ylim()[1] * 1.15))
     save(fig, "comparison")
-    fig, axes = plt.subplots(1, 2, figsize=(9, 3.45), layout="constrained")
+    if release:
+        fig, panels = plt.subplots(2, 2, figsize=(10.8, 7.1), layout="constrained")
+        axes = panels[0]
+        left, right = panels[1]
+        prefix = pd.read_csv(OUT / "prefix.csv")
+        scenarios = pd.read_csv(OUT / "scenarios.csv")
+        for j, method in enumerate(METHODS):
+            g = prefix[prefix.method == method].groupby("steps").validation_pr_auc
+            v = g.mean()
+            left.plot(
+                v.index,
+                v,
+                "o-",
+                ms=3,
+                color=COLORS[j],
+                label=method[6:] + (" rounds" if j == 0 else " steps"),
+            )
+            left.fill_between(
+                v.index, v - g.std(), v + g.std(), color=COLORS[j], alpha=0.12
+            )
+        left.set(
+            xlabel="Parallel round / sequential step",
+            ylabel="Validation PR-AUC",
+            title="Matched ensemble prefixes",
+        )
+        left.legend(fontsize=8)
+        scenarios["recall"] = scenarios.caught / scenarios.positives
+        for i, (k, subset) in enumerate(scenarios.groupby("scenario")):
+            g = subset.groupby("method").recall
+            right.bar(
+                np.arange(2) + 0.24 * (i - 1),
+                g.mean()[METHODS],
+                yerr=g.std()[METHODS],
+                capsize=2,
+                width=0.24,
+                color=[*COLORS, "#28764b"][i],
+                label=f"S{k} (n={subset.positives.iloc[0]})",
+            )
+        right.set_xticks([0, 1], ["Bagging", "Cyclic"])
+        right.set(
+            ylabel="Test recall",
+            title="Independent incident scenarios",
+            ylim=(0, 1.16),
+            yticks=np.arange(0, 1.1, 0.2),
+        )
+        right.legend(loc="upper right", ncol=3, frameon=False, fontsize=8)
+    else:
+        fig, axes = plt.subplots(1, 2, figsize=(9, 3.45), layout="constrained")
     curves = pd.read_csv(OUT / "curves.csv")
     for ax, curve, key, xlabel, ylabel in [
         (axes[0], "PR", "pr_auc", "Recall", "Precision"),
@@ -367,14 +523,20 @@ def figures(data, sec, h):
         ["Benign days under earlier holds", "Malicious days granted access"],
         strict=True,
     ):
+        prefixes = ["baseline_", "single_", ""] if release else ["baseline_", ""]
         for row in h.itertuples():
             ax.plot(
-                [0, 1],
-                [getattr(row, "baseline_" + metric), getattr(row, metric)],
+                range(len(prefixes)),
+                [getattr(row, pre + metric) for pre in prefixes],
                 "o-",
                 label=str(row.seed),
             )
-        ax.set_xticks([0, 1], ["No proof", "Simulated review"])
+        ax.set_xticks(
+            range(len(prefixes)),
+            ["No proof", "One low", "Sustained"]
+            if release
+            else ["No proof", "Simulated review"],
+        )
         ax.set(title=title, ylabel="Active days")
         ax.set_ylim(bottom=0)
     axes[0].legend(title="Seed", fontsize=8)

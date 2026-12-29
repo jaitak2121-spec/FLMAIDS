@@ -215,3 +215,13 @@ __pycache__/
 !/results/17_review/*.png
 !/results/17_review/*.pdf
 !/results/17_review/lock.json
+
+!/results/18_release/
+/results/18_release/*
+!/results/18_release/*.csv
+!/results/18_release/*.md
+!/results/18_release/*.tex
+!/results/18_release/*.png
+!/results/18_release/*.pdf
+!/results/18_release/lock.json
+!/results/18_release/dashboard.html

@@ -4,7 +4,28 @@
 
 Source for the original column is the supplied ten-page PDF, *Federated Learning-Based Malicious Agent Detection and Data Security*. The snapshot is the available Overleaf export. The live document was neither verified nor edited. Page numbers count from the title page. “Saved” identifies a value in a contributor artifact. It does not imply independent reproduction. [Replay differences](../team/RECONCILIATION.md) remain material.
 
-## Detection and methodology
+## Final replacement text and tables
+
+[Copy-ready LaTeX](../../results/18_release/manuscript.tex) · [All replacement tables](../../results/18_release/tables.tex) · [Five-page supplement](../../results/18_release/paper.pdf) · [Experimental protocol](../../results/18_release/README.md)
+
+The rows below take priority for the current paper. The subsequent source audit reconciles historical numbers and must stay separate from the new experiments. Use the existing manuscript title, author list, related work and bibliography. Add amsmath and graphicx. Copy the relevant paragraphs from manuscript.tex into their corresponding sections. Import tables.tex once or use principal.tex, comparators.tex and security.tex individually. For a standalone supplement compile paper.tex with XeLaTeX or Tectonic in the release directory. The original export and live project remain unchanged.
+
+| Supplied PDF location | Original value or issue | Required replacement |
+|---|---|---|
+| Abstract, V, conclusion | Cyclic .8028 “PR-AUC”, .7012 F1 and 97.83% ROC-optimal BA | Attribute those to the seven-silo analysis as AP, alert F1 and retrospective BA respectively. Lead with chronological CERT Bagging 98.72% BA, 86.01% precision, 97.50% recall, 91.07% F1. Matched Cyclic 98.75%, 86.14%, 97.54%, 91.29%. The separate 99.10% Bagging threshold is retrospective |
+| Fig. 1, Tables I–II, Algorithm 1 | FedAvg/FedProx diagram and seven organizations, 210 vs 56 trees | Keep neural controls in screening. Describe five trusted departments, local training, mutual TLS, fixed-order append versus sequential continuation, redistribution and local scoring. CERT 900 trees each. Simulation 240 each, 48 parallel rounds vs 240 serial visits. Keep old budgets only for attributed results |
+| Equations 1–3 | Parameter averaging, proximal penalty, standalone HKDF of two secrets | Keep 1–2 for neural controls only. Remove 3. State that OpenSSL negotiates X25519MLKEM768 and applies the TLS 1.3 key schedule with TLS_AES_256_GCM_SHA384. Use ML-DSA-65 peer certificates on full handshakes and verified resumption on reconnect |
+| Equations 4–6, pp. 4–5 | .70 calibration, .25 EWMA, cutoffs 20/45/70 and BA formula | Retain for the application. Initialize EWMA at first observation, preserve spikes and reset per evaluation window. CERT uses .75 and validation F2 after calibration. Synthetic detection uses raw validation F1 before employee policy. Report BA and F1 at the same operating point |
+| II, V–VI, new independent results | No equivalent independent-client row | Five-seed Bagging/Cyclic BA 77.90/78.54%, precision 70.28/68.58%, recall 55.97/57.27%, F1 62.16/62.30%. New simulated draw F1 64.89/66.09%. Pooled XGBoost led the synthetic comparison at 68.54% F1. Use [principal](../../results/18_release/principal.tex) and [control tables](../../results/18_release/comparators.tex) |
+| Table VI | 20.2/16.0 s and 48.43/6.85 MB for older envelopes | Chronological CERT Bagging/Cyclic 13.27/32.32 s, 130.53/207.50 MB. Synthetic 1.92/4.16 s, 23.21/47.19 MB. Offline training excludes final deployment and TLS |
+| Tables III and VII, Figs. 4–5 | Dual signatures, 0-RTT, 96.67% security savings, 99.57% remote savings | Replace with [observed TLS](../../results/18_release/security.tex). X25519 + ML-KEM-768, ML-DSA-65, AES-256-GCM, no early data. Mean fresh/resumed handshakes 3.616/.877 ms. Fresh/PSK/persistent extra traffic 7.972/3.775/.228 MB. Matched PSK fixed/adaptive local resource processing 5.53/9.88 µs. No WAN estimate |
+| Tier description, Fig. 6 | Dual encryption on step-up, guaranteed key zeroization, signed alert, 70.1% containment | Tier 3 withholds access. Tier 4 removes session state and denies subsequent access until reviewed. No verified memory erasure or SOC integration. With simulated successful sustained review, benign carryover falls 1,583.7 to 175.0 days and malicious releases rise 42.7 to 45.7. No proof means no restoration |
+| Figures and dangling references | Table ?? and Fig. ?? | Use IV and Figs. 2–3 for the historical screen, V for the seven-silo run. For the new study use [four panels](../../results/18_release/curves.pdf), [transport](../../results/18_release/security.pdf) and [recovery](../../results/18_release/recovery.pdf). Prefix curves are reconstructed from the locked components. Report new timings as run totals, without fabricated cumulative traces |
+
+## Historical PDF audit
+
+
+### Detection and methodology
 
 In paired cells B means FedXgbBagging and C means FedXgbCyclic, in that order. Rates are percentages unless shown as fractions.
 
@@ -26,7 +47,7 @@ In paired cells B means FedXgbBagging and C means FedXgbCyclic, in that order. R
 
 Alert BA = 0.5 × (TP / 197 + TN / 65,992). F1 = 2TP / (2TP + FP + FN). Neither formula recovers a different threshold's metrics.
 
-## Security and diagrams
+### Security and diagrams
 
 Table III lists first-handshake cost, total security cost and overhead for 210 updates, then access time. The [archived protocol CSV](../../hybrid_krish/results/table2_transport_protocols_comparison.csv) explicitly reports **56 Cyclic steps**. Its totals cannot replace a 210-update Bagging row. The last column gives corrections, with [new matched results](../../results/16_audit/security.csv) cited only as a separate five-site experiment.
 
@@ -45,11 +66,11 @@ Table III lists first-handshake cost, total security cost and overhead for 210 u
 
 The [two-page supplement](../../results/16_audit/companion.pdf) uses IEEE-style captions, ruled tables, blue/orange curves and grouped bars. [Detection](../../results/16_audit/detection.pdf) follows Figs. 2–3 with a 0–.25 ROC window, a log step axis for unequal schedules and synthetic scenarios. [Transport](../../results/16_audit/transport.pdf) follows the three-panel layout of Figs. 4–5. Run-level measurements replace the unavailable cumulative timing series. [Policy](../../results/16_audit/policy.pdf) follows Fig. 6 with two panels and explicitly measured baselines. Each has a vector PDF and a 300 dpi PNG. The tables preserve separate thresholds, populations and cost units. Historical plots retain their original design and attribution. This is a supplement, not an exact facsimile of the live Overleaf document.
 
-## Final replacement text and tables
+## Earlier review with unequal client budgets
 
 [Copy-ready paragraphs](../../results/17_review/manuscript.tex) · [Updated LaTeX](../../results/17_review/tables.tex) · [Rendered supplement](../../results/17_review/review.pdf) · [Seed-level data and uncertainty](../../results/17_review/README.md)
 
-The historical table above identifies what the supplied PDF actually reported. For the final manuscript, keep historical studies explicitly labeled and insert the new experiments as separate tables. Use the following replacements in the abstract, methods, results and conclusion.
+The historical table above identifies what the supplied PDF actually reported. These earlier replacement values document study 17 only. Use the matched evaluation above for the current manuscript.
 
 | Location | Original or previous value | Verified replacement and scope |
 |---|---|---|

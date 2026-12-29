@@ -1,6 +1,24 @@
 # FLMAIDS research results
 
-## Final comparison and recovery
+## Final matched evaluation
+
+[Full report](../../results/18_release/README.md) · [Five-page PDF](../../results/18_release/paper.pdf) · [Dashboard snapshot](../../results/18_release/dashboard.html) · [All studies and individual files](../../results/DEMO.md)
+
+**Primary CERT result** · 900-tree Bagging, 98.72% balanced accuracy and 91.07% F1. Cyclic averaged 98.75% and 91.29%. The separate five-client simulation used 240 trees per strategy and yielded 62.16% and 62.30% F1. Use Bagging for parallel operation and lower communication cost. The updated security study uses 250 exchanges including deployment. Earlier studies below retain their historical figures and conclusions.
+
+| Evidence | Direct files |
+|---|---|
+| Matched detectors | [CERT](../../results/18_release/cert.csv) · [Clients](../../results/18_release/detection.csv) · [Controls](../../results/18_release/controls.csv) · [Fresh draw](../../results/18_release/replication.csv) · [Plot](../../results/18_release/comparison.pdf) |
+| Optimization | [Validation](../../results/18_release/validation.csv) · [Chosen trees](../../results/18_release/lock.json) · [Controls](../../results/18_release/control_validation.csv) · [Chosen controls](../../results/18_release/control_lock.csv) |
+| Detection plots | [Four panels](../../results/18_release/curves.pdf) · [Curve points](../../results/18_release/curves.csv) · [Convergence](../../results/18_release/prefix.csv) · [Scenarios](../../results/18_release/scenarios.csv) · [Site chart](../../results/18_release/departments.pdf) · [Sites](../../results/18_release/departments.csv) |
+| Uncertainty | [Mean and SD](../../results/18_release/summary.csv) · [Paired intervals](../../results/18_release/paired.csv) · [Histograms](../../results/18_release/histograms.pdf) |
+| Security | [Measurements](../../results/18_release/security.csv) · [Comparison](../../results/18_release/security.pdf) · [Access](../../results/18_release/recovery.csv) · [Review outcomes](../../results/18_release/recovery.pdf) |
+| LaTeX | [Source](../../results/18_release/paper.tex) · [Replacement paragraphs](../../results/18_release/manuscript.tex) · [All tables](../../results/18_release/tables.tex) · [Models](../../results/18_release/models.tex) · [TLS and policy](../../results/18_release/security.tex) |
+
+<details>
+<summary>Historical studies and source tables</summary>
+
+## Previous review with unequal synthetic budgets
 
 [Review and limitations](../../results/17_review/README.md) · [Print PDF](../../results/17_review/review.pdf) · [Paper tables](../../results/17_review/tables.tex) · [All files](../../results/DEMO.md)
 
@@ -192,3 +210,5 @@ All 111 tests passed in the measured environment, including 102 main tests, five
 ## Paper files
 
 Use [tables.tex](tables.tex) for the short tables and [the figure gallery](FIGURES.md) for the 18 raster and vector pairs. The model rows include accuracy, balanced accuracy, precision, recall, F1, AUC, error counts, inference time, peak memory, storage and communication. The transport rows include paired timing, CPU, handshake counts and volume. For all ten partitions, see the [summary with standard deviations and confidence intervals](summary.csv).
+
+</details>

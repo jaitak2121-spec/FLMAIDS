@@ -1,6 +1,6 @@
 # Demonstration catalog
 
-[Final review](17_review/README.md) · [Earlier audit](16_audit/README.md) · [Original application](15_application/README.md) · [Research report](../docs/paper/REPORT.md) · [900-tree print edition](../docs/blend/FLMAIDS_primary_results.pdf) · [Datasets and schemas](../synthetic/README.md)
+[Matched evaluation](18_release/README.md) · [Dashboard](18_release/dashboard.html) · [Previous review](17_review/README.md) · [Earlier audit](16_audit/README.md) · [Original application](15_application/README.md) · [Research report](../docs/paper/REPORT.md) · [900-tree print edition](../docs/blend/FLMAIDS_primary_results.pdf) · [Datasets and schemas](../synthetic/README.md)
 
 Start with the application tables and the separate CERT benchmark. The catalog below also includes earlier studies and contributor files for reference. Each folder keeps its own evaluation protocol.
 
@@ -31,7 +31,36 @@ Each arm includes ten runs of 900 exchanges. The plot combines both read holds a
 - [15_application](15_application/README.md)
 - [16_audit](16_audit/README.md)
 - [17_review](17_review/README.md)
+- [18_release](18_release/README.md)
 - [historical](historical/README.md)
+
+## results/18_release
+
+| Artifact | Files |
+|---|---|
+| `cert` | [CSV](../results/18_release/cert.csv) |
+| `comparators` | [TEX](../results/18_release/comparators.tex) |
+| `comparison` | [PDF](../results/18_release/comparison.pdf) · [PNG](../results/18_release/comparison.png) |
+| `control_lock` | [CSV](../results/18_release/control_lock.csv) |
+| `control_validation` | [CSV](../results/18_release/control_validation.csv) |
+| `controls` | [CSV](../results/18_release/controls.csv) |
+| `curves` | [CSV](../results/18_release/curves.csv) · [PDF](../results/18_release/curves.pdf) · [PNG](../results/18_release/curves.png) |
+| `departments` | [CSV](../results/18_release/departments.csv) · [PDF](../results/18_release/departments.pdf) · [PNG](../results/18_release/departments.png) |
+| `detection` | [CSV](../results/18_release/detection.csv) |
+| `histograms` | [PDF](../results/18_release/histograms.pdf) · [PNG](../results/18_release/histograms.png) |
+| `manuscript` | [TEX](../results/18_release/manuscript.tex) |
+| `models` | [TEX](../results/18_release/models.tex) |
+| `paired` | [CSV](../results/18_release/paired.csv) |
+| `paper` | [PDF](../results/18_release/paper.pdf) · [TEX](../results/18_release/paper.tex) |
+| `prefix` | [CSV](../results/18_release/prefix.csv) |
+| `principal` | [TEX](../results/18_release/principal.tex) |
+| `recovery` | [CSV](../results/18_release/recovery.csv) · [PDF](../results/18_release/recovery.pdf) · [PNG](../results/18_release/recovery.png) |
+| `replication` | [CSV](../results/18_release/replication.csv) |
+| `scenarios` | [CSV](../results/18_release/scenarios.csv) |
+| `security` | [CSV](../results/18_release/security.csv) · [PDF](../results/18_release/security.pdf) · [PNG](../results/18_release/security.png) · [TEX](../results/18_release/security.tex) |
+| `summary` | [CSV](../results/18_release/summary.csv) |
+| `tables` | [TEX](../results/18_release/tables.tex) |
+| `validation` | [CSV](../results/18_release/validation.csv) |
 
 ## docs/blend
 

@@ -2,7 +2,7 @@
 
 Five trusted departments train local XGBoost models. A coordinator receives encrypted model updates, builds the global detector and redistributes it. Employees receive a day-end risk score that drives monitoring, step-up or denial.
 
-**[Run the demo](docs/application/README.md) · [Final comparison](results/17_review/README.md) · [Manuscript audit](docs/application/CORRECTIONS.md) · [Research catalog](results/DEMO.md)**
+**[Run the demo](docs/application/README.md) · [Final comparison](results/18_release/README.md) · [Manuscript audit](docs/application/CORRECTIONS.md) · [Research catalog](results/DEMO.md)**
 
 ## System architecture
 
@@ -17,26 +17,34 @@ From the repository root on the [supported macOS environment](docs/application/R
 ```bash
 python3.11 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-bash scripts/final_demo.sh
-bash scripts/final_demo.sh simulated
+bash scripts/flmaids.sh
 ```
 
-The terminal shows each client's local row count, live training progress, review outcomes, alerts, handshake counts and integrity checks. This command trains from the included synthetic CSVs. It does not need private CERT files. The demonstration uses real loopback sockets and client workers on one host.
+Open the printed local file to filter the dashboard by department, replay training and download aggregate counts. [Saved example](results/18_release/dashboard.html) contains the actual seed 17 run. Download the HTML and open it locally. The simulation exchanges model updates through real TLS sockets on one host. No private CERT files are required.
 
-The first command keeps revoked accounts blocked without proof. The second simulates successful identity, MFA and administrator approvals at eligible low-risk requests. Across three seeds, mean benign days blocked by prior holds fell from 2,125.3 to 144.3. Malicious days granted access increased from 34.7 to 38.3. The [review workflow](src/application/recovery.py) requires an independent verifier before operational use.
+The default withholds access after revocation without proof. For the optional scenario with simulated successful identity, MFA and administrator checks, use `bash scripts/flmaids.sh --simulate-review`. The [two-observation rule](src/application/recovery.py) reduced benign days blocked by prior holds from 1,583.7 to 175.0 but increased malicious days granted access from 42.7 to 45.7 per run. A real independent review service is required for deployment.
 
 ## Which results to cite
 
-[Final PDF](results/17_review/review.pdf) · [All costs and paired uncertainty](results/17_review/README.md) · [Overleaf tables](results/17_review/tables.tex)
+[Paper supplement](results/18_release/paper.pdf) · [Model and security results](results/18_release/README.md) · [Overleaf tables](results/18_release/tables.tex) · [Earlier ten-method screening](docs/daily/analysis/all-methods.csv)
 
-**Keep FedXgbBagging for parallel operation.** With 900 trees each on CERT, Cyclic averaged 98.75% balanced accuracy and 91.29% F1 versus 98.72% and 91.07% for Bagging. The paired F1 difference (Bagging minus Cyclic) was −0.21 percentage points, with a 95% interval of −1.99 to +1.56. Bagging used 13.32 s and 130.53 MB per fit versus 31.06 s and 207.50 MB. On the independent clients, Bagging had higher mean recall and Cyclic had higher precision.
+**Use FedXgbBagging for parallel training.** Cyclic scored slightly higher on mean F1 and recall. Bagging trained faster and exchanged less data in every matched pair. The paired 95% intervals for the F1 difference include zero on CERT and the original clients. The validation-selected application trains on five independent simulations. The CERT reference uses a separate frozen detector.
 
-| Experiment | Balanced accuracy | Precision | Recall | F1 |
-|---|---:|---:|---:|---:|
-| [Original CERT r4.2 benchmark](docs/blend/README.md) · 900-tree Bagging, 10 seeds | 98.72% | 86.01% | 97.50% | 91.07% |
-| [CERT matched Cyclic](results/17_review/cert.csv) · 900 trees, 10 seeds | 98.75% | 86.14% | 97.54% | 91.29% |
-| [Final independent clients](results/17_review/detection.csv) · 240-tree Bagging, 5 seeds | 79.94% | 62.19% | 60.13% | 60.98% |
-| Final independent clients · 480-tree Cyclic, 5 seeds | 77.11% | 67.91% | 54.42% | 59.54% |
+| Test population and method | Balanced accuracy | Precision | Recall | F1 | Fit | Training payload |
+|---|---:|---:|---:|---:|---:|---:|
+| [CERT](results/18_release/cert.csv) · 900-tree Bagging | 98.72% | 86.01% | 97.50% | 91.07% | 13.27 s | 130.53 MB |
+| CERT · 900-tree Cyclic | 98.75% | 86.14% | 97.54% | 91.29% | 32.32 s | 207.50 MB |
+| [Departments](results/18_release/detection.csv) · 240-tree Bagging | 77.90% | 70.28% | 55.97% | 62.16% | 1.92 s | 23.21 MB |
+| Departments · 240-tree Cyclic | 78.54% | 68.58% | 57.27% | 62.30% | 4.16 s | 47.19 MB |
+
+Ten CERT assignments and five client seeds. [Pooled XGBoost](results/18_release/controls.csv) led the synthetic study at 68.54% F1 but requires centralized rows. On a [fresh simulated population](results/18_release/replication.csv) Cyclic achieved 66.09% F1 and Bagging 64.89%. The [99.10% CERT result](docs/blend/BALANCED.md) uses a retrospective threshold. The [90-tree detector](results/04_model_optimization/README.md) remains the efficiency reference.
+
+![Independent client curves, convergence and scenarios](results/18_release/curves.png)
+
+<details>
+<summary>Historical synthetic studies and earlier budgets</summary>
+
+[Previous comparison](results/17_review/README.md) used 240 trees for Bagging (79.94% balanced accuracy, 60.98% F1) and 480 for Cyclic (77.11%, 59.54%).
 
 ### Earlier synthetic experiments
 
@@ -49,22 +57,20 @@ The first command keeps revoked accounts blocked without proof. The second simul
 
 The [earlier two-page supplement](results/16_audit/companion.pdf) covers the revised detector and security comparison. A [fresh simulation](results/16_audit/replication.csv) with frozen models and thresholds yielded 59.09% F1 for Bagging and 60.22% for Cyclic. Bagging reduced false alerts but caught fewer first positive days. Across five runs an average of 1,906.6 benign days remained blocked solely because of earlier revocations. [Review the limitations](results/16_audit/README.md) before using this prototype.
 
-The synthetic data describes 506 employees across 133,716 active days. Its test population differs from CERT. The [99.10% CERT result](docs/blend/BALANCED.md) is a retrospective alternative threshold. The 90-tree model remains an [efficiency reference](results/04_model_optimization/README.md).
-
-Both strategies received the same validation search. For an equal **120 trees per model**, [matched results](results/15_application/matched.csv) show 48.86% F1 for Bagging and 38.06% for Cyclic. The application uses the validation-selected ensemble and reports the subsequent EWMA decisions separately. Persistent revocation can block legitimate employees for many days. This research prototype needs operational review before deployment.
+</details>
 
 ## Secure delivery
 
-Twenty-one [matched runs](results/17_review/reviewed_security.csv) preserved model and prediction digests. The demo keeps hybrid TLS connections open and verifies PSK resumption after planned disconnections. Model updates are sent only after authentication. The hybrid profile combines X25519 and ML-KEM-768 with ML-DSA-65 mutual authentication and AES-256-GCM. Employee risk never downgrades department security.
+Twenty-one [matched runs](results/18_release/security.csv) preserved model and prediction digests. The demo keeps hybrid TLS connections open and verifies PSK resumption after planned disconnections. Model updates are sent only after authentication. The hybrid profile combines X25519 and ML-KEM-768 with ML-DSA-65 mutual authentication and AES-256-GCM. Employee risk never downgrades department security.
 
 ## Directory map
 
 | Location | Contents |
 |---|---|
 | [synthetic/departments](synthetic/departments/README.md) | Five independent CSVs, samples, labels and generation assumptions |
-| [src/application](src/application/core.py) | [Live coordinator](src/application/demo.py), [selection](src/application/study.py), [controls](src/application/controls.py) and [temporal scoring](src/application/temporal.py) |
+| [src/application](src/application/core.py) | [Live coordinator](src/application/system.py), [selection](src/application/release.py), [controls](src/application/release_controls.py) and [temporal scoring](src/security/policy.py) |
 | [src/security](src/security/tls.py) | [Native TLS](scripts/secure_tls.c), [employee recovery](src/application/recovery.py) and [integration tests](tests/test_application.py) |
-| [results](results/README.md) | [Final tables](results/17_review/tables.tex), [detection plots](results/17_review/comparison.pdf), [security plots](results/17_review/security.pdf) and [statistics](results/17_review/summary.csv) |
+| [results](results/README.md) | [Final tables](results/18_release/tables.tex), [detection plots](results/18_release/comparison.pdf), [security plots](results/18_release/security.pdf) and [statistics](results/18_release/summary.csv) |
 | [docs/application](docs/application/README.md) | Protocol, reproduction, limitations and [paper corrections](docs/application/CORRECTIONS.md) |
 | [Historical studies](results/historical/WORKFLOWS.md) | Earlier workloads, model configurations, contributor studies and source data |
 

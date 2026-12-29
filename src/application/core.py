@@ -57,6 +57,10 @@ GRID = [
 
 
 def matrix(f, kind):
+    if kind == "profile":
+        return np.column_stack(
+            [matrix(f, "variation_history_core"), profile(f)]
+        ).astype("f")
     if kind.startswith("variation_"):
         base = matrix(f, kind.removeprefix("variation_"))
         return np.column_stack([base, variation(f)]).astype("f")
@@ -142,8 +146,10 @@ def aggregate(raw, replies, bag, local):
     return bytes(tree(merge_round(base, parts)).save_raw("ubj"))
 
 
-def train(nodes, method, idx, seed, links=None, display=False):
-    _, depth, weight, rate, local = GRID[idx]
+def train(
+    nodes, method, idx, seed, links=None, display=False, *, settings=None, progress=None
+):
+    _, depth, weight, rate, local = GRID[idx] if settings is None else settings
     bag = method == BAG
     order = list(range(5))
     random.Random(seed).shuffle(order)
@@ -180,6 +186,8 @@ def train(nodes, method, idx, seed, links=None, display=False):
             down += len(raw) * len(ids)
             up += sum(map(len, replies))
             raw = aggregate(raw, replies, bag, local)
+            if progress:
+                progress(idx, step + 1, steps, [n.updates for n in nodes], up + down)
             if display and (step == 0 or (step + 1) % max(1, steps // 6) == 0):
                 print(
                     f"Step {step + 1}/{steps} | trees contributed "
@@ -257,3 +265,54 @@ def variation(f):
     delta = (z - avg) / np.sqrt(var + 0.1)
     delta.loc[n < 7] = 0
     return np.column_stack([delta, delta.max(axis=1), delta.clip(lower=0).mean(axis=1)])
+
+
+def profile(f):
+    """Cross-channel contrasts and repeated exceptional behavior on active days."""
+    users = f.user
+    z = f[FEATURES[:5]].astype(float)
+    z["attachments"] = f.attachments
+    z["late"] = f[FEATURES[5:10]].sum(axis=1)
+    z["total"] = z[FEATURES[:5]].sum(axis=1)
+    prior = z.groupby(users).cumsum() - z
+    n = f.groupby("user").cumcount()
+    # Estimate expected relative activity from the employee's prior observations.
+    pairs = [
+        ("file", "http"),
+        ("file", "email"),
+        ("http", "email"),
+        ("email", "http"),
+        ("attachments", "email"),
+        ("device", "http"),
+        ("logon", "email"),
+        ("late", "total"),
+    ]
+    contrasts = []
+    for numerator, denominator in pairs:
+        ratio = (1 + prior[numerator]) / (1 + prior[denominator])
+        expected = ratio * z[denominator]
+        contrasts.append(
+            (z[numerator] - expected) / np.sqrt(1 + expected * (1 + ratio))
+        )
+    a = pd.DataFrame(np.column_stack(contrasts), index=f.index)
+    a.loc[n < 7] = 0
+    # File/removable media, mail/attachments, web/sessions. No intent fields.
+    joint = pd.DataFrame(
+        {
+            i: a[[j, k]].clip(lower=0).sum(axis=1) + a[7].clip(lower=0)
+            for i, (j, k) in enumerate([(1, 5), (3, 4), (2, 6)])
+        }
+    )
+    previous = joint.groupby(users).shift().fillna(0)
+    older = joint.groupby(users).shift(2).fillna(0)
+    return np.column_stack(
+        [
+            a,
+            joint,
+            previous,
+            np.minimum(joint, previous),
+            joint + previous + older,
+            joint.max(axis=1),
+            np.minimum(joint, previous).max(axis=1),
+        ]
+    )

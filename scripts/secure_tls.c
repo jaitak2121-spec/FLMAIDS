@@ -13,6 +13,7 @@ SSL_CTX *configure(const char *crt,const char *key,const char *ca,
     if (!SSL_CTX_set_min_proto_version(c,TLS1_3_VERSION) ||
         !SSL_CTX_set_max_proto_version(c,TLS1_3_VERSION) ||
         !SSL_CTX_set_num_tickets(c,0) ||
+        !SSL_CTX_set_max_early_data(c,0) ||
         !SSL_CTX_set_ciphersuites(c,cipher) ||
         !SSL_CTX_set1_groups_list(c,group) ||
         !SSL_CTX_set1_sigalgs_list(c,sig) ||

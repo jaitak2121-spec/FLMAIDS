@@ -1,0 +1,32 @@
+% Replacement text for the supplied manuscript. Requires amsmath.
+\paragraph{Abstract and principal result}
+We evaluated parallel federated tree aggregation and sequential boosting for insider detection. On chronological CERT r4.2 employee-days, the frozen 900-tree FedXgbBagging ensemble achieved 98.72\% balanced accuracy, 86.01\% precision, 97.50\% recall and 91.07\% F1 across ten assignments. A matched FedXgbCyclic comparator achieved 98.75\% balanced accuracy and 91.29\% F1. Parallel training reduced average serialized training traffic from 207.50 to 130.53 MB. On independent simulated departments, the corresponding 240-tree detectors reached 62.16\% and 62.30\% F1. We evaluated mutually authenticated hybrid TLS separately on the simulated clients.
+
+\paragraph{Data and operating points}
+We scored active employee-days at day end. On CERT, labels require a malicious event for the same account and day. Training ends in October 2010 (209,182 rows), validation covers November and December (37,241), and testing covers 2011 (84,029 including 244 positives). Employees may recur. Each strategy uses the same six-component probability average, five departmental clients, 900 trees and per-tree learning rate 0.08. We map the validation F1 cutoff to 0.70, apply the temporal rule below with $\alpha=0.75$ and select the final risk cutoff by validation F2. The alternative 99.10\% balanced accuracy is retrospective. Earlier user-disjoint and screening studies have separate protocols.
+
+\paragraph{Independent departments}
+Five independent employee populations provided 88,738 training, 22,884 validation and 22,094 test days in January--August, September--October and November--December 2025. Hidden incidents preceded activity sampling. We searched two causal feature sets, five component settings and all ten equal-weight pairs per set on two validation seeds per method. Each pair used a validation F1 cutoff. Mean balanced accuracy and F1 received equal weight in selection. Both federated tree methods selected 111 features and two 120-tree components of depths 3 and 5 with positive weights 2 and 10. We recalculated cutoffs on validation for five evaluation seeds and assessed raw scores before access control. An additional simulated population received the same models and thresholds.
+
+\paragraph{Algorithm 1 and Fig. 1}
+Each trusted department constructs features from its own completed days. For each component, the coordinator distributes the current model. In Bagging, all five workers fit one tree concurrently and the coordinator appends their deltas in a fixed seed-dependent order. Cyclic visits one worker per step and carries forward its updated model. Each worker contributes 24 trees per component. After redistribution, workers average component probabilities locally. Only the offline evaluator combines scores and labels. FedAvg and FedProx are neural controls.
+
+\paragraph{Equations 1--3}
+The weighted parameter average and proximal penalty ($\mu=0.1$) apply only to the FedAvg and FedProx controls. Tree contributions are appended or extended in sequence. OpenSSL negotiates X25519MLKEM768 and uses its TLS 1.3 key schedule with TLS\_AES\_256\_GCM\_SHA384. Full handshakes authenticate both peers with ML-DSA-65. On reconnect the application checks session reuse and rejects unexpected fallback. It never sends updates as early data. We did not implement dual ECDSA and ML-DSA signatures on a single connection.
+
+\paragraph{Equations 4--5 and employee decisions}
+For score $p$ and raw validation cutoff $t$, initialize the per-user state to the first calibrated observation in each evaluation window. On subsequent active days compute
+\[
+ q(p)=\begin{cases}0.70p/t & p\le t,\\
+ 0.70+0.30(p-t)/(1-t)&p>t,\end{cases}
+\]
+\[
+ E_d=\alpha q_d+(1-\alpha)E_{d-1},\qquad R_d=100\max(q_d,E_d).
+\]
+For employee access the implementation uses $\alpha=0.25$. Below 20, allow access. From 20 to below 45, monitor access. From 45 to below 70, withhold data pending step-up. At 70 or above, discard the session and deny access. A prior revocation overrides lower tiers. The optional adaptive encryption engine uses AES-128-GCM for tier 1 and derived AES-256-GCM keys for tier 2. Fixed mode uses AES-256-GCM. Neither challenge nor denial releases protected data.
+
+\paragraph{Session recovery and uncertainty}
+After revocation a first tier-1 event is eligible at least 24 hours later. A second tier-1 event must follow at least 24 hours after the first, with no intervening higher tier. Both identity with MFA and independent entitlement approval must sign a fresh scoped challenge. Without either proof, access remains blocked. Simulating successful review reduced benign carryover from 1,583.7 to 175.0 days and increased malicious days granted access from 42.7 to 45.7 per run. The simulation cannot validate actual entitlements. We measured no human approval delays. The 95\% paired intervals for Bagging minus Cyclic F1 were $[-1.99,1.56]$ percentage points on CERT and $[-1.72,1.45]$ on the original clients. These are seed-level comparisons on reused test sets.
+
+\paragraph{Security and conclusion}
+Department traffic uses TLS 1.3 with X25519 and ML-KEM-768, ML-DSA-65 mutual authentication on full connections and AES-256-GCM. No model data precedes completed authentication. Verified ticket resumption reduced mean overhead on identical reconnect schedules from 7.972 to 3.775 MB. We favor persistent connections with verified resumption after planned interruptions. We retain Bagging for parallelism and lower training cost. Cyclic led on mean recall in both main comparisons. The reused windows, related synthetic populations, single host and simulated approvals limit generalization. No experiment establishes production readiness or superiority over a separately evaluated paper.

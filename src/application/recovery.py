@@ -44,7 +44,7 @@ class Review:
 class SessionGate:
     """Service-owned clock and risk. Only trusted reviewers hold signing keys."""
 
-    def __init__(self, identity, admin, adaptive=False):
+    def __init__(self, identity, admin, adaptive=False, *, sustained=False):
         if identity.public_bytes_raw() == admin.public_bytes_raw():
             raise ValueError("Independent authorities required")
         self.identity = identity
@@ -54,6 +54,8 @@ class SessionGate:
         self.sessions = {}
         self.last = {}
         self.restored = 0
+        self.sustained = sustained
+        self.low_since = {}
 
     def _verified(self, request, reply, now):
         if (
@@ -77,6 +79,8 @@ class SessionGate:
         if now <= self.last.get(user, -1):
             raise PermissionError("Repeated or stale account event")
         self.last[user] = now
+        if level != 1:
+            self.low_since.pop(user, None)
         if level == 4:
             self.sessions.pop(user, None)
             self.blocked[user] = now
@@ -84,6 +88,8 @@ class SessionGate:
         if user in self.blocked:
             incident = self.blocked[user]
             if level != 1 or now - incident < DAY or review is None:
+                return 4
+            if self.sustained and now - self.low_since.setdefault(user, now) < DAY:
                 return 4
             req = Review(user, RESOURCE, incident, now, secrets.token_hex(16))
             # Synchronous trusted service only. Each reply is usable for one request.
@@ -98,6 +104,7 @@ class SessionGate:
             if self.last.get(user) != now or self.blocked.get(user) != incident:
                 return 4
             self.last[user] = finished
+            self.low_since.pop(user, None)
             del self.blocked[user]
             self.restored += 1
         if level == 3:
@@ -124,7 +131,9 @@ class SessionGate:
         return level
 
 
-def reviewed_policy(nodes, p, cut, adaptive, display, *, approve):
+def reviewed_policy(
+    nodes, p, cut, adaptive, display, *, approve, sustained=False, observe=None
+):
     """Explicit scenario fixture. The gate never receives event labels."""
     events = pd.concat([n.events for n in nodes], ignore_index=True)
     times = (
@@ -133,7 +142,9 @@ def reviewed_policy(nodes, p, cut, adaptive, display, *, approve):
     risk = trace(events.user, p, cut, 0.25)
     levels = np.searchsorted([0.2, 0.45, 0.7], risk, side="right") + 1
     identity, admin = Ed25519PrivateKey.generate(), Ed25519PrivateKey.generate()
-    gate = SessionGate(identity.public_key(), admin.public_key(), adaptive)
+    gate = SessionGate(
+        identity.public_key(), admin.public_key(), adaptive, sustained=sustained
+    )
 
     def simulated_review(req):
         # Optimistic bound: a fresh successful MFA and positive human review
@@ -153,6 +164,8 @@ def reviewed_policy(nodes, p, cut, adaptive, display, *, approve):
     elapsed = perf_counter() - start
     # Evaluation only, after all authorization decisions are complete.
     y = np.concatenate([n.windows["test"][1] for n in nodes]).astype(bool)
+    if observe is not None:
+        observe(events.timestamp, risk, levels, outcomes)
     carried = (outcomes == 4) & (levels < 4)
     if display:
         print(

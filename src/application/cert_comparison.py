@@ -2,10 +2,12 @@
 
 import os
 from pathlib import Path
+from time import perf_counter
 
 import numpy as np
 import pandas as pd
 
+from src.application.memory import Peak
 from src.paper.blend import NAMES, check
 from src.paper.merge import merge_round
 from src.security.policy import trace
@@ -27,6 +29,8 @@ def run():
     for j, seed in enumerate(SEEDS):
         ids = sites(f, tr, seed)
         for method in [BAG, CYC] if j % 2 == 0 else [CYC, BAG]:
+            monitor = Peak()
+            infer_ms = 0
             costs = []
             preds = []
             for name in NAMES:
@@ -38,7 +42,12 @@ def run():
                     method, [(x[i], y[i]) for i in ids], (x[v], y[v]), seed, cfg
                 )
                 costs.append(m)
-                preds.append(tree(raw).inplace_predict(x[~tr]))
+                val_pred = tree(raw).inplace_predict(x[v])
+                batch = x[t]
+                start = perf_counter()
+                prediction = tree(raw).inplace_predict(batch)
+                infer_ms += 1000 * (perf_counter() - start)
+                preds.append(np.concatenate([val_pred, prediction]))
             totals = pd.DataFrame(costs).sum()
             assert totals.updates == 900 and totals.exposures == 180 * tr.sum()
             val, test = np.split(np.mean(preds, axis=0), [v.sum()])
@@ -73,6 +82,8 @@ def run():
                     trees=900,
                     steps=int(totals.rounds),
                     train_s=totals.seconds,
+                    infer_ms=infer_ms,
+                    **monitor.finish(),
                     payload_bytes=int(totals.payload),
                     model_bytes=int(totals.model_bytes),
                     **stats,

@@ -141,7 +141,7 @@ def index():
     lines = [
         "# Demonstration catalog",
         "",
-        "[Final review](17_review/README.md) · [Earlier audit](16_audit/README.md) · [Original application](15_application/README.md) · [Research report](../docs/paper/REPORT.md) · [900-tree print edition](../docs/blend/FLMAIDS_primary_results.pdf) · [Datasets and schemas](../synthetic/README.md)",
+        "[Matched evaluation](18_release/README.md) · [Dashboard](18_release/dashboard.html) · [Previous review](17_review/README.md) · [Earlier audit](16_audit/README.md) · [Original application](15_application/README.md) · [Research report](../docs/paper/REPORT.md) · [900-tree print edition](../docs/blend/FLMAIDS_primary_results.pdf) · [Datasets and schemas](../synthetic/README.md)",
         "",
         "Start with the application tables and the separate CERT benchmark. The catalog below also includes earlier studies and contributor files for reference. Each folder keeps its own evaluation protocol.",
         "",
@@ -163,6 +163,7 @@ def index():
     for folder, entries in sorted(
         groups.items(),
         key=lambda item: (
+            item[0] != "results/18_release",
             item[0] not in ["results/17_review", "results/16_audit", "results/15_application", "docs/blend", "synthetic/departments"],
             item[0],
         ),

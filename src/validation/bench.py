@@ -98,8 +98,8 @@ def pack(net):
     return buf.getvalue()
 
 
-def loadnet(payload):
-    net = network(48, NET)
+def loadnet(payload, width=48):
+    net = network(width, NET)
     net.load_state_dict(torch.load(io.BytesIO(payload), weights_only=True))
     return net
 
@@ -131,7 +131,7 @@ def local_tree(data, raw, params, bag):
 
 def local_net(shard, raw, c, mu):
     t = now()
-    net = loadnet(raw)
+    net = loadnet(raw, shard[0].shape[1])
     read = now() - t
     t = now()
     steps = neural_step(net, *shard, c, mu)
@@ -176,7 +176,7 @@ def train(name, shards, val, seed, c, parallel=True, offline=False):
         else shards
     )
     params.update(c.get("sampling", {}))
-    model = None if is_tree else network(48, NET)
+    model = None if is_tree else network(shards[0][0].shape[1], NET)
     raw = b"" if is_tree or central else pack(model)
     pool = ThreadPoolExecutor(max_workers=min(5, k)) if bag and parallel else None
     totals = {

@@ -1,6 +1,6 @@
 # Application demonstration and experimental methods
 
-[Final review](../../results/17_review/README.md) · [History study](../../results/16_audit/README.md) · [Original results](../../results/15_application/README.md) · [Paper corrections](CORRECTIONS.md) · [Source](../../src/application/demo.py)
+[Matched evaluation](../../results/18_release/README.md) · [History study](../../results/16_audit/README.md) · [Original results](../../results/15_application/README.md) · [Paper corrections](CORRECTIONS.md) · [Source](../../src/application/system.py)
 
 ## Start here
 
@@ -10,6 +10,20 @@ Use the repository root on Apple Silicon macOS with Python 3.11, Xcode command l
 brew install openssl@3 libomp
 python3.11 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
+bash scripts/flmaids.sh
+```
+
+Open the printed file address in a browser. The [offline dashboard](../../results/18_release/dashboard.html) is a self-contained run snapshot. On GitHub, download the HTML first. It shows actual five-site traffic, completed training steps, site alerts, daily risk, decisions and verified handshake counts. The client filter scopes the chart and event log. Training replay and the CSV download cover all sites. The interface updates after a run completes. It does not connect to an external service.
+
+The default uses seed 17 and requires the saved model, predictions and validation cutoff to match before writing `results/local_demo/dashboard.html`. Expect 88,738 training days, 48 rounds, two model deliveries per client, 5 full and 20 resumed connections, 122 alerts and 87 true positives. No review proof is supplied. There are 124 direct denials and 1,831 total denied days. Try `bash scripts/flmaids.sh --simulate-review` for a separate run with successful simulated approvals. For seed 17 it restores 73 sessions and denies 308 days. No external MFA provider, entitlement directory or human reviewer is connected.
+
+**Reproduction.** Run `bash scripts/reproduce_release.sh` from the repository root. The script creates an isolated results directory, repeats the searches and locked evaluation, reproduces the prefixes and scenarios, runs all seven security modes, writes a dashboard and rebuilds plots and tables. Default CERT evidence is copied from the frozen public CSV. The optional `--with-cert` flag requires the [private feature cache and frozen reference artifacts](../../src/application/cert_comparison.py). To regenerate just the published figures and tables use `FLMAIDS_OUTPUT=results/18_release .venv/bin/python -m src.application.release_report`. To compile the supplied supplement use `cd results/18_release && tectonic paper.tex`. After building the native library, run `.venv/bin/python -m pytest -q tests` from the repository root.
+
+**Boundaries.** Trusted departmental workers run in one process using loopback TLS. Each worker trains on its department file. Local feature records stay with the worker. The offline evaluator receives scores and labels and the dashboard displays aggregates. Test behavior is synthetic. The [current protocol](../../results/18_release/README.md) supersedes the archived demonstrations below.
+
+## Previous 240 vs 480 tree demonstration
+
+```bash
 bash scripts/final_demo.sh
 bash scripts/final_demo.sh simulated
 ```
