@@ -18,7 +18,7 @@ from src.validation.bench import CYC
 DEST = Path(os.environ.get("FLMAIDS_OUTPUT", "results/17_review"))
 
 
-def run():
+def run(*, observer=None):
     if (DEST / "cert.csv").exists():
         raise FileExistsError("Choose a new review directory")
     DEST.mkdir(exist_ok=True, parents=True)
@@ -55,6 +55,8 @@ def run():
             cut = pick(y[v], trace(f.user[v], val, raw, 0.75), 2)
             risk = trace(f.user[t], test, raw, 0.75)
             stats = metrics(y[t], risk, cut, f.scenario.to_numpy()[t])
+            if observer is not None:
+                observer(method, seed, y[t], risk)
             if method == BAG:
                 assert raw == lock.loc[seed, "raw"] and cut == lock.loc[seed, "cut"]
                 for k in (

@@ -231,3 +231,14 @@ __pycache__/
 !/results/19_verification/README.md
 !/results/19_verification/validation_only.csv
 !/results/FLMAIDS-Overleaf.zip
+
+!/results/20_investigation/
+/results/20_investigation/*
+!/results/20_investigation/*.csv
+!/results/20_investigation/*.md
+!/results/20_investigation/*.png
+!/results/20_investigation/*.pdf
+!/results/20_investigation/*.tex
+!/results/20_investigation/lock.json
+!/results/20_investigation/dashboard.html
+!/results/20_investigation/Overleaf.zip

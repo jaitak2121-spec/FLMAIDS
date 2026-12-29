@@ -78,7 +78,14 @@ def local_policy(nodes, parts, cut, adaptive, workflow, details=None):
 
 def execute(root, mode, seed, workflow="sustained", display=False):
     lock = locked()
-    assert [tuple(v) for v in lock["options"]] == OPTIONS
+    if lock.get("study") == "inquiry":
+        from src.investigation.evaluate import validate
+        from src.investigation.search import spec as recipe
+
+        lock = validate()
+    else:
+        assert [tuple(v) for v in lock["options"]] == OPTIONS
+        recipe = spec
     method = lock["security_method"]
     ref = (
         pd.read_csv(OUT / "detection.csv", converters={"cut": float})
@@ -128,7 +135,7 @@ def execute(root, mode, seed, workflow="sustained", display=False):
                     idx,
                     seed,
                     links,
-                    settings=spec(method, idx),
+                    settings=recipe(method, idx),
                     progress=progress,
                 )
                 links.distribute(raw)

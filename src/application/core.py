@@ -57,6 +57,15 @@ GRID = [
 
 
 def matrix(f, kind):
+    if kind in ("channel", "augmented"):
+        from src.investigation.features import channels
+
+        extra = channels(f).to_numpy()
+        return (
+            extra
+            if kind == "channel"
+            else np.column_stack([matrix(f, "profile"), extra])
+        )
     if kind == "profile":
         return np.column_stack(
             [matrix(f, "variation_history_core"), profile(f)]
@@ -149,7 +158,11 @@ def aggregate(raw, replies, bag, local):
 def train(
     nodes, method, idx, seed, links=None, display=False, *, settings=None, progress=None
 ):
-    _, depth, weight, rate, local = GRID[idx] if settings is None else settings
+    rule, depth, weight, rate, local = GRID[idx] if settings is None else settings
+    factors = np.ones(len(nodes))
+    if rule == "sqrt_size":
+        factors = np.sqrt([node.data.num_row() for node in nodes])
+        factors /= factors.mean()
     bag = method == BAG
     order = list(range(5))
     random.Random(seed).shuffle(order)
@@ -170,7 +183,7 @@ def train(
                     "tree_method": "hist",
                     "nthread": 1,
                     "max_depth": depth,
-                    "eta": rate / len(ids),
+                    "eta": float(rate * factors[i] / len(ids)),
                     "scale_pos_weight": weight,
                     "reg_lambda": 1,
                     "subsample": 0.9,
