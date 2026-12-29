@@ -1,6 +1,6 @@
 # Demonstration catalog
 
-[Latest audit](16_audit/README.md) · [Original application](15_application/README.md) · [Research report](../docs/paper/REPORT.md) · [900-tree print edition](../docs/blend/FLMAIDS_primary_results.pdf) · [Datasets and schemas](../synthetic/README.md)
+[Final review](17_review/README.md) · [Earlier audit](16_audit/README.md) · [Original application](15_application/README.md) · [Research report](../docs/paper/REPORT.md) · [900-tree print edition](../docs/blend/FLMAIDS_primary_results.pdf) · [Datasets and schemas](../synthetic/README.md)
 
 Start with the application tables and the separate CERT benchmark. The catalog below also includes earlier studies and contributor files for reference. Each folder keeps its own evaluation protocol.
 
@@ -30,6 +30,7 @@ Each arm includes ten runs of 900 exchanges. The plot combines both read holds a
 - [14_synthetic_clients](14_synthetic_clients/README.md)
 - [15_application](15_application/README.md)
 - [16_audit](16_audit/README.md)
+- [17_review](17_review/README.md)
 - [historical](historical/README.md)
 
 ## docs/blend
@@ -83,6 +84,25 @@ Each arm includes ten runs of 900 exchanges. The plot combines both read holds a
 | `temporal` | [CSV](../results/16_audit/temporal.csv) |
 | `transport` | [PDF](../results/16_audit/transport.pdf) · [PNG](../results/16_audit/transport.png) |
 | `validation` | [CSV](../results/16_audit/validation.csv) |
+
+## results/17_review
+
+| Artifact | Files |
+|---|---|
+| `cert` | [CSV](../results/17_review/cert.csv) |
+| `comparison` | [PDF](../results/17_review/comparison.pdf) · [PNG](../results/17_review/comparison.png) |
+| `curves` | [CSV](../results/17_review/curves.csv) · [PDF](../results/17_review/curves.pdf) · [PNG](../results/17_review/curves.png) |
+| `detection` | [CSV](../results/17_review/detection.csv) |
+| `manuscript` | [TEX](../results/17_review/manuscript.tex) |
+| `models` | [TEX](../results/17_review/models.tex) |
+| `paired` | [CSV](../results/17_review/paired.csv) |
+| `recovery` | [PDF](../results/17_review/recovery.pdf) · [PNG](../results/17_review/recovery.png) |
+| `review` | [PDF](../results/17_review/review.pdf) · [TEX](../results/17_review/review.tex) |
+| `reviewed_security` | [CSV](../results/17_review/reviewed_security.csv) |
+| `security` | [PDF](../results/17_review/security.pdf) · [PNG](../results/17_review/security.png) · [TEX](../results/17_review/security.tex) |
+| `summary` | [CSV](../results/17_review/summary.csv) |
+| `tables` | [TEX](../results/17_review/tables.tex) |
+| `validation` | [CSV](../results/17_review/validation.csv) |
 
 ## synthetic/departments
 

@@ -1,6 +1,6 @@
 # Application demonstration and experimental methods
 
-[Latest results](../../results/16_audit/README.md) · [Original results](../../results/15_application/README.md) · [Paper corrections](CORRECTIONS.md) · [Source](../../src/application/demo.py)
+[Final review](../../results/17_review/README.md) · [History study](../../results/16_audit/README.md) · [Original results](../../results/15_application/README.md) · [Paper corrections](CORRECTIONS.md) · [Source](../../src/application/demo.py)
 
 ## Start here
 
@@ -10,14 +10,21 @@ Use the repository root on Apple Silicon macOS with Python 3.11, Xcode command l
 brew install openssl@3 libomp
 python3.11 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-FLMAIDS_OUTPUT=results/16_audit bash scripts/demo.sh
+bash scripts/final_demo.sh
+bash scripts/final_demo.sh simulated
 ```
 
-The terminal is the live interface. Watch the five training counts, component progress, synthetic user scores, decision examples and verified delivery totals. The history-enhanced run at seed 17 returned **168 alerts, 99 true positives, 21,871 true negatives and 2,499 blocked days**. Of these, 2,328 were below the daily deny tier. Five full handshakes and 15 verified resumptions delivered 23.56 MB. See the [feature audit and error breakdown](../../results/16_audit/README.md). Run `bash scripts/reproduce_audit.sh` for a new isolated study.
+Both commands train the same five-site Bagging ensemble, verify global model and score digests and issue the same 140 alerts at seed 17. The first run supplies no recovery proof and blocks 2,256 days. The second simulates favorable independent MFA and administrator checks at the next eligible low-risk request. It blocks 291 days and preserves the 142 direct denials. The difference measures simulated review availability. It does not establish that every restoration was appropriate.
+
+The [employee gate](../../src/application/recovery.py) requires a full day since the latest revocation, a current Tier 1 request, two scoped proof signatures and a new session key. The standalone demo uses synthetic service events and in-memory state. Restarting the demonstration resets the world. No external credentials or identity service are involved. TLS ticket resumption applies to the FL connections and cannot clear an employee hold. [Security results and limitations](../../results/17_review/README.md) include the change in malicious access from each workflow. Run `bash scripts/reproduce_review.sh` to evaluate the complete client study in a fresh directory.
+
+## Earlier demonstrations
+
+Run `FLMAIDS_OUTPUT=results/16_audit bash scripts/demo.sh` to reproduce the history study. The terminal is the live interface. Watch the five training counts, component progress, synthetic user scores, decision examples and verified delivery totals. The history-enhanced run at seed 17 returned **168 alerts, 99 true positives, 21,871 true negatives and 2,499 blocked days**. Of these, 2,328 were below the daily deny tier. Five full handshakes and 15 verified resumptions delivered 23.56 MB. See the [feature audit and error breakdown](../../results/16_audit/README.md). Run `bash scripts/reproduce_audit.sh` for a new isolated study.
 
 For the original application, run `bash scripts/demo.sh` with FLMAIDS_OUTPUT unset. Seed 17 should return 201 raw alerts including 83 of 154 malicious days, 21,822 true negatives, five full handshakes and 15 verified resumptions on the tested environment. The demo returns a nonzero exit on a model, prediction or validation cutoff mismatch. Machine or library changes can cause byte-level differences. Investigate those differences before accepting new digests.
 
-## What executes
+## Original application and retained controls
 
 1. [Five clients](../../synthetic/departments/README.md) read separate files in worker threads. Local preprocessing excludes identity, label, scenario and timestamps from predictors. HR has 11,676 rows, Finance 17,768, IT 25,120, Operations 47,882 and Sales 31,270. The 506 employees produce 133,716 active days with 941 simulated malicious days. Incident draws precede behavior. Ordinary bulk work can overlap misuse. Day-end outcomes do not forecast the next day.
 2. The trusted coordinator sends the current component to each participating client. Bagging workers concurrently fit local deltas using only their own training matrix. [Ordered aggregation](../../src/paper/merge.py) appends the returned trees. Cyclic updates one client at a time. Each component contributes 24 trees per client. Final components go to all five peers and each acknowledges the received digest.

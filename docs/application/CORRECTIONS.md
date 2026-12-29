@@ -1,6 +1,6 @@
 # Paper corrections for FLMAIDS
 
-[Full crosswalk](AUDIT.md) · [80-cell screening check](../../results/16_audit/table_iv.csv) · [Application supplement](../../results/16_audit/companion.pdf) · [Current comparison tables](../../results/16_audit/README.md)
+[Final paper replacements](#final-replacement-text-and-tables) · [Full crosswalk](AUDIT.md) · [80-cell screening check](../../results/16_audit/table_iv.csv) · [Application supplement](../../results/16_audit/companion.pdf) · [Previous comparison tables](../../results/16_audit/README.md)
 
 Source for the original column is the supplied ten-page PDF, *Federated Learning-Based Malicious Agent Detection and Data Security*. The snapshot is the available Overleaf export. The live document was neither verified nor edited. Page numbers count from the title page. “Saved” identifies a value in a contributor artifact. It does not imply independent reproduction. [Replay differences](../team/RECONCILIATION.md) remain material.
 
@@ -44,3 +44,19 @@ Table III lists first-handshake cost, total security cost and overhead for 210 u
 ### Figure and table review
 
 The [two-page supplement](../../results/16_audit/companion.pdf) uses IEEE-style captions, ruled tables, blue/orange curves and grouped bars. [Detection](../../results/16_audit/detection.pdf) follows Figs. 2–3 with a 0–.25 ROC window, a log step axis for unequal schedules and synthetic scenarios. [Transport](../../results/16_audit/transport.pdf) follows the three-panel layout of Figs. 4–5. Run-level measurements replace the unavailable cumulative timing series. [Policy](../../results/16_audit/policy.pdf) follows Fig. 6 with two panels and explicitly measured baselines. Each has a vector PDF and a 300 dpi PNG. The tables preserve separate thresholds, populations and cost units. Historical plots retain their original design and attribution. This is a supplement, not an exact facsimile of the live Overleaf document.
+
+## Final replacement text and tables
+
+[Copy-ready paragraphs](../../results/17_review/manuscript.tex) · [Updated LaTeX](../../results/17_review/tables.tex) · [Rendered supplement](../../results/17_review/review.pdf) · [Seed-level data and uncertainty](../../results/17_review/README.md)
+
+The historical table above identifies what the supplied PDF actually reported. For the final manuscript, keep historical studies explicitly labeled and insert the new experiments as separate tables. Use the following replacements in the abstract, methods, results and conclusion.
+
+| Location | Original or previous value | Verified replacement and scope |
+|---|---|---|
+| Abstract, II, V, conclusion | Seven-silo AP .7391/.8028 and F1 .6704/.7012 | Matched 900-tree chronological CERT, ten assignments. B/C balanced accuracy 98.72% / 98.75%, precision 86.01% / 86.14%, recall 97.50% / 97.54%, F1 91.07% / 91.29%, PR-AUC .9880 / .9871. Keep the protocol distinct from Table V |
+| II, new simulation row | Earlier Bagging 77.43% BA and 50.44% F1, later 78.40% and 60.70%. Earlier Cyclic 76.25% and 48.04%, later 80.44% and 60.89% | Final client study, five seeds, 89 Bagging inputs, 112 Cyclic inputs. BA 79.94% / 77.11%, precision 62.19% / 67.91%, recall 60.13% / 54.42%, F1 60.98% / 59.54%. Only this row uses synthetic client data |
+| VI | Historical 210 vs 56 trees, conflicting timing logs | CERT B/C 13.32 ± 1.39 / 31.06 ± 1.46 s and 130.53 ± 10.34 / 207.50 ± 11.51 MB. Independent clients B/C 1.53 ± .11 / 6.51 ± .28 s and 20.88 ± .06 / 71.75 ± .49 MB. These offline costs exclude TLS and final deployment |
+| III, VII and Figs. 4–5 | Claimed 96.67% security time savings and 99.57% remote latency savings | Current five-site Bagging application, 190 full handshakes vs 5 full and 185 resumed. Mean fresh handshake 4.739 ms, resumed 1.034 ms. Above-payload traffic 6.064 vs 2.902 MB. Local fixed/adaptive decision times 6.02 vs 11.46 µs on matched PSK links. No remote employee timing |
+| Fig. 6 and conclusion | Daily tier percentages only | Add the [review comparison](../../results/17_review/recovery.pdf). With all eligible reviews simulated successful, carried benign blocks fell 93.21%. Malicious release rose by 11 days summed over three runs. Do not characterize all restorations as correct |
+
+For the existing two-column project, import the standalone tables using `\input{tables.tex}` once. The table captions distinguish data sources. Use `comparison.pdf`, `curves.pdf`, `security.pdf` and `recovery.pdf` from the final review folder with the graphicx package. The standalone review document uses a separate single-column print layout. The original paper and live Overleaf project have not been changed.

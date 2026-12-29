@@ -14,6 +14,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 from flmaids.aee import AdaptiveEncryptionEngine, select_tier
 from src.application.core import GRID, OUT, SEEDS, clients, metrics, threshold, train
+from src.application.recovery import reviewed_policy
 from src.application.study import locked
 from src.security.identity import generate
 from src.security.policy import trace
@@ -204,7 +205,7 @@ def policy(nodes, p, cut, adaptive, display):
     )
 
 
-def execute(root, mode, seed, display=False):
+def execute(root, mode, seed, display=False, review=None):
     lock = locked()
     method = lock["security_method"]
     ids = lock[method]
@@ -233,8 +234,6 @@ def execute(root, mode, seed, display=False):
         cut = threshold(*links.predict("validation"))
         y, p = links.predict("test")
     stats = metrics(y, p, cut)
-    policy_data = policy(nodes, p, cut, MODES[mode][3], display)
-    total = perf_counter() - start
     ref = (
         pd.read_csv(OUT / "detection.csv")
         .query("seed==@seed and method==@method")
@@ -246,6 +245,25 @@ def execute(root, mode, seed, display=False):
         or not np.isclose(cut, ref.cut)
     ):
         raise ValueError("Checkpoint or score mismatch")
+    if review is None:
+        policy_data = policy(nodes, p, cut, MODES[mode][3], display)
+    else:
+        if review not in ("missing", "simulated"):
+            raise ValueError("Unknown review mode")
+        policy_data = reviewed_policy(
+            nodes, p, cut, MODES[mode][3], display, approve=review == "simulated"
+        )
+    total = perf_counter() - start
+    if review is not None:
+        # Counterfactual on the exact same delivered scores, outside the timer.
+        baseline = reviewed_policy(nodes, p, cut, MODES[mode][3], False, approve=False)
+        if (
+            baseline["decisions_digest"]
+            != policy(nodes, p, cut, False, False)["decisions_digest"]
+        ):
+            raise ValueError("Unreviewed decisions changed")
+        policy_data.update({"baseline_" + k: v for k, v in baseline.items()})
+        policy_data["review"] = review
     if display:
         print(
             f"ALERTS {stats['tp'] + stats['fp']} | detected {stats['tp']} of {sum(y)} malicious days | correct benign {stats['tn']} | F1 {stats['f1']:.3f}"
@@ -266,18 +284,18 @@ def execute(root, mode, seed, display=False):
     )
 
 
-def main(benchmark=False):
+def main(benchmark=False, review=None):
     rows = []
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         generate(root, 5, ["S2", "S4", "H1"] if benchmark else ["H1"])
         if not benchmark:
-            return execute(root, "recovery", SEEDS[0], True)
+            return execute(root, "recovery", SEEDS[0], True, review)
         for seed in SEEDS[:3]:
             modes = list(MODES)
             random.Random(seed).shuffle(modes)
             for mode in modes:
-                row = execute(root, mode, seed)
+                row = execute(root, mode, seed, review=review)
                 print(seed, mode, row["total_s"], flush=True)
                 rows.append(row)
     results = pd.DataFrame(rows)
@@ -288,7 +306,10 @@ def main(benchmark=False):
         .all()
         .all()
     )
-    results.to_csv(OUT / "security.csv", index=False)
+    if review is not None:
+        results.to_csv(OUT / "reviewed_security.csv", index=False, mode="x")
+    else:
+        results.to_csv(OUT / "security.csv", index=False)
 
 
 if __name__ == "__main__":
@@ -296,4 +317,6 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--benchmark", action="store_true")
-    main(parser.parse_args().benchmark)
+    parser.add_argument("--review", choices=["missing", "simulated"])
+    args = parser.parse_args()
+    main(args.benchmark, args.review)

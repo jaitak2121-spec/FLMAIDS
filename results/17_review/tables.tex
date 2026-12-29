@@ -1,0 +1,53 @@
+\begin{table*}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Test percentages, mean and sample SD. FPR is a mean. CERT uses temporal F2 decisions and clients use raw validation F1 cutoffs.}
+\begin{tabular}{lrrrrrr}
+\hline
+Study & Seeds & BA & Precision & Recall & F1 & FPR \\ \hline
+CERT Bagging & 10 & 98.72 $\pm$ 1.07 & 86.01 $\pm$ 9.29 & 97.50 $\pm$ 2.16 & 91.07 $\pm$ 5.07 & 0.051 \\
+CERT Cyclic & 10 & 98.75 $\pm$ 1.21 & 86.14 $\pm$ 7.78 & 97.54 $\pm$ 2.42 & 91.29 $\pm$ 4.75 & 0.049 \\
+Clients Bagging & 5 & 79.94 $\pm$ 1.95 & 62.19 $\pm$ 3.34 & 60.13 $\pm$ 3.94 & 60.98 $\pm$ 0.89 & 0.260 \\
+Clients Cyclic & 5 & 77.11 $\pm$ 4.57 & 67.91 $\pm$ 7.54 & 54.42 $\pm$ 9.22 & 59.54 $\pm$ 4.08 & 0.193 \\
+\hline
+\end{tabular}
+\end{table*}
+\begin{table*}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Offline cost and ranking. Steps count parallel rounds or sequential visits. Areas use the full domain.}
+\begin{tabular}{lrrrrrr}
+\hline
+Study & Steps & Fit s & Payload MB & Model kB & PR-AUC & ROC-AUC \\ \hline
+CERT Bagging & 180 & 13.32 $\pm$ 1.39 & 130.53 $\pm$ 10.34 & 1267.17 $\pm$ 66.87 & 0.9880 & 0.999958 \\
+CERT Cyclic & 900 & 31.06 $\pm$ 1.46 & 207.50 $\pm$ 11.51 & 1274.01 $\pm$ 67.64 & 0.9871 & 0.999950 \\
+Clients Bagging & 36 & 1.53 $\pm$ 0.11 & 20.88 $\pm$ 0.06 & 444.77 $\pm$ 2.20 & 0.6530 & 0.978845 \\
+Clients Cyclic & 360 & 6.51 $\pm$ 0.28 & 71.75 $\pm$ 0.49 & 741.76 $\pm$ 3.55 & 0.6369 & 0.969039 \\
+\hline
+\end{tabular}
+\end{table*}
+\begin{table*}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Client simulation, Bagging, three seeds. Hybrid modes use ML-DSA-65 authentication. No early data.}
+\begin{tabular}{lrrrrrrrr}
+\hline
+Mode & Full & PSK & Full ms & PSK ms & FL s & Wire MB & Extra MB & Local $\mu$s \\ \hline
+Classical PSK & 5 & 185 & 1.392 & 0.869 & 1.694 & 23.491 & 0.416 & 5.98 \\
+Lattice full & 190 & 0 & 4.097 & -- & 1.846 & 29.126 & 6.052 & 6.04 \\
+Hybrid full & 190 & 0 & 4.739 & -- & 2.009 & 29.138 & 6.064 & 6.00 \\
+Hybrid PSK & 5 & 185 & 5.083 & 1.034 & 1.692 & 25.976 & 2.902 & 6.02 \\
+Hybrid PSK + AEE & 5 & 185 & 6.046 & 1.155 & 1.793 & 25.976 & 2.902 & 11.46 \\
+Persistent & 5 & 0 & 3.696 & -- & 1.667 & 23.291 & 0.216 & 6.50 \\
+Recovery & 5 & 15 & 4.760 & 1.278 & 1.712 & 23.535 & 0.461 & 6.58 \\
+\hline
+\end{tabular}
+\end{table*}
+\begin{table*}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Employee review scenarios. Mean counts over three seeds. Carried days occur below the daily deny tier.}
+\begin{tabular}{lrrrrrr}
+\hline
+Workflow & Restored & Pending & Benign direct & Benign carried & Malicious carried & Malicious released \\ \hline
+No proof & 0.0 & 96.0 & 61.7 & 2125.3 & 13.7 & 34.7 \\
+Simulated review & 100.3 & 6.3 & 61.7 & 144.3 & 9.0 & 38.3 \\
+\hline
+\end{tabular}
+\end{table*}

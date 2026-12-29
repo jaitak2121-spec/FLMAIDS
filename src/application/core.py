@@ -57,6 +57,9 @@ GRID = [
 
 
 def matrix(f, kind):
+    if kind.startswith("variation_"):
+        base = matrix(f, kind.removeprefix("variation_"))
+        return np.column_stack([base, variation(f)]).astype("f")
     if kind.startswith("history_"):
         extra = history(f)
         return np.column_stack([matrix(f, kind[8:]), extra]).astype("f")
@@ -238,3 +241,19 @@ def history(f):
     delta = (z - expected) / np.sqrt(1 + expected)
     last = delta.groupby(users).shift().fillna(0)
     return np.column_stack([delta, last, np.minimum(delta, last), delta + last])
+
+
+def variation(f):
+    """Current deviations from personal log-count history. No future moments."""
+    u = f.user
+    z = np.log1p(f[FEATURES[:10] + ["attachments"]].astype(float))
+    n = f.groupby("user").cumcount()
+
+    def earlier_mean(a):
+        return (a.groupby(u).cumsum() - a).div(n.clip(lower=1), axis=0)
+
+    avg = earlier_mean(z)
+    var = (earlier_mean(z * z) - avg**2).clip(lower=0)
+    delta = (z - avg) / np.sqrt(var + 0.1)
+    delta.loc[n < 7] = 0
+    return np.column_stack([delta, delta.max(axis=1), delta.clip(lower=0).mean(axis=1)])

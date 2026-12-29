@@ -1,0 +1,47 @@
+\documentclass[10pt,conference,onecolumn]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\setlength{\textfloatsep}{6pt}
+\setlength{\intextsep}{6pt}
+\begin{document}
+\title{FLMAIDS Detection and Session Recovery}
+\author{Final experimental review}
+\maketitle
+
+\noindent
+The CERT comparison assigns departments to five clients over ten seeds and evaluates 244 malicious days in 84,029 test days. The independent simulation contains 154 malicious days in 22,094 test days and uses five model seeds. These are retrospective analyses. The same test population recurs across seeds.
+
+\begin{figure*}[!h]
+\centering
+\includegraphics[width=.85\textwidth]{comparison.pdf}
+\caption{Test performance, fit time and serialized payload. Bars show means with sample standard deviations. CERT uses the same blend recipe and per-tree learning rate across strategies. The client study keeps its validation-selected budgets. Encoding affects the CERT traffic comparison.}
+\end{figure*}
+
+\input{models.tex}
+
+\noindent
+We retained Bagging for parallel training. It used less time and traffic in all ten CERT pairs. The mean F1 differences (Bagging minus Cyclic) were $-0.21$ percentage points on CERT and $+1.44$ on independent clients. Paired 95\% intervals of $[-1.99,1.56]$ and $[-4.26,7.14]$ include zero. On the clients, Bagging caught more malicious days and Cyclic issued fewer false alarms.
+\clearpage
+\section*{Authenticated delivery and local access decisions}
+
+\noindent
+Five local workers trained the 240-tree Bagging detector, exchanged updates and accepted the redistributed models. All 21 loopback runs reproduced the reference predictions and matched decisions within seed. Three seeds were repeated across seven connection modes. Early data was disabled.
+
+\begin{figure*}[!h]
+\centering
+\includegraphics[width=.92\textwidth]{security.pdf}
+\caption{Run means and sample standard deviations on a shared host. Fresh and PSK use the same reconnect schedule. Adaptive applies different local resource keys. Policy time excludes human response delays.}
+\end{figure*}
+
+\input{security.tex}
+
+\begin{figure*}[!h]
+\centering
+\includegraphics[width=.76\textwidth]{recovery.pdf}
+\caption{Each line pairs the same seed under missing proofs and simulated successful reviews. Labels were used only after policy replay. Benign activity does not prove resource entitlement.}
+\end{figure*}
+
+\noindent
+A low-risk request at least 24 hours after revocation requires fresh identity and administrator evidence to reopen a session. Under simulated approvals, benign carryover fell by 93.21\%. The same policy released data on 11 additional malicious days across the three runs. A real deployment needs independent verification and durable revocation state.
+\end{document}

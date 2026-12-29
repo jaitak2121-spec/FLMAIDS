@@ -206,3 +206,12 @@ __pycache__/
 !/results/16_audit/*.png
 !/results/16_audit/*.tex
 !/results/16_audit/lock.json
+
+!/results/17_review/
+/results/17_review/*
+!/results/17_review/*.csv
+!/results/17_review/*.md
+!/results/17_review/*.tex
+!/results/17_review/*.png
+!/results/17_review/*.pdf
+!/results/17_review/lock.json

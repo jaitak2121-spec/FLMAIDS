@@ -100,11 +100,33 @@ def evaluate():
             start = perf_counter()
             y, p = ensemble(nodes, models, "test")
             infer_ms = 1000 * (perf_counter() - start)
+            extra = {}
+            if "variation_history_" in lock.get("prefix", {}).values():
+                from src.departments.generate import DATA, TEST
+
+                starts = []
+                for node in nodes:
+                    source = pd.read_csv(
+                        DATA / f"{node.name}.csv",
+                        usecols=["user", "date", "label"],
+                        parse_dates=["date"],
+                    )
+                    starts.extend(
+                        (
+                            source.label.eq(1)
+                            & source.groupby("user").label.shift().ne(1)
+                        )[source.date >= TEST]
+                    )
+                extra = {
+                    "starts": sum(starts),
+                    "start_recall": (p[starts] >= cut).mean(),
+                }
             rows.append(
                 dict(
                     method=method,
                     seed=seed,
                     cut=cut,
+                    **extra,
                     infer_ms=infer_ms,
                     model_digest=hashlib.sha256(b"".join(models)).hexdigest(),
                     prediction_digest=hashlib.sha256(p.tobytes()).hexdigest(),

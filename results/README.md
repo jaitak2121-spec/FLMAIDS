@@ -1,6 +1,23 @@
 # FLMAIDS research results
 
-## Final demonstration
+## Final comparison and recovery
+
+[Review and limitations](17_review/README.md) · [Print PDF](17_review/review.pdf) · [Paper tables](17_review/tables.tex) · [All files](DEMO.md)
+
+**Keep FedXgbBagging for parallel operation.** With 900 trees each on CERT, Cyclic averaged 98.75% balanced accuracy and 91.29% F1 versus 98.72% and 91.07% for Bagging. The paired F1 difference (Bagging minus Cyclic) was −0.21 percentage points, with a 95% interval of −1.99 to +1.56. Bagging used 13.32 s and 130.53 MB per fit versus 31.06 s and 207.50 MB. On the independent clients, Bagging had higher mean recall and Cyclic had higher precision.
+
+| Evidence | Figures and sources |
+|---|---|
+| Matched 900-tree CERT study | [Chart](17_review/comparison.pdf) · [Ten pairs](17_review/cert.csv) · [Paper table](17_review/models.tex) |
+| Independent departments | [Validation](17_review/validation.csv) · [Test](17_review/detection.csv) · [Curves](17_review/curves.pdf) · [Points](17_review/curves.csv) |
+| Seven security modes | [Cost chart](17_review/security.pdf) · [Measurements](17_review/reviewed_security.csv) · [Security tables](17_review/security.tex) |
+| Session recovery | [Paired access outcomes](17_review/recovery.pdf) · [Demo and controls](17_review/README.md) |
+| Uncertainty | [Means and SDs](17_review/summary.csv) · [Paired 95% intervals](17_review/paired.csv) |
+| Paper corrections | [Overleaf changes](../docs/application/CORRECTIONS.md) · [Screening cells](16_audit/table_iv.csv) |
+
+Simulated recovery reduced benign carryover by 93.21% and increased malicious days granted access by 3.7 per run. Default to withholding access when signed identity and administrator evidence are missing.
+
+## Prior history study
 
 [Two-page supplement](16_audit/companion.pdf) · [Full results and methodology](16_audit/README.md) · [Paper corrections](../docs/application/CORRECTIONS.md) · [Independent client datasets](../synthetic/departments/README.md)
 
