@@ -1,6 +1,6 @@
 # Demonstration catalog
 
-[Matched evaluation](18_release/README.md) · [Dashboard](18_release/dashboard.html) · [Previous review](17_review/README.md) · [Earlier audit](16_audit/README.md) · [Original application](15_application/README.md) · [Research report](../docs/paper/REPORT.md) · [900-tree print edition](../docs/blend/FLMAIDS_primary_results.pdf) · [Datasets and schemas](../synthetic/README.md)
+[Verification and directory tree](19_verification/README.md) · [Overleaf ZIP](FLMAIDS-Overleaf.zip) · [Matched evaluation](18_release/README.md) · [Dashboard](18_release/dashboard.html) · [Previous review](17_review/README.md) · [Earlier audit](16_audit/README.md) · [Original application](15_application/README.md) · [Research report](../docs/paper/REPORT.md) · [900-tree print edition](../docs/blend/FLMAIDS_primary_results.pdf) · [Datasets and schemas](../synthetic/README.md)
 
 Start with the application tables and the separate CERT benchmark. The catalog below also includes earlier studies and contributor files for reference. Each folder keeps its own evaluation protocol.
 
@@ -32,6 +32,7 @@ Each arm includes ten runs of 900 exchanges. The plot combines both read holds a
 - [16_audit](16_audit/README.md)
 - [17_review](17_review/README.md)
 - [18_release](18_release/README.md)
+- [19_verification](19_verification/README.md)
 - [historical](historical/README.md)
 
 ## results/18_release
@@ -589,6 +590,12 @@ Each arm includes ten runs of 900 exchanges. The plot combines both read holds a
 | `runs` | [CSV](../results/14_synthetic_clients/runs.csv) |
 | `summary` | [CSV](../results/14_synthetic_clients/summary.csv) |
 | `transfers` | [CSV](../results/14_synthetic_clients/transfers.csv) |
+
+## results/19_verification
+
+| Artifact | Files |
+|---|---|
+| `validation_only` | [CSV](../results/19_verification/validation_only.csv) |
 
 ## synthetic
 

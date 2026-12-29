@@ -225,3 +225,9 @@ __pycache__/
 !/results/18_release/*.pdf
 !/results/18_release/lock.json
 !/results/18_release/dashboard.html
+
+!/results/19_verification/
+/results/19_verification/*
+!/results/19_verification/README.md
+!/results/19_verification/validation_only.csv
+!/results/FLMAIDS-Overleaf.zip

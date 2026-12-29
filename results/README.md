@@ -1,5 +1,7 @@
 # FLMAIDS research results
 
+[Final verification, directory tree and demo](19_verification/README.md) · [Overleaf ZIP](FLMAIDS-Overleaf.zip) · [Validation-only investigation](19_verification/validation_only.csv)
+
 ## Final matched evaluation
 
 [Full report](18_release/README.md) · [Five-page PDF](18_release/paper.pdf) · [Dashboard snapshot](18_release/dashboard.html) · [All studies and individual files](DEMO.md)

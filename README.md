@@ -2,7 +2,7 @@
 
 Five trusted departments train local XGBoost models. A coordinator receives encrypted model updates, builds the global detector and redistributes it. Employees receive a day-end risk score that drives monitoring, step-up or denial.
 
-**[Run the demo](docs/application/README.md) · [Final comparison](results/18_release/README.md) · [Manuscript audit](docs/application/CORRECTIONS.md) · [Research catalog](results/DEMO.md)**
+**[Directory tree and five-step demo](results/19_verification/README.md) · [Overleaf ZIP](results/FLMAIDS-Overleaf.zip) · [Run the demo](docs/application/README.md) · [Final comparison](results/18_release/README.md) · [Manuscript audit](docs/application/CORRECTIONS.md) · [Research catalog](results/DEMO.md)**
 
 ## System architecture
 
@@ -25,6 +25,8 @@ Open the printed local file to filter the dashboard by department, replay traini
 The default withholds access after revocation without proof. For the optional scenario with simulated successful identity, MFA and administrator checks, use `bash scripts/flmaids.sh --simulate-review`. The [two-observation rule](src/application/recovery.py) reduced benign days blocked by prior holds from 1,583.7 to 175.0 but increased malicious days granted access from 42.7 to 45.7 per run. A real independent review service is required for deployment.
 
 ## Which results to cite
+
+**Bagging** means **FedXgbBagging**, the parallel method selected in the [application configuration](results/18_release/lock.json). **Cyclic** means **FedXgbCyclic**, the sequential comparator. The [last validation-only check](results/19_verification/validation_only.csv) is exploratory and leaves both reported detectors unchanged.
 
 [Paper supplement](results/18_release/paper.pdf) · [Model and security results](results/18_release/README.md) · [Overleaf tables](results/18_release/tables.tex) · [Earlier ten-method screening](docs/daily/analysis/all-methods.csv)
 
