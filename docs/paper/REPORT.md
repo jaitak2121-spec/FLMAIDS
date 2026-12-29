@@ -1,6 +1,16 @@
 # FLMAIDS research results
 
-## Final matched evaluation
+## Latest comparison · Study 20
+
+[Results and figures](../../results/20_investigation/README.md) · [Paper PDF](../../results/20_investigation/paper.pdf) · [Overleaf ZIP](../../results/20_investigation/Overleaf.zip) · [MAIDS comparison](../../results/20_investigation/maids.csv) · [Five departments](../../synthetic/departments/README.md) · [Three independent replications](../../synthetic/replications/README.md)
+
+**FedXgbBagging remains the parallel detector.** In the matched CERT replay, Bagging achieved 98.72% balanced accuracy and 91.07% F1 in 14.50 s with 130.53 MB of training traffic. Sequential FedXgbCyclic achieved 98.75% and 91.29% in 35.05 s with 207.50 MB. The 99.10% threshold analysis remains retrospective.
+
+On the independent simulated departments, Bagging achieved 77.90% balanced accuracy and 62.16% F1. The new validation-selected Cyclic configuration reached 79.56% and 61.66%. It caught more malicious days at lower precision. [Paired intervals](../../results/20_investigation/paired.csv) include zero for the F1 differences. Use the [matched measurements](../../results/20_investigation/comparison.csv) for costs. Study 18 below retains the earlier client configuration and timings.
+
+[Employee access and recovery](../../src/application/recovery.py) · [Hybrid TLS](../../src/security/tls.py) · [OpenSSL implementation](../../scripts/secure_tls.c) · [Secure demo](../../src/application/demo.py) · [Security results](../../results/20_investigation/security.csv)
+
+## Original matched evaluation · Study 18
 
 [Full report](../../results/18_release/README.md) · [Five-page PDF](../../results/18_release/paper.pdf) · [Dashboard snapshot](../../results/18_release/dashboard.html) · [All studies and individual files](../../results/DEMO.md)
 

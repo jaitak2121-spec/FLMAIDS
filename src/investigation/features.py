@@ -56,7 +56,7 @@ def channels(f):
         z.attachments, z.email * (base.attachments + 0.2) / (base.email + 0.5)
     )
     out["site_device"] = signed(z.device / 2, base.device / 2)
-    out["weekend"] = f.date.dt.dayofweek.ge(5).astype(float)
+    out["weekend"] = f.date.dt.day_of_week.ge(5).astype(float)
     out["month_end"] = f.date.dt.day.ge(26).astype(float)
     out["gap"] = f.groupby("user").date.diff().dt.days.fillna(0).clip(0, 14)
     out.loc[n < 5] = 0

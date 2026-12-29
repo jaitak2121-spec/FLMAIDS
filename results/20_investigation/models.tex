@@ -1,0 +1,28 @@
+\begin{table*}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Day-level detection means. Rates in percent. Units are ten CERT assignments, five client seeds or three fresh populations averaged over five seeds.}
+\begin{tabular}{lrrrrrrrrr}
+\hline
+Study & Units & Acc. & BA & Prec. & Recall & F1 & FPR & PR-AUC & ROC-AUC \\ \hline
+CERT Bagging & 10 & 99.942 & 98.72 & 86.01 & 97.50 & 91.07 & 0.051 & 0.9880 & 0.999958 \\
+CERT Cyclic & 10 & 99.944 & 98.75 & 86.14 & 97.54 & 91.29 & 0.049 & 0.9871 & 0.999950 \\
+Clients Bagging & 5 & 99.525 & 77.90 & 70.28 & 55.97 & 62.16 & 0.170 & 0.6604 & 0.979073 \\
+Clients Cyclic & 5 & 99.486 & 79.56 & 65.26 & 59.35 & 61.66 & 0.232 & 0.6552 & 0.977560 \\
+Fresh Bagging & 3 & 99.535 & 77.51 & 74.22 & 55.15 & 62.95 & 0.142 & 0.6812 & 0.980902 \\
+Fresh Cyclic & 3 & 99.501 & 78.57 & 69.42 & 57.34 & 62.27 & 0.191 & 0.6714 & 0.978866 \\
+\hline
+\end{tabular}
+\end{table*}
+\begin{table*}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Offline costs. Fit, batch inference and training payload show means and sample SD. RSS is sampled process memory.}
+\begin{tabular}{lrrrrrr}
+\hline
+Study & Steps & Fit s & Batch ms & MB & Model kB & RSS MB \\ \hline
+CERT Bagging & 180 & 14.50 $\pm$ 1.41 & 506.43 $\pm$ 66.42 & 130.53 $\pm$ 10.34 & 1267.2 & 2178.6 \\
+CERT Cyclic & 900 & 35.05 $\pm$ 4.03 & 505.07 $\pm$ 70.59 & 207.50 $\pm$ 11.51 & 1274.0 & 1987.6 \\
+Clients Bagging & 48 & 1.79 $\pm$ 0.03 & 40.28 $\pm$ 1.60 & 23.21 $\pm$ 0.11 & 384.8 & 1295.4 \\
+Clients Cyclic & 240 & 3.84 $\pm$ 0.21 & 38.87 $\pm$ 1.44 & 44.19 $\pm$ 0.11 & 363.3 & 1214.3 \\
+\hline
+\end{tabular}
+\end{table*}

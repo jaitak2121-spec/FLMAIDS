@@ -1,0 +1,75 @@
+\begin{table*}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Day-level detection means. Rates in percent. Units are ten CERT assignments, five client seeds or three fresh populations averaged over five seeds.}
+\begin{tabular}{lrrrrrrrrr}
+\hline
+Study & Units & Acc. & BA & Prec. & Recall & F1 & FPR & PR-AUC & ROC-AUC \\ \hline
+CERT Bagging & 10 & 99.942 & 98.72 & 86.01 & 97.50 & 91.07 & 0.051 & 0.9880 & 0.999958 \\
+CERT Cyclic & 10 & 99.944 & 98.75 & 86.14 & 97.54 & 91.29 & 0.049 & 0.9871 & 0.999950 \\
+Clients Bagging & 5 & 99.525 & 77.90 & 70.28 & 55.97 & 62.16 & 0.170 & 0.6604 & 0.979073 \\
+Clients Cyclic & 5 & 99.486 & 79.56 & 65.26 & 59.35 & 61.66 & 0.232 & 0.6552 & 0.977560 \\
+Fresh Bagging & 3 & 99.535 & 77.51 & 74.22 & 55.15 & 62.95 & 0.142 & 0.6812 & 0.980902 \\
+Fresh Cyclic & 3 & 99.501 & 78.57 & 69.42 & 57.34 & 62.27 & 0.191 & 0.6714 & 0.978866 \\
+\hline
+\end{tabular}
+\end{table*}
+\begin{table*}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Offline costs. Fit, batch inference and training payload show means and sample SD. RSS is sampled process memory.}
+\begin{tabular}{lrrrrrr}
+\hline
+Study & Steps & Fit s & Batch ms & MB & Model kB & RSS MB \\ \hline
+CERT Bagging & 180 & 14.50 $\pm$ 1.41 & 506.43 $\pm$ 66.42 & 130.53 $\pm$ 10.34 & 1267.2 & 2178.6 \\
+CERT Cyclic & 900 & 35.05 $\pm$ 4.03 & 505.07 $\pm$ 70.59 & 207.50 $\pm$ 11.51 & 1274.0 & 1987.6 \\
+Clients Bagging & 48 & 1.79 $\pm$ 0.03 & 40.28 $\pm$ 1.60 & 23.21 $\pm$ 0.11 & 384.8 & 1295.4 \\
+Clients Cyclic & 240 & 3.84 $\pm$ 0.21 & 38.87 $\pm$ 1.44 & 44.19 $\pm$ 0.11 & 363.3 & 1214.3 \\
+\hline
+\end{tabular}
+\end{table*}
+\begin{table*}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Independent employee-days by department. Counts are means over five fits. Percentages average per-run ratios.}
+\begin{tabular}{lrrrrrrrrr}
+\hline
+Department & Strategy & TN & FP & FN & TP & BA & Precision & Recall & F1 \\ \hline
+Finance & Bagging & 2909.2 & 3.8 & 10.4 & 6.6 & 69.35 & 63.97 & 38.82 & 48.09 \\
+HR & Bagging & 1899.8 & 1.2 & 4.4 & 7.6 & 81.64 & 88.89 & 63.33 & 73.28 \\
+IT & Bagging & 4073.6 & 6.4 & 18.8 & 19.2 & 75.18 & 75.31 & 50.53 & 60.39 \\
+Operations & Bagging & 7889.6 & 18.4 & 18.0 & 37.0 & 83.52 & 67.19 & 67.27 & 67.07 \\
+Sales & Bagging & 5130.6 & 7.4 & 16.2 & 15.8 & 74.62 & 69.16 & 49.38 & 57.32 \\
+Finance & Cyclic & 2909.8 & 3.2 & 10.0 & 7.0 & 70.53 & 70.26 & 41.18 & 51.47 \\
+HR & Cyclic & 1899.6 & 1.4 & 5.2 & 6.8 & 78.30 & 86.75 & 56.67 & 67.22 \\
+IT & Cyclic & 4069.4 & 10.6 & 18.2 & 19.8 & 75.92 & 66.10 & 52.11 & 57.68 \\
+Operations & Cyclic & 7882.6 & 25.4 & 13.8 & 41.2 & 87.29 & 62.52 & 74.91 & 67.77 \\
+Sales & Cyclic & 5127.6 & 10.4 & 15.4 & 16.6 & 75.84 & 63.62 & 51.88 & 56.47 \\
+\hline
+\end{tabular}
+\end{table*}
+\begin{table*}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Three matched loopback runs per mode. No early updates. Local time includes policy and authorized resource handling.}
+\begin{tabular}{lrrrrrrrr}
+\hline
+Mode & Full & PSK & Full ms & PSK ms & FL s & Wire MB & Extra MB & Local $\mu$s \\ \hline
+Classical PSK & 5 & 245 & 1.502 & 0.809 & 2.115 & 25.729 & 0.539 & 5.76 \\
+Lattice full & 250 & 0 & 5.437 & -- & 2.915 & 33.146 & 7.956 & 6.19 \\
+Hybrid full & 250 & 0 & 4.534 & -- & 2.461 & 33.162 & 7.972 & 5.93 \\
+Hybrid PSK & 5 & 245 & 4.788 & 1.429 & 2.583 & 28.965 & 3.775 & 6.43 \\
+Hybrid PSK + AEE & 5 & 245 & 3.564 & 1.202 & 2.496 & 28.965 & 3.775 & 11.33 \\
+Persistent & 5 & 0 & 4.013 & -- & 2.120 & 25.418 & 0.228 & 6.12 \\
+Recovery & 5 & 20 & 4.253 & 1.092 & 2.136 & 25.734 & 0.545 & 6.02 \\
+\hline
+\end{tabular}
+\end{table*}
+\begin{table*}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Simulated employee review. Events are active days. Restorations count sessions and pending counts accounts.}
+\begin{tabular}{lrrrrrr}
+\hline
+Review & Restored & Pending & Direct benign & Prior benign & Prior malicious & Released malicious \\ \hline
+missing & 0.0 & 69.7 & 33.3 & 1583.7 & 10.7 & 42.7 \\
+single & 69.7 & 5.3 & 33.3 & 105.7 & 6.7 & 46.0 \\
+sustained & 68.7 & 6.3 & 33.3 & 175.0 & 7.0 & 45.7 \\
+\hline
+\end{tabular}
+\end{table*}

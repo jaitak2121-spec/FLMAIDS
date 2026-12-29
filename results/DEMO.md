@@ -1,5 +1,7 @@
 # Demonstration catalog
 
+[Latest investigation](20_investigation/README.md) · [New populations](../synthetic/replications/README.md) · [Study 20 ZIP](20_investigation/Overleaf.zip)
+
 [Verification and directory tree](19_verification/README.md) · [Overleaf ZIP](FLMAIDS-Overleaf.zip) · [Matched evaluation](18_release/README.md) · [Dashboard](18_release/dashboard.html) · [Previous review](17_review/README.md) · [Earlier audit](16_audit/README.md) · [Original application](15_application/README.md) · [Research report](../docs/paper/REPORT.md) · [900-tree print edition](../docs/blend/FLMAIDS_primary_results.pdf) · [Datasets and schemas](../synthetic/README.md)
 
 Start with the application tables and the separate CERT benchmark. The catalog below also includes earlier studies and contributor files for reference. Each folder keeps its own evaluation protocol.
@@ -33,7 +35,43 @@ Each arm includes ten runs of 900 exchanges. The plot combines both read holds a
 - [17_review](17_review/README.md)
 - [18_release](18_release/README.md)
 - [19_verification](19_verification/README.md)
+- [20_investigation](20_investigation/README.md)
 - [historical](historical/README.md)
+
+## results/20_investigation
+
+| Artifact | Files |
+|---|---|
+| `cert` | [CSV](../results/20_investigation/cert.csv) |
+| `cert_curves` | [CSV](../results/20_investigation/cert_curves.csv) |
+| `clients` | [PDF](../results/20_investigation/clients.pdf) · [PNG](../results/20_investigation/clients.png) |
+| `comparison` | [CSV](../results/20_investigation/comparison.csv) · [PDF](../results/20_investigation/comparison.pdf) · [PNG](../results/20_investigation/comparison.png) |
+| `confusion` | [PDF](../results/20_investigation/confusion.pdf) · [PNG](../results/20_investigation/confusion.png) |
+| `curves` | [CSV](../results/20_investigation/curves.csv) · [PDF](../results/20_investigation/curves.pdf) · [PNG](../results/20_investigation/curves.png) |
+| `departments` | [CSV](../results/20_investigation/departments.csv) |
+| `detection` | [CSV](../results/20_investigation/detection.csv) |
+| `diagnostics` | [PDF](../results/20_investigation/diagnostics.pdf) · [PNG](../results/20_investigation/diagnostics.png) |
+| `distributions` | [CSV](../results/20_investigation/distributions.csv) |
+| `errors` | [CSV](../results/20_investigation/errors.csv) |
+| `importance` | [CSV](../results/20_investigation/importance.csv) |
+| `maids` | [CSV](../results/20_investigation/maids.csv) · [TEX](../results/20_investigation/maids.tex) |
+| `manuscript` | [TEX](../results/20_investigation/manuscript.tex) |
+| `models` | [TEX](../results/20_investigation/models.tex) |
+| `overlap` | [CSV](../results/20_investigation/overlap.csv) |
+| `paired` | [CSV](../results/20_investigation/paired.csv) |
+| `paper` | [PDF](../results/20_investigation/paper.pdf) · [TEX](../results/20_investigation/paper.tex) |
+| `pooled` | [CSV](../results/20_investigation/pooled.csv) |
+| `population_means` | [CSV](../results/20_investigation/population_means.csv) |
+| `quality` | [CSV](../results/20_investigation/quality.csv) |
+| `recovery` | [CSV](../results/20_investigation/recovery.csv) |
+| `replication` | [CSV](../results/20_investigation/replication.csv) |
+| `security` | [CSV](../results/20_investigation/security.csv) · [TEX](../results/20_investigation/security.tex) |
+| `site_means` | [CSV](../results/20_investigation/site_means.csv) |
+| `sites` | [TEX](../results/20_investigation/sites.tex) |
+| `summary` | [CSV](../results/20_investigation/summary.csv) |
+| `tables` | [TEX](../results/20_investigation/tables.tex) |
+| `transport` | [PDF](../results/20_investigation/transport.pdf) · [PNG](../results/20_investigation/transport.png) |
+| `validation` | [CSV](../results/20_investigation/validation.csv) |
 
 ## results/18_release
 
@@ -615,3 +653,9 @@ Each arm includes ten runs of 900 exchanges. The plot combines both read holds a
 | `IT` | [CSV](../synthetic/departments/samples/IT.csv) |
 | `Operations` | [CSV](../synthetic/departments/samples/Operations.csv) |
 | `Sales` | [CSV](../synthetic/departments/samples/Sales.csv) |
+
+## synthetic/replications
+
+| Artifact | Files |
+|---|---|
+| `manifest` | [CSV](../synthetic/replications/manifest.csv) |

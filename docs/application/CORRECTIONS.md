@@ -1,5 +1,11 @@
 # Paper corrections for FLMAIDS
 
+## Current replacement package · Study 20
+
+Use the [Study 20 ZIP](../../results/20_investigation/Overleaf.zip) for the latest methods, results and discussion. The audit below maps the supplied PDF to earlier studies. Retain its screening corrections. For the matched detector and security sections, replace the older text with [manuscript.tex](../../results/20_investigation/manuscript.tex) and use the new tables throughout. The independent Cyclic row changes from 78.54% balanced accuracy and 62.30% F1 to 79.56% and 61.66% under the new validation selection. The CERT detector stays fixed. Replace timings as a group.
+
+Compile `paper.tex` with XeLaTeX for the standalone supplement. For integration add `\usepackage{graphicx,tabularx}`, then include `\input{manuscript.tex}`, `\input{maids.tex}` and `\input{tables.tex}` once each in the corresponding sections. The last file already includes the model, department and security tables. Use the six figure captions in `paper.tex`. Cite [Gupta et al., Tables 4–5](https://doi.org/10.1007/s10586-023-04263-9) alongside the [MAIDS crosswalk](../../results/20_investigation/maids.csv). Avoid a superiority claim across different prediction units. The live Overleaf project remains unchanged.
+
 [Final paper replacements](#final-replacement-text-and-tables) · [Full crosswalk](AUDIT.md) · [80-cell screening check](../../results/16_audit/table_iv.csv) · [Application supplement](../../results/16_audit/companion.pdf) · [Previous comparison tables](../../results/16_audit/README.md)
 
 Source for the original column is the supplied ten-page PDF, *Federated Learning-Based Malicious Agent Detection and Data Security*. The snapshot is the available Overleaf export. The live document was neither verified nor edited. Page numbers count from the title page. “Saved” identifies a value in a contributor artifact. It does not imply independent reproduction. [Replay differences](../team/RECONCILIATION.md) remain material.
