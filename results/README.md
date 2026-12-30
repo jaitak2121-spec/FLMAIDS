@@ -1,5 +1,7 @@
 # FLMAIDS research results
 
+[Five independent synthetic companies](../synthetic/companies_v1/README.md) · [Study 24 results and graph](../results/24_companies/README.md)
+
 **[Study 23 · Bagging validation and alert costs](23_bagging/README.md)** · [Graphs](23_bagging/operating_points.png) · [All scores](23_bagging/summary.csv)
 
 The primary CERT result remains 98.72% balanced accuracy and 91.07% F1. Optimizing balanced accuracy alone reached 99.78% on CERT and 93.78% on synthetic clients, with substantially more false alarms. The application defaults are unchanged.

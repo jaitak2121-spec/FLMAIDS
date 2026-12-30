@@ -277,3 +277,9 @@ __pycache__/
 !/results/23_bagging/paper/*.tex
 !/results/23_bagging/paper/*.pdf
 /results/23_bagging/paper/main.*
+!/synthetic/companies_v1/*.csv
+!/results/24_companies/
+!/results/24_companies/*.csv
+!/results/24_companies/*.md
+!/results/24_companies/*.png
+!/results/24_companies/*.pdf
