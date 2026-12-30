@@ -1,5 +1,9 @@
 # FLMAIDS · Federated insider detection and data security
 
+**[Study 23 · Bagging validation and alert costs](results/23_bagging/README.md)** · [Graphs](results/23_bagging/operating_points.png) · [All scores](results/23_bagging/summary.csv)
+
+The primary CERT result remains 98.72% balanced accuracy and 91.07% F1. Optimizing balanced accuracy alone reached 99.78% on CERT and 93.78% on synthetic clients, with substantially more false alarms. The application defaults are unchanged.
+
 Five trusted departments train local XGBoost models. A coordinator receives encrypted model updates, builds the global detector and redistributes it. Employees receive a day-end risk score that drives monitoring, step-up or denial.
 
 **[Directory tree and five-step demo](results/19_verification/README.md) · [Study 18 ZIP](results/FLMAIDS-Overleaf.zip) · [Run the demo](docs/application/README.md) · [Study 18 comparison](results/18_release/README.md) · [Manuscript audit](docs/application/CORRECTIONS.md) · [Research catalog](results/DEMO.md)**
@@ -38,7 +42,7 @@ The default withholds access after revocation without proof. For the optional sc
 
 ## Which results to cite
 
-Use [Study 20](results/20_investigation/README.md) for the latest comparisons.
+Use [Study 20](results/20_investigation/README.md) for the matched Bagging and Cyclic comparisons.
 
 ### Original matched evaluation · Study 18
 
