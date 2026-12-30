@@ -3,7 +3,7 @@
 [Dashboard](../README.md) · [Paper brief](FINAL_RESULTS.md) · [Provenance audit](../../docs/team/RECONCILIATION.md)
 
 * **Jai Tak** coordinated the account-day baseline, aligned departmental experiments, parallel detector optimization, hybrid TLS and matched study. [Study report](../../docs/paper/REPORT.md)
-* **Krish** contributed the balanced evaluation, four-tier AEE and hybrid prototype. The submissions retain their own timing conventions, methods and outputs. [Original AEE](../../krish/README.md) · [Hybrid prototype](../../hybrid_krish/README.md)
+* **Krish** contributed the balanced evaluation, four-tier AEE and hybrid prototype. The submissions retain their own timing conventions, methods and outputs. [Original AEE](https://github.com/jaitak2121-spec/FLMAIDS/tree/68ea19f82dcfa7086d27e62a27036cf722ca1c10/krish/README.md) · [Hybrid prototype](https://github.com/jaitak2121-spec/FLMAIDS/tree/68ea19f82dcfa7086d27e62a27036cf722ca1c10/hybrid_krish/README.md)
 * **Anurag** contributed the shared federated and AEE workflow, causal employee EWMA and allow, escalate or deny flow. [PR #1](https://github.com/jaitak2121-spec/FLMAIDS/pull/1) · [Shared implementation](../../flmaids/)
 
 ## Research contribution statement

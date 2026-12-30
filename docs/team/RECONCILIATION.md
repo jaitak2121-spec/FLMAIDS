@@ -8,7 +8,7 @@ The historical ten-model run and curves remain in [daily](../daily/), controlled
 
 ## What was balanced?
 
-Krish's [metrics](../../krish/flmaids/metrics.py) average sensitivity and specificity with equal class weights. Neither class is resampled. The square root of the training negatives-to-positives ratio weights positive XGBoost gradients. User stratification keeps scenario representation across subsets, not equal class counts. The separate [earlier 244 versus 244 check](../security/balance.csv) resampled benign test days after scoring. It is not the contributor's procedure. We use all test days and no resampling. Training-only benign filtering for BenignAE is the sole class exclusion.
+Krish's [metrics](https://github.com/jaitak2121-spec/FLMAIDS/blob/68ea19f82dcfa7086d27e62a27036cf722ca1c10/krish/flmaids/metrics.py) average sensitivity and specificity with equal class weights. Neither class is resampled. The square root of the training negatives-to-positives ratio weights positive XGBoost gradients. User stratification keeps scenario representation across subsets, not equal class counts. The separate [earlier 244 versus 244 check](../security/balance.csv) resampled benign test days after scoring. It is not the contributor's procedure. We use all test days and no resampling. Training-only benign filtering for BenignAE is the sole class exclusion.
 
 | Choice | Krish and Anurag control | Aligned comparison |
 |---|---|---|
@@ -38,6 +38,6 @@ Here alone BA and F1 represent different cutoffs. The original 97.96% and 97.83%
 
 ## Security interpretation
 
-The [hybrid prototype](../../hybrid_krish/flmaids/hybrid_pqtls.py) performs signature and key operations in memory and counts later envelope uses as PSK resumptions. It has no TLS session negotiation. Its 203 and 49 subsequent operations and estimated 99.58% saving are not TLS evidence. The replay retains the contributor's labels for provenance only. No model updates were sent as TLS early data.
+The [hybrid prototype](https://github.com/jaitak2121-spec/FLMAIDS/blob/68ea19f82dcfa7086d27e62a27036cf722ca1c10/hybrid_krish/flmaids/hybrid_pqtls.py) performs signature and key operations in memory and counts later envelope uses as PSK resumptions. It has no TLS session negotiation. Its 203 and 49 subsequent operations and estimated 99.58% saving are not TLS evidence. The replay retains the contributor's labels for provenance only. No model updates were sent as TLS early data.
 
-The [original four-tier table](../../krish/docs/aee/table4_aee_latency_org.csv) reports 83.07% and 83.88% savings. The [replay](reference_policy.csv) estimates 83.09% and 80.56%. This is one minus a tier-frequency-weighted component latency divided by always running Tier 3 (AES-256-GCM, ChaCha20-Poly1305 and HMAC-SHA512 on a 4 KiB request). It excludes network training, real MFA, and human review. [Separate component trial](../security/cascade.csv) and the new full service replays answer different questions.
+The [original four-tier table](https://github.com/jaitak2121-spec/FLMAIDS/blob/68ea19f82dcfa7086d27e62a27036cf722ca1c10/krish/docs/aee/table4_aee_latency_org.csv) reports 83.07% and 83.88% savings. The [replay](reference_policy.csv) estimates 83.09% and 80.56%. This is one minus a tier-frequency-weighted component latency divided by always running Tier 3 (AES-256-GCM, ChaCha20-Poly1305 and HMAC-SHA512 on a 4 KiB request). It excludes network training, real MFA, and human review. [Separate component trial](../security/cascade.csv) and the new full service replays answer different questions.

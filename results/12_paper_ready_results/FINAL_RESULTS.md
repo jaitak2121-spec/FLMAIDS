@@ -51,7 +51,7 @@ Bagging trained faster on every matched seed. The paired balanced-accuracy diffe
 
 **Primary detector.** The 900-tree Bagging blend achieved **98.72% balanced accuracy, 86.01% precision, 97.50% recall and 91.07% F1**. It uses a different set of ten seeds, richer features and a frozen validation F2 cutoff. Its scores describe the deployed configuration under this protocol. The earlier 90-tree model remains the efficiency reference.
 
-[Matched seed data](../../docs/paper/models.csv) · [Paired intervals](../../docs/paper/summary.csv) · [Optimization](../04_model_optimization/README.md) · [Blend detection](../../docs/security/target_test.csv)
+[Matched seed data](../../docs/paper/models.csv) · [Paired intervals](../../docs/paper/summary.csv) · [Optimization](https://github.com/jaitak2121-spec/FLMAIDS/tree/68ea19f82dcfa7086d27e62a27036cf722ca1c10/results/04_model_optimization/README.md) · [Blend detection](../../docs/security/target_test.csv)
 
 ## 3. Static hybrid PQ-TLS versus risk-adaptive hybrid PQAC
 

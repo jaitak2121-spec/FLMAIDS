@@ -38,18 +38,18 @@ input{accent-color:#147e74;width:100%}.foot{margin-top:18px}#events{max-height:2
 <div class="row"><div><h1>Federation overview</h1><p id="subtitle"></p></div><button id="export">Download client CSV ↓</button></div>
 <section id="stats"></section>
 <div class="grid">
-<article><div class="row"><h2>Daily detection alerts</h2><select id="site" aria-label="Department"></select></div>
+<article><div class="row"><h2>Daily detection alerts</h2><select id="site" aria-label="Company"></select></div>
 <svg id="chart" viewBox="0 0 650 185" role="img" aria-label="Alert counts per active date"></svg>
 <p id="caption"></p></article>
 <article><div class="row"><h2>Secure transport</h2><span class="pill">Mutual TLS 1.3</span></div><div id="transport"></div><p class="note">X25519 + ML-KEM-768 · ML-DSA-65<br>AES-256-GCM · Early data disabled</p></article>
 <article><div class="row"><h2>Client training</h2><span class="pill" id="completed"></span></div>
-<div class="scroll"><table><thead><tr><th>Department</th><th>Train days</th><th>Trees so far</th><th>Final alerts</th><th>Wire MB</th></tr></thead><tbody id="clients"></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Company</th><th>Train days</th><th>Trees so far</th><th>Final alerts</th><th>Wire MB</th></tr></thead><tbody id="clients"></tbody></table></div>
 <div id="training"><div class="row"><label for="step">Replay training progress</label><small id="progress"></small></div>
 <input type="range" min="1" id="step"></div></article>
 <article><h2>Employee access</h2><div id="access"></div><p class="note" id="proof"></p></article>
 </div>
-<article class="foot"><div class="row"><h2>Alert and policy history</h2><small>Department totals by active date · Highest risk on a 0–100 scale</small></div>
-<div class="scroll" id="events"><table><thead><tr><th>Date</th><th>Department</th><th>Alerts</th><th>Peak risk</th><th>Step-up</th><th>Denied</th></tr></thead><tbody id="log"></tbody></table></div></article>
+<article class="foot"><div class="row"><h2>Alert and policy history</h2><small>Company totals by active date · Highest risk on a 0–100 scale</small></div>
+<div class="scroll" id="events"><table><thead><tr><th>Date</th><th>Company</th><th>Alerts</th><th>Peak risk</th><th>Step-up</th><th>Denied</th></tr></thead><tbody id="log"></tbody></table></div></article>
 <p class="foot">Completed synthetic run on localhost. Counts refer to employee-days. An alert is a detector output. A denial can also reflect an earlier revocation. The dashboard contains no employee records or keys.</p>
 </main>
 <script>
@@ -59,7 +59,7 @@ const sum=(a,k)=>a.reduce((v,s)=>v+s[k],0), total=k=>sum(sites,k);
 const detail=(a,b)=>'<div class="detail"><span>'+a+'</span><b>'+b+'</b></div>';
 const row=items=>'<tr>'+items.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
 el('status').textContent=r.verified?'✓  Run verified':'Unverified';
-el('subtitle').textContent=r.method+'   /   Synthetic departments   /   Seed '+r.seed;
+el('subtitle').textContent=r.method+'   /   Synthetic companies   /   Seed '+r.seed;
 el('stats').innerHTML=[
  ['Participating clients',sites.length,num(total('train'))+' local training days'],
  ['Detection alerts',num(total('alert')),num(total('tp'))+' of '+total('positive')+' malicious days caught'],
@@ -78,7 +78,7 @@ function advance(){
  el('progress').textContent='Step '+(index+1)+' / '+steps.length;
 }
 el('step').oninput=advance;advance();
-el('site').add(new Option('All departments',''));sites.forEach(s=>el('site').add(new Option(s.site,s.site)));
+el('site').add(new Option('All companies',''));sites.forEach(s=>el('site').add(new Option(s.site,s.site)));
 function render(){
  const active=sites.filter(s=>!el('site').value||s.site===el('site').value);
  const daily=active.flatMap(s=>s.daily.map(d=>({...d,site:s.site}))), dates=[...new Set(daily.map(d=>d.date))].sort();
@@ -90,7 +90,7 @@ function render(){
 }
 el('site').onchange=render;render();
 el('export').onclick=()=>{
- const csv=['department,training_days,test_days,alerts,true_positives,malicious_days,wire_bytes',...sites.map(s=>[s.site,s.train,s.days,s.alert,s.tp,s.positive,s.wire].join(','))].join('\n');
+ const csv=['company,training_days,test_days,alerts,true_positives,malicious_days,wire_bytes',...sites.map(s=>[s.site,s.train,s.days,s.alert,s.tp,s.positive,s.wire].join(','))].join('\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='flmaids-clients.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 </script></html>

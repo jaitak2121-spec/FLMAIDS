@@ -1,4 +1,4 @@
-"""Department-local feature preparation and federated model coordination."""
+"""Company-local feature preparation and federated model coordination."""
 
 import os
 import random
@@ -9,63 +9,29 @@ from time import perf_counter
 import numpy as np
 import pandas as pd
 import xgboost as xgb
-from sklearn.metrics import (
-    auc,
-    precision_recall_curve,
-    roc_auc_score,
-)
-
-from src.departments.benchmark import (
-    BAG,
-    CYC,
-    counts,
-    features,
-    threshold,
-    tree,
-    update,
-)
-from src.departments.generate import DATA, FEATURES, PROFILES, TEST, split
+from src.validation.bench import BAG, tree, local_tree
+from src.companies.protocol import FEATURES
+from src.unified.bagging import context_features
 from src.paper.merge import merge_round
 
-__all__ = [
-    "BAG",
-    "CYC",
-    "GRID",
-    "OUT",
-    "SEEDS",
-    "Department",
-    "aggregate",
-    "clients",
-    "matrix",
-    "metrics",
-    "score",
-    "threshold",
-    "train",
-    "tree",
-]
-OUT = Path(os.environ.get("FLMAIDS_OUTPUT", "results/15_application"))
+OUT = Path(os.environ.get("FLMAIDS_OUTPUT", "results/local_demo"))
 SEEDS = [17, 29, 43, 59, 71]
-# Features, depth, positive weight, nominal learning rate, local trees per visit
-GRID = [
-    ("core", 5, 5, 0.4, 1),
-    ("relative", 4, 5, 0.25, 1),
-    ("relative", 5, 15, 0.25, 1),
-    ("relative", 4, 2, 0.4, 2),
-    ("relative", 3, 10, 0.2, 2),
-    ("core", 4, 10, 0.2, 2),
-]
+
+
+def features(df):
+    frame = df[["date", "user", *FEATURES]]
+    return np.column_stack(
+        [np.log1p(frame[FEATURES].to_numpy(float)), context_features(frame)]
+    ).astype("f")
+
+
+def update(data, raw, params, bag):
+    # The existing Bagging worker returns a JSON delta. Use UBJ on both simulated links.
+    delta = local_tree(data, raw, params, bag)[0]
+    return bytes(tree(delta).save_raw("ubj")) if bag else delta
 
 
 def matrix(f, kind):
-    if kind in ("channel", "augmented"):
-        from src.investigation.features import channels
-
-        extra = channels(f).to_numpy()
-        return (
-            extra
-            if kind == "channel"
-            else np.column_stack([matrix(f, "profile"), extra])
-        )
     if kind == "profile":
         return np.column_stack(
             [matrix(f, "variation_history_core"), profile(f)]
@@ -91,29 +57,8 @@ def matrix(f, kind):
     return np.column_stack([base, residual, fractions]).astype("f")
 
 
-class Department:
-    def __init__(self, name, kind, testing):
-        self.name = name
-        f = pd.read_csv(DATA / f"{name}.csv", parse_dates=["date"])
-        if not testing:
-            f = f.loc[f.date < TEST].copy()
-        if (
-            not f.department.eq(name).all()
-            or not f.user.str.startswith(name + "-").all()
-        ):
-            raise ValueError("Foreign department")
-        x = matrix(f, kind)
-        part = split(f.date)
-        y = f.label.to_numpy("i")
-        self.data = xgb.DMatrix(x[part == "train"], label=y[part == "train"], nthread=1)
-        self.windows = {
-            k: (x[part == k], y[part == k])
-            for k in ("validation", "test")
-            if (part == k).any()
-        }
-        self.events = f.loc[part == "test", ["user", "timestamp"]].reset_index(
-            drop=True
-        )
+class Company:
+    def __init__(self):
         self.updates = 0
 
     def learn(self, raw, params, bag, local):
@@ -137,11 +82,6 @@ class Department:
         return y, tree(raw).inplace_predict(x)
 
 
-def clients(kind, testing=False):
-    with ThreadPoolExecutor(5) as pool:
-        return list(pool.map(lambda n: Department(n, kind, testing), PROFILES))
-
-
 def aggregate(raw, replies, bag, local):
     if not bag:
         return replies[0]
@@ -156,9 +96,9 @@ def aggregate(raw, replies, bag, local):
 
 
 def train(
-    nodes, method, idx, seed, links=None, display=False, *, settings=None, progress=None
+    nodes, method, idx, seed, links=None, display=False, *, settings, progress=None
 ):
-    rule, depth, weight, rate, local = GRID[idx] if settings is None else settings
+    rule, depth, weight, rate, local = settings
     factors = np.ones(len(nodes))
     if rule == "sqrt_size":
         factors = np.sqrt([node.data.num_row() for node in nodes])
@@ -217,20 +157,6 @@ def train(
         "model_bytes": len(raw),
         "steps": steps,
     }
-
-
-def score(nodes, raw, window):
-    return tuple(
-        np.concatenate(xs)
-        for xs in zip(*(node.predict(raw, window) for node in nodes), strict=True)
-    )
-
-
-def metrics(y, p, cut):
-    precision, recall, _ = precision_recall_curve(y, p)
-    return dict(
-        **counts(y, p, cut), pr_auc=auc(recall, precision), roc_auc=roc_auc_score(y, p)
-    )
 
 
 def history(f):

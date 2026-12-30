@@ -1,73 +1,146 @@
-import json
+from dataclasses import replace
 
-import numpy as np
-import pandas as pd
 import pytest
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-from src.application.core import DATA, OUT, SEEDS, clients, matrix
-from src.application.demo import MODES, execute, generate
-from src.application.study import locked
+from src.application.recovery import DAY, SessionGate
+from src.application.system import execute
+from src.security.identity import generate
 from src.security.base import HEADER
 from src.security.smoke import Context, pair
 
 
-def test_locked_selection_and_locality():
-    v = pd.read_csv(OUT / "validation.csv")
-    assert len(v) == 32 and set(v.seed) == {211, 223} and set(v.seed).isdisjoint(SEEDS)
-    scores = (
-        v.groupby(["method", "ids"])[["f1", "balanced_accuracy", "average_precision"]]
-        .mean()
-        .reset_index()
-    )
-    scores["objective"] = (scores.f1 + scores.balanced_accuracy) / 2
-    best = scores.sort_values(
-        ["objective", "average_precision", "ids"], ascending=[False, False, True]
-    ).drop_duplicates("method")
-    assert locked()["security_method"] == best.iloc[0].method
-    for r in best.itertuples():
-        assert json.loads(r.ids) == locked()[r.method]
-    for n in clients("relative"):
-        assert set(n.windows) == {"validation"} and n.events.empty
-        df = pd.read_csv(DATA / f"{n.name}.csv", parse_dates=["date"])
-        train = df[df.date < "2025-09-01"]
-        assert n.data.num_row() == len(train)
-        np.testing.assert_array_equal(n.data.get_label(), train.label)
-        x = matrix(df, "relative")
-        np.testing.assert_array_equal(
-            x[: len(train)], matrix(train.assign(label=0, scenario=0), "relative")
-        )
+@pytest.fixture
+def setup():
+    identity, admin = Ed25519PrivateKey.generate(), Ed25519PrivateKey.generate()
+
+    def sign(challenge):
+        return (
+            identity.sign(challenge.message("identity-and-mfa")),
+            admin.sign(challenge.message("review-and-entitlement")),
+        ), challenge.issued
+
+    return identity.public_key(), admin.public_key(), sign
 
 
-def test_saved_metrics_and_parity():
-    for file in ["controls", "matched", "detection", "temporal"]:
-        d = pd.read_csv(OUT / f"{file}.csv")
-        assert set(d.seed) == set(SEEDS) and not d.duplicated(["seed", "method"]).any()
-        assert (d.tp + d.fn == 154).all() and (d.tn + d.fp == 21940).all()
-        np.testing.assert_allclose(d.balanced_accuracy, (1 + d.recall - d.fpr) / 2)
-        np.testing.assert_allclose(d.f1, 2 * d.tp / (2 * d.tp + d.fp + d.fn))
-    sec = pd.read_csv(OUT / "security.csv")
-    assert len(sec) == 21 and set(sec["mode"]) == set(MODES) and sec.verified.all()
+@pytest.mark.parametrize("adaptive", [True, False])
+def test_session_lifecycle(setup, adaptive):
+    identity, admin, approve = setup
+    with pytest.raises(ValueError):
+        SessionGate(identity, identity)
+    gate = SessionGate(identity, admin, adaptive)
+    assert gate.request("a", 0, 1) == 1
+    original = gate.sessions["a"][1]
+    assert gate.request("a", 1, 4, approve) == 4
+    assert "a" not in gate.sessions
+    assert gate.request("a", DAY, 1, approve) == 4
+    assert gate.request("a", DAY + 1, 1) == 4
+    assert gate.request("a", DAY + 2, 2, approve) == 4
+    assert gate.request("a", DAY + 3, 3, approve) == 4
+    assert gate.request("a", DAY + 4, 1, approve) == 1
+    fresh = gate.sessions["a"][1]
+    assert fresh is not original and gate.restored == 1
+    if adaptive:
+        assert fresh.master_secret != original.master_secret
+    with pytest.raises(PermissionError):
+        gate.request("a", DAY + 4, 1, approve)
+    assert gate.request("a", 8 * DAY + 4, 2) == 2
+    assert gate.sessions["a"][1] is not fresh
+    assert gate.request("a", 9 * DAY, 3) == 3
+    assert "a" not in gate.sessions
+
+
+def test_scope_timeout_and_replay(setup):
+    identity, admin, approve = setup
+    gate = SessionGate(identity, admin)
+    gate.request("a", 0, 4)
+
+    def timeout(req):
+        raise TimeoutError
+
+    invalid = [
+        timeout,
+        lambda req: None,
+        lambda req: ((b"", approve(req)[0][1]), req.issued),
+        lambda req: ((approve(req)[0][0], b""), req.issued),
+        lambda req: (approve(req)[0], req.issued + 300),
+        lambda req: (approve(req)[0], req.issued - 1),
+    ]
+    for change in [
+        {"user": "b"},
+        {"resource": "other"},
+        {"incident": 2},
+        {"nonce": "other"},
+    ]:
+        invalid.append(lambda req, change=change: approve(replace(req, **change)))
+    for j, callback in enumerate(invalid):
+        assert gate.request("a", DAY + j, 1, callback) == 4
+        assert "a" in gate.blocked and not gate.sessions
+    replies = []
+
+    def save(req):
+        replies.append(approve(req))
+        return replies[-1]
+
+    assert gate.request("a", 2 * DAY, 1, save) == 1
+    gate.request("a", 3 * DAY, 4)
+    assert gate.request("a", 4 * DAY, 1, lambda req: (replies[0][0], req.issued)) == 4
+
+    def superseded(req):
+        gate.request("a", 5 * DAY + 1, 4)
+        return approve(req)
+
+    assert gate.request("a", 5 * DAY, 1, superseded) == 4
+    assert gate.blocked["a"] == 5 * DAY + 1
+
+
+def test_sustained():
+    i, a = Ed25519PrivateKey.generate(), Ed25519PrivateKey.generate()
+    g = SessionGate(i.public_key(), a.public_key(), sustained=True)
+
+    def approve(r):
+        return (
+            i.sign(r.message("identity-and-mfa")),
+            a.sign(r.message("review-and-entitlement")),
+        ), r.issued
+
+    assert g.request("a", 0, 4) == 4
+    assert g.request("a", DAY, 1, approve) == 4
+    assert g.request("a", 2 * DAY, 2, approve) == 4
+    assert g.request("a", 3 * DAY, 1, approve) == 4
+    assert g.request("a", 4 * DAY - 1, 1, approve) == 4
+    assert g.request("a", 4 * DAY, 1) == 4
     assert (
-        sec.groupby("seed")[["payload_bytes", "transcript", "decisions_digest"]]
-        .nunique()
-        .eq(1)
-        .all()
-        .all()
+        g.request("a", 4 * DAY + 1, 1, lambda r: (approve(r)[0], r.issued + 300)) == 4
     )
-    assert (sec.wire_bytes - sec.payload_bytes == sec.overhead_bytes).all()
-    assert sec.loc[sec["mode"] == "psk", "resumed"].eq(185).all()
-    assert sec.loc[sec["mode"] == "fresh", "full"].eq(190).all()
-    assert sec.loc[sec["mode"] == "persistent", "resumed"].eq(0).all()
+    assert g.request("a", 4 * DAY + 2, 1, approve) == 1
+    assert g.restored == 1
+    with pytest.raises(PermissionError):
+        g.request("a", 4 * DAY + 2, 1, approve)
 
 
-def test_live_recovery(tmp_path):
-    generate(tmp_path, 5, ["H1"])
-    live = execute(tmp_path, "recovery", 17)
-    assert live["verified"] and live["full"] == 5 and live["resumed"] == 15
-    expected = (
-        pd.read_csv(OUT / "security.csv").query("mode=='recovery' and seed==17").iloc[0]
+def test_hybrid_rejects_repeated_update(tmp_path):
+    from hashlib import sha256
+
+    from src.security.base import HEADER
+    from src.security.identity import generate
+    from src.security.smoke import Context, pair
+
+    generate(tmp_path, 1, ["H1"])
+    server, client = pair(
+        Context(tmp_path, "H1", "server"), Context(tmp_path, "H1", "client1")
     )
-    assert live["transcript"] == expected.transcript
+    try:
+        client.send(b"delta")
+        assert server.receive() == b"delta"
+        client.write(
+            HEADER.pack(server.run, 1, 1, 0, 5, sha256(b"delta").digest()) + b"delta"
+        )
+        with pytest.raises(ValueError):
+            server.receive()
+    finally:
+        client.close()
+        server.close()
 
 
 def test_hybrid_rejects_bad_frame(tmp_path):
@@ -80,3 +153,18 @@ def test_hybrid_rejects_bad_frame(tmp_path):
     finally:
         a.close()
         b.close()
+
+
+def test_company_demo(tmp_path):
+    generate(tmp_path, 5, ["H1"])
+    result, replay = execute(tmp_path, "recovery", 17, "missing")
+    sites = result["sites"]
+    assert [s["site"] for s in sites] == ["Aster", "Birch", "Cobalt", "Drift", "Elm"]
+    assert all(s["received"] == 2 for s in sites)
+    assert sum(s["train"] for s in sites) == 91595
+    assert sum(s["days"] for s in sites) == 22947
+    assert sum(s["tp"] for s in sites) == 104
+    assert sum(s["alert"] for s in sites) == 131
+    assert len(result["history"]) == 48
+    assert result["run"]["resumed"] > 0
+    assert replay("missing")["decisions_digest"] == result["run"]["decisions_digest"]

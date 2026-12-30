@@ -1,6 +1,6 @@
 # Independent active user-day benchmark
 
-This protocol was approved for an independent study. It makes no claim of alignment with another implementation. The [original benchmark](RESULTS.md) asks which users ever appear in the release key. Here a decision at day close asks whether the observed account has an attributed malicious event on that date. Neither protocol establishes advance warning.
+This protocol was approved for an independent study. It makes no claim of alignment with another implementation. The [original benchmark](https://github.com/jaitak2121-spec/FLMAIDS/blob/68ea19f82dcfa7086d27e62a27036cf722ca1c10/docs/RESULTS.md) asks which users ever appear in the release key. Here a decision at day close asks whether the observed account has an attributed malicious event on that date. Neither protocol establishes advance warning.
 
 ## Frozen data contract
 

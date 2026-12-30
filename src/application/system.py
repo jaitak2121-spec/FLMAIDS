@@ -13,11 +13,12 @@ from time import perf_counter
 import numpy as np
 import pandas as pd
 
-from src.application.core import OUT, SEEDS, clients, threshold, train
+from src.application.core import BAG, OUT, SEEDS, Company, train
 from src.application.demo import MODES, Links
 from src.application.recovery import reviewed_policy
-from src.application.release import OPTIONS, spec
-from src.application.study import locked
+import xgboost as xgb
+from src.companies.experiment import OUT as SAVED, features, load
+from src.companies.protocol import choose, metrics, spec
 from src.security.identity import generate
 
 
@@ -76,24 +77,46 @@ def local_policy(nodes, parts, cut, adaptive, workflow, details=None):
     return dict(**result, decisions_digest=dig)
 
 
-def execute(root, mode, seed, workflow="sustained", display=False):
-    lock = locked()
-    if lock.get("study") == "inquiry":
-        from src.investigation.evaluate import validate
-        from src.investigation.search import spec as recipe
+def clients():
+    nodes = []
+    for f in load():
+        node = Company()
+        node.name = f.company.iloc[0]
+        x = features(f)[1]
+        y = f.label.to_numpy(int)
+        fit = f.split.eq("train")
+        node.data = xgb.DMatrix(x[fit], label=y[fit], nthread=1)
+        node.windows = {
+            k: (x[f.split.eq(k)], y[f.split.eq(k)]) for k in ("validation", "test")
+        }
+        test = f.loc[f.split.eq("test"), ["user", "date"]].reset_index(drop=True)
+        # End-of-day decisions, no invented within-day ordering.
+        node.events = test.assign(
+            timestamp=test.date.dt.strftime("%Y-%m-%dT23:59:59Z")
+        )[["user", "timestamp"]]
+        nodes.append(node)
+    return nodes
 
-        lock = validate()
-    else:
-        assert [tuple(v) for v in lock["options"]] == OPTIONS
-        recipe = spec
-    method = lock["security_method"]
-    ref = (
-        pd.read_csv(OUT / "detection.csv", converters={"cut": float})
-        .query("seed==@seed and method==@method")
-        .iloc[0]
-    )
+
+def reference(filename, seed):
+    rows = pd.read_csv(SAVED / filename, converters={"cut": float})
+    if "cohort" in rows:
+        rows = rows[rows.cohort == "primary"]
+    match = rows[
+        (rows.seed == seed)
+        & (rows.objective == "F1")
+        & (rows.view == "context")
+        & (rows.partition == "company")
+    ]
+    if len(match) != 1:
+        raise ValueError("Missing or ambiguous reference")
+    return match.iloc[0]
+
+
+def execute(root, mode, seed, workflow="sustained", display=False):
+    method = BAG
     start = perf_counter()
-    nodes = clients(lock["kinds"][method], True)
+    nodes = clients()
     if display:
         print(method, mode, workflow, flush=True)
         for n in nodes:
@@ -128,14 +151,14 @@ def execute(root, mode, seed, workflow="sustained", display=False):
         links = Links(root, nodes, mode, pool)
         stage = perf_counter()
         try:
-            for idx in lock[method]:
+            for idx in range(2):
                 raw, _ = train(
                     nodes,
                     method,
                     idx,
                     seed,
                     links,
-                    settings=recipe(method, idx),
+                    settings=spec(method, idx),
                     progress=progress,
                 )
                 links.distribute(raw)
@@ -146,15 +169,18 @@ def execute(root, mode, seed, workflow="sustained", display=False):
         elapsed = perf_counter() - stage
         info = links.stats()
         # Offline evaluator receives scores and labels only, never feature records.
-        cut = threshold(*links.predict("validation"))
+        cut = choose(*links.predict("validation"), 1)
+        if cut != reference("validation_lock.csv", seed).cut:
+            raise ValueError("Validation cutoff mismatch")
         parts = [site.predict("test") for site in links.sites]
-    if (
-        sha256(b"".join(models)).hexdigest() != ref.model_digest
-        or cut != ref.cut
-        or sha256(np.concatenate([p for y, p in parts]).tobytes()).hexdigest()
-        != ref.prediction_digest
-    ):
-        raise ValueError("Model, prediction or cutoff mismatch")
+    if any(site.delivered != models for site in links.sites):
+        raise ValueError("Global model delivery mismatch")
+    measured = metrics(*(np.concatenate(v) for v in zip(*parts, strict=True)), cut)
+    ref = reference("runs.csv", seed)
+    for key, value in measured.items():
+        np.testing.assert_allclose(value, ref[key], rtol=0, atol=1e-10)
+    if display:
+        print("Test", {k: float(v) for k, v in measured.items()}, flush=True)
     sites = []
     policy = local_policy(nodes, parts, cut, MODES[mode][3], workflow, sites)
     total = perf_counter() - start
@@ -193,6 +219,7 @@ def execute(root, mode, seed, workflow="sustained", display=False):
 
 
 def benchmark(root):
+    OUT.mkdir(parents=True, exist_ok=True)
     rows = []
     decisions = []
     for seed in SEEDS[:3]:

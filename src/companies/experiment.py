@@ -7,13 +7,10 @@ import numpy as np
 import pandas as pd
 import xgboost as xgb
 
-from src.application.core import BAG, SEEDS, Department, matrix, train, tree
-from src.bulk.fit import onset
+from src.application.core import BAG, SEEDS, Company, matrix, train, tree
+from src.companies.protocol import onset, choose, metrics, spec, rule
 from src.companies.generate import DATA, EXTRA, FIRMS, REPLAY, simulate
-from src.departments.generate import FEATURES, TEST, VALID, split
-from src.edition.study import choose, metrics
-from src.investigation.search import spec
-from src.target23.run import rule
+from src.companies.protocol import FEATURES, TEST, VALID, split
 
 OUT = Path("results/24_companies")
 
@@ -69,7 +66,7 @@ def nodes_for(f, x, mixed):
     for i, firm in enumerate(FIRMS):
         mask = assigned == i
         assert mixed or f.company[mask].eq(firm).all()
-        node = Department.__new__(Department)
+        node = Company()
         node.name = f"mock{i}" if mixed else firm
         node.data = xgb.DMatrix(x[mask], label=f.label[mask], nthread=1)
         clients.append(node)

@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from src.departments.generate import FEATURES, split
+from src.companies.protocol import FEATURES, split
 
 DATA = Path("synthetic/companies_v1")
 SEED = 240601

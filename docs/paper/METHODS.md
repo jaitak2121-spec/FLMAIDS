@@ -36,10 +36,10 @@ The audit started from 84d9945 on the final-validation branch, following 6d83fe5
 |---|---|
 | Original account model | Retrospective account labels. A different prediction unit. |
 | [Daily benchmark](../daily/) | Early shared account-day models and curves. Different features and budgets. |
-| [Krish](../../krish/README.md), [Anurag](https://github.com/jaitak2121-spec/FLMAIDS/pull/1) | 62 features, held-out users with overlapping calendar dates, 7 organization silos and up to 210 bagged trees. Equal metric weighting leaves prevalence unchanged. The validation specificity and F1 cutoffs differ. Test ROC maxima are retrospective. |
-| [Hybrid prototype](../../hybrid_krish/README.md) | Local cryptographic operations and cost model. The current protocol requires negotiated TLS and actual ticket reuse. No composite signature or early data claim. |
+| [Krish](https://github.com/jaitak2121-spec/FLMAIDS/blob/68ea19f82dcfa7086d27e62a27036cf722ca1c10/krish/README.md), [Anurag](https://github.com/jaitak2121-spec/FLMAIDS/pull/1) | 62 features, held-out users with overlapping calendar dates, 7 organization silos and up to 210 bagged trees. Equal metric weighting leaves prevalence unchanged. The validation specificity and F1 cutoffs differ. Test ROC maxima are retrospective. |
+| [Hybrid prototype](https://github.com/jaitak2121-spec/FLMAIDS/blob/68ea19f82dcfa7086d27e62a27036cf722ca1c10/hybrid_krish/README.md) | Local cryptographic operations and cost model. The current protocol requires negotiated TLS and actual ticket reuse. No composite signature or early data claim. |
 | [Integrated baselines](../team/MODELS.md) | Three previously studied seeds and EWMA .25 for the common detector comparison. Includes neural methods, FedTree and autoencoders. |
-| [Earlier security comparison](../../FINAL_COMPARISON.md) | Ten older 120-tree seeds and three archived 900-tree runs. A 900-tree blend averages six separate models of 120, 120, 180, 180, 120 and 180 trees, totaling 180 rounds, with different features and an F2 cutoff. |
+| [Earlier security comparison](https://github.com/jaitak2121-spec/FLMAIDS/blob/68ea19f82dcfa7086d27e62a27036cf722ca1c10/FINAL_COMPARISON.md) | Ten older 120-tree seeds and three archived 900-tree runs. A 900-tree blend averages six separate models of 120, 120, 180, 180, 120 and 180 trees, totaling 180 rounds, with different features and an F2 cutoff. |
 | [Current lock](lock.json) | New department seeds, one day-end task, validation-only screening, rechecked checkpoints, eight live transports and a separate employee replay. The lock records configuration and per-seed thresholds. |
 
 ## Data controls

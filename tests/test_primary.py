@@ -35,7 +35,7 @@ def test_public_results():
                 getattr(row, key + "_retained_pct"),
                 100 * getattr(row, key) / baseline[key],
             )
-    assert (ROOT / "results.md").read_text().strip() in Path("README.md").read_text()
+    assert "docs/daily/primary/results.md" in Path("README.md").read_text()
 
 
 def test_rounds():

@@ -52,7 +52,7 @@ Both ranges include zero. Only 18 accounts contributed any test positives. The r
 
 ## 3. Why the daily task scores lower
 
-The [earlier study](../../RESULTS.md) labeled one row per user using the entire release and held out 200 users at random with stratification. The daily study asks whether a particular active day contains an attributed malicious event. An employee with any incident previously contributed one positive row. In the new data the same 70 accounts contributed 15,450 active days, of which **966 were positive and 14,484 negative**. A persistent user characteristic can thus help the original task while generating many false alarms on the daily task.
+The [earlier study](https://github.com/jaitak2121-spec/FLMAIDS/blob/68ea19f82dcfa7086d27e62a27036cf722ca1c10/docs/RESULTS.md) labeled one row per user using the entire release and held out 200 users at random with stratification. The daily study asks whether a particular active day contains an attributed malicious event. An employee with any incident previously contributed one positive row. In the new data the same 70 accounts contributed 15,450 active days, of which **966 were positive and 14,484 negative**. A persistent user characteristic can thus help the original task while generating many false alarms on the daily task.
 
 | Method | Earlier F1 | Daily F1 | Comparison |
 |---|---:|---:|---|

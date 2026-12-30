@@ -2,11 +2,7 @@
 
 [Five independent synthetic companies](../synthetic/companies_v1/README.md) · [Study 24 results and graph](../results/24_companies/README.md)
 
-## Live application · five independent departmental clients
-
-[Department datasets and generation protocol](../synthetic/departments/README.md) · [Optimized application](../results/15_application/README.md) · [Original Bagging vs Cyclic](../results/14_synthetic_clients/README.md) · [Figure](../results/14_synthetic_clients/comparison.png) · [Ten paired runs](../results/14_synthetic_clients/runs.csv)
-
-HR, Finance, IT, Operations and Sales have independent synthetic employee populations. The earlier comparison used 120 trees per method. Its results are separate from the primary CERT detector and the L1/L2 workflow studies.
+The five companies are the only training clients in the live demo. The following two workloads are separate security studies.
 
 ## Archived supplementary workloads
 

@@ -1,6 +1,6 @@
 # Five independent companies · simulation v1
 
-Each CSV is a separate artificial employer. No records come from CERT, the departmental simulation or real businesses. The same schema supports parallel local fitting. The original demo remains unchanged.
+Each CSV is a separate artificial employer. No records come from CERT, the departmental simulation or real businesses. The same schema supports parallel local fitting. These files power the default dashboard.
 
 | Fictional client | Industry | Employees | Active days | Positive test days |
 |---|---|---:|---:|---:|
